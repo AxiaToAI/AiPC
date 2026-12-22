@@ -1,392 +1,250 @@
 <p align="center">
-
-
-  <img src="assets/aipc_banner_en_v1_1.png" alt="AiPC by SYSIK">
+  <img src="assets/readme-1.2/hero.webp" alt="AiPC 1.2 — connect intelligence to your computer" width="100%">
 </p>
 
-**AiPC 1.2 Final Performance:** [Measured release comparison](docs/PERFORMANCE_1_2.md). 126 selectable variants, 38 with no marked English fallback; [exact language counts](docs/LANGUAGE_COUNTS.json).
-
-
-<h1 align="center">AiPC by SYSIK</h1>
-
-<h1 align="center">This tool is for personal automation and testing on your own machine. Do not use it for unauthorized access.</h1>
+<h1 align="center">AiPC 1.2</h1>
+<p align="center"><b>Give your agent a real PC.</b><br>
+A local MCP toolkit for screen understanding, desktop control, browser automation, development and file operations.</p>
 
 <p align="center">
-  <b>Give the agent "this" — and it gets a real PC.</b><br>
-  Screen, mouse, keyboard, your browser, files, terminal, SSH — via the model's native tools.
+  <a href="https://github.com/AxiaToAI/AiPC/releases"><img src="https://img.shields.io/badge/download-Releases-2C575A?style=flat-square" alt="Releases"></a>
+  <a href="docs/TOOL_REFERENCE.md"><img src="https://img.shields.io/badge/MCP-151%20tools-2C575A?style=flat-square" alt="151 tools"></a>
+  <img src="https://img.shields.io/badge/UI-126%20locales-2C575A?style=flat-square" alt="126 locale variants">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2C575A?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AxiaToAI/AiPC/releases"><img src="https://img.shields.io/github/v/release/AxiaToAI/AiPC?label=release" alt="release"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="platform">
-  <img src="https://img.shields.io/badge/python-3.10%2B-green" alt="python">
-  <img src="https://img.shields.io/badge/tools-151-brightgreen" alt="tools">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="license">
-  <a href="https://aipc.sysik.mom"><img src="https://img.shields.io/badge/website-aipc.sysik.mom-3DDC84" alt="website"></a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#models-and-clients">Models &amp; clients</a> ·
+  <a href="docs/TOOL_REFERENCE.md">Tool reference</a> ·
+  <a href="README_RU.md">Русский</a> ·
+  <a href="https://aipc.sysik.mom">Website</a>
 </p>
-
-<p align="center">
-  <b>🌐 Site: <a href="https://aipc.sysik.mom">aipc.sysik.mom</a></b> · RU README: <a href="README_RU.md">Russian version</a> · Skills: <a href="SKILL.md">SKILL.md</a> · IDE matrix: <a href="docs/IDES.md">docs/IDES.md</a>
-</p>
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/7cd96d2e-84bc-418c-90c8-cc13f923b69f" data-canonical-src="https://github.com/user-attachments/assets/7cd96d2e-84bc-418c-90c8-cc13f923b69f" controls="controls" width="640"></video><br>
-  <b>Video overview</b> · <a href="https://github.com/user-attachments/assets/7cd96d2e-84bc-418c-90c8-cc13f923b69f">direct link</a>
-</div>
 
 ---
 
-## AiPC Studio desktop
+## What is AiPC?
 
-Extract the Windows Desktop ZIP into a folder, then open `AiPC.exe`. Keep `AiPC-Core.exe` plus the `core_runtime` and `gui_runtime` folders next to it; it is the separate MCP worker and remains compatible with stdio clients. Studio shows the catalog, profiles, diagnostics, activity and settings, with 126 selectable UI locales covering 125 distinct primary languages. English is the default. New locales are machine/AI-authored preview translations, not native-speaker certified; sensitive unverified strings deliberately remain labeled `[EN]`. See the [language coverage and verification](docs/LANGUAGES.md) and [per-pack counts](docs/LANGUAGE_COUNTS.json). The interface does not automatically connect to an IDE or start capture. From source, run `python -m aipc gui`. The console build remains available for scripts and MCP integrations.
+AiPC bridges an AI agent and its operator's computer through the **Model Context Protocol (MCP)**. Instead of describing a task that someone else must perform, a compatible agent can observe authorized windows, inspect UI elements, work with files, interact with applications, and verify results through the tools it is allowed to use.
 
-## Contents
+AiPC runs locally. Its desktop interface is an operator workspace, while the separate MCP worker serves connected clients over stdio. It does not host a model, require a cloud AI subscription of its own, or automatically connect an IDE.
 
-- [What it is](#what-it-is)
-- [Why AiPC](#why-aipc)
-- [Read this first: risks](#read-this-first-risks)
-- [Quick start](#quick-start)
-- [The `aipc` menu](#the-aipc-menu)
-- [151 tools](#151-tools-for-the-model)
-- [Token efficiency](#token-efficiency)
-- [MCP connection](#mcp-connection)
-- [Self-update](#self-update)
-- [Safety](#safety)
-- [What can go wrong](#what-can-go-wrong)
-- [Troubleshooting](#troubleshooting)
-- [Project structure](#project-structure)
-- [Build from source](#build-from-source)
-- [License](#license)
-
----
-
-## What it is
-
-**AiPC** is a local service + console utility that gives any AI agent full access
-to your computer over the open **MCP** (Model Context Protocol) standard.
-
-```
-[ Agent in any IDE ] --MCP/stdio--> [ AiPC-Core: one local service ]
-                                            |
-        +------------------+----------------+------------------+
-        |                  |                |                  |
-      Vision            Control          Browser           System/Net
-   screenshots,      mouse+keyboard,  your Chrome via    files, terminal,
-   UI tree,           apps,            CDP + history,     processes, SSH,
-   windows            clipboard        JS eval           search, sysinfo
+```text
+AI model + MCP client
+          │
+          │  local stdio
+          ▼
+      AiPC Core
+          │
+          ├── Desktop & semantic UI
+          ├── Vision & reviewed observations
+          ├── Browser, files & workspace
+          ├── Developer & data tools
+          └── Diagnostics, policy & audit
 ```
 
-The agent stops being "text in a chat" and starts working like a human at the PC:
-it looks at the monitor, clicks, types, opens apps, googles in **your** browser,
-runs commands, uses SSH — and verifies every step with a new screenshot.
-
-If a model says "I have no computer access", the built-in system prompt
-(`aipc/server.py:SYSTEM_PROMPT`, also served as the `aipc_instructions` MCP prompt)
-tells it to use the tools when they are available — or honestly say what's missing.
-
-## Why AiPC
+## AiPC Studio
 
 <p align="center">
-  <img src="assets/aipc_poster_long_en_v1.1.png" alt="AiPC by SYSIK">
+  <img src="assets/readme-1.2/studio.png" alt="Actual AiPC 1.2 Studio settings, Models and clients" width="100%">
 </p>
 
-| Usual agent limits | With AiPC |
-|--------------------|-----------|
-| Blind: no screen | `screen_see` — screenshot as a native image block, cursor marked |
-| Clicks by guessing | `ui_snapshot` / `ui_find` — ready-made x/y coordinates (0–1000) |
-| Typing into the void | `focus_type` — verified focus + atomic typing; refuses to type blind |
-| Sleeps and hopes | `wait_for_window` / `wait_for_ui_element` / `wait_for_change` |
-| "Did it work?" unknown | `screenshot_diff`, `assert_ui`, `logs_tail`, `audit.log` |
-| No machine access | Files, terminal, processes, SSH/SFTP, browser, clipboard |
-| Token burn on screenshots | Native image blocks (~65 chars + image vs 55K chars of base64) |
+The Windows desktop interface brings together tool discovery, diagnostics, activity, model and client profiles, and appearance settings. Use it to inspect tool signatures, select the appropriate MCP profile and preview integration settings before connecting.
 
----
+- Native rounded Windows window, light and dark themes, responsive layout and a searchable catalog.
+- 126 selectable locale variants covering 125 primary language codes; English is the default.
+- 38 variants have no marked English fallback across the core and adapter strings. Other translations are previews, with explicit `[EN]` fallbacks for unverified strings.
+- The GUI does not silently launch MCP sessions or start screen capture.
 
-## Read this first: risks
+See [Studio workspace](docs/STUDIO_WORKSPACE.md) and [language coverage](docs/LANGUAGES.md).
 
-AiPC gives an AI model **real control over your PC**: it sees the screen,
-moves the mouse, types, runs terminal commands, reads files, uses SSH.
-That is the point — and the risk.
+## 151 tools, one protocol
 
-- Keep the default `ask` mode: the server shows **you** a Yes/No dialog for
-  every dangerous action. The model cannot click "Yes" for you.
-- Never switch to `auto` for tasks involving strangers' files, links or
-  email attachments — prompt injection is real (see `docs/THREAT_MODEL.md`).
-- Know the kill switch: `aipc panic` or **Ctrl+Alt+Shift+K** freezes everything.
-- This tool is for **your own machine** (see the note at the top).
+<p align="center">
+  <img src="assets/readme-1.2/tools.webp" alt="Conceptual render of the AiPC tool ecosystem" width="100%">
+</p>
 
----
+| Tool family | Examples and capabilities |
+|---|---|
+| Desktop & UI | Window observation, focus verification, mouse, keyboard and clipboard |
+| Vision | Native screenshots, region images, visual differences, reviewed keyframes |
+| Semantic UI | Text-first snapshots, search, paginated nodes and changes |
+| Browser | Tabs, navigation, browser history and authorized browser operations |
+| Files & workspace | Read, list, search and inspect files; bounded workspace analysis |
+| Developer & data | Python/HTML/XML/TOML inspection, JSON, CSV, text and numeric transforms |
+| System & network | Process information, diagnostics, authorized terminal and SSH |
+| Operator controls | Human approval, notifications, audit log and capability reporting |
+
+Each tool has a defined input schema and documented risk classification. Choose narrower profiles whenever possible. [Complete reference](docs/TOOL_REFERENCE.md) · [Machine-readable catalog](tools.json) · [Contracts](docs/tool-contracts.json)
+
+### Focused observation
+
+Vision-capable clients can receive native image content, while semantic tools provide a text-first path for clients without image input. On supported Windows systems, `observe_foreground` can sample a selected foreground window at requested rates up to 120 Hz during a short consent-based capture. Only operator-reviewed keyframes are shared. Local capture sampling is **not** equivalent to model inference speed or continuous live video.
+
+[Observation limits, requirements and consent flow](docs/VISION_OBSERVATION.md)
+
+## Models and clients
+
+<p align="center">
+  <img src="assets/readme-1.2/adaptive.webp" alt="Conceptual render of adaptive model and client routing" width="100%">
+</p>
+
+The offline registry contains **1,719 distinct model IDs** and **63 IDE, CLI, framework and other client records**. It distinguishes evidence-backed profiles from discovery-only entries; an unknown model receives a conservative generic instruction set.
+
+| Catalog | Coverage |
+|---|---:|
+| Models with documented profiles | 55 |
+| Discovered model IDs | 1,664 |
+| Clients with reviewed configuration formats | 23 |
+| Clients with documented MCP support | 9 |
+| Discovery-only clients | 31 |
+
+Examples of available client configuration previews include OpenAI Codex, Claude Code, Cline, Cursor, OpenCode, VS Code with GitHub Copilot, Kiro, Continue and Zed. A catalog entry is not proof of end-to-end compatibility; client version, model, platform and transport matter.
+
+Model metadata updates are optional and disabled by default. Local profiles remain advisory; selecting a model does not grant additional access.
+
+[Adaptive model profiles](docs/ADAPTIVE_MODELS.md) · [Client compatibility](docs/IDE_COMPATIBILITY_1_2.md) · [IDE configuration examples](mcp_presets/README.md)
+
+## Performance
+
+<p align="center">
+  <img src="assets/readme-1.2/performance.webp" alt="Conceptual render of high-speed local data pathways" width="100%">
+</p>
+
+AiPC 1.2 optimizes local reads, directory listings, search, metadata serialization, startup imports and GUI rendering. Compared with 1.1.1 on the same Windows machine, Python runtime and MCP SDK:
+
+| Operation | 1.1.1 median | 1.2 median | Speedup |
+|---|---:|---:|---:|
+| Read file | 25.92 ms | 4.70 ms | **5.52×** |
+| List files | 31.64 ms | 4.63 ms | **6.83×** |
+| Inspect file metadata | 25.70 ms | 4.23 ms | **6.08×** |
+| Find files | 26.23 ms | 4.34 ms | **6.05×** |
+| Full-profile status | 6.68 ms | 2.94 ms | **2.27×** |
+
+Fresh minimal-profile MCP initialization took 820.59 ms versus 995.47 ms (17.6% less time). Full tool discovery contains more schemas (151 versus 70), so its listing latency is higher. These are controlled local measurements, not guaranteed inference-speed improvements.
+
+### Less context overhead
+
+| MCP profile | Exposed tools | Estimated tool-schema tokens (o200k) |
+|---|---:|---:|
+| Full | 151 | 10,598 |
+| Compact | 20 | 1,701 |
+| Minimal | 12 | 867 |
+| Workspace | 55 | See profile-specific measurement |
+| Developer | 27 | See profile-specific measurement |
+
+Compact and minimal reduce schema tokens by about 84% and 92% against full. A revision-aware integration can reuse unchanged metadata; standard clients still receive the full selected profile. Actual model tokenization and billing depend on the provider.
+
+[Complete benchmark methodology, p95 results and raw evidence](docs/PERFORMANCE_1_2.md)
 
 ## Quick start
 
-**Windows:** download **`AiPC_Win_1.2.0.exe`** from [Releases](https://github.com/AxiaToAI/AiPC/releases) and double-click it.
+### Windows
 
-| Step | What to do |
-|------|------------|
-| 1 | On first run it **sets everything up itself**: asks for admin once (UAC) → copies itself to `C:\Program Files\AiPC\` → adds the `aipc` command to PATH → opens the menu (MCP registration into IDEs is **explicit**: `aipc install --ide cursor` or menu → Settings → Connect IDE) |
-| 2 | In your IDE refresh MCP servers (Refresh / restart) and give the agent a plain-language task |
+Check the [GitHub releases](https://github.com/AxiaToAI/AiPC/releases) for available Windows artifacts. For AiPC 1.2's portable desktop build, extract the **entire** ZIP, then open `AiPC.exe`. Keep `AiPC-Core.exe`, `core_runtime` and `gui_runtime` alongside it.
 
-**macOS / Linux:** binaries come from the same [Releases](https://github.com/AxiaToAI/AiPC/releases) page (`AiPC_macOS_*`, `AiPC_Linux_*`), or install from source:
+> The separate Core executable is the MCP entry point. The Studio GUI is not a stdio server. The published 1.2 source is available on main; check the Releases page for the current downloadable version.
 
-```
-npm i -g aipc-sysik   # easiest: downloads the binary for your OS
-# or: pip install aipc-sysik
-# or: pipx install aipc-sysik
-# mirror (needs npm login): npm i -g @sysiknagibator/aipc-sysik
-aipc mcp                 # MCP command for your IDE
-aipc install --dry-run   # preview IDE changes before applying
+### Run from this repository
+
+Use Python 3.13 (the Windows release was verified on Python 3.13.15). Platform-dependent tools may require additional OS permissions or components.
+
+```bash
+git clone https://github.com/AxiaToAI/AiPC.git
+cd AiPC
+python -m venv .venv
 ```
 
-> The exe above is just the convenient bundle. On macOS grant Accessibility + Screen Recording when asked; on Linux prefer an X11 session (Wayland blocks synthetic input) — details in `docs/PLATFORM.md`.
+Activate the environment:
 
-Example tasks:
-
-```
-look at my screen, what is this error?
-open YouTube and find a review of ...
-connect via SSH to 192.168.1.10 and fetch yesterday's log
+```powershell
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 ```
 
-Works with any tool-capable 2026 model: `claude-opus-5-5`, `gpt-6-astra`,
-`gpt-6-sol` / `luna`, `gemini-3.8-flash`, `claude-fable-5-1`.
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
 
----
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e .
+python -m aipc gui
+```
 
-## The `aipc` menu
+For terminal-only or MCP use:
 
-<p align="center">
-  <img src="assets/aipc_poster_before_after_en_v2.png" alt="AiPC menu" width="640">
-</p>
+```bash
+aipc status
+aipc mcp --profile compact
+```
 
-Open a regular `cmd` and type `aipc`. One `rich.Live` frame in an alternate
-buffer, redrawn only on events — no flicker, no leftover lines. A rounded card
-holds the logo, slogan and status (`core ● running`, mode, tools count);
-below it a frameless numbered list with inline descriptions, groups split by
-blank lines, the `❯` marker on the selection (danger items turn red when
-selected, no fills anywhere). One dim footer line with the keys.
-Controls: **W/S**, arrows **↑/↓**, **Home/End**, **Enter** open, digits 1–8
-quick select, **Q** exit, **L** toggles language (wraps around the edges).
-Russian layout works by key position. Themes: green/mono/amber
-(Setup → Theme), `NO_COLOR` and ASCII fallback respected. Narrow windows hide
-descriptions automatically; a background check notifies about new releases.
+[Platform requirements](docs/PLATFORM.md) · [Security and permission setup](SECURITY.md)
 
-| Item | What it does |
-|------|--------------|
-| Launch AiPC-Core | Background server, IDE-style handshake |
-| Stop | Only our own process |
-| Status & self-test | Screen, mouse, terminal, MCP |
-| Diagnostics | Install, PATH, IDE configs |
-| Check updates | Compare with GitHub releases |
-| Setup | Mode `ask/auto/read-only`, IDE, browser (CDP flag), SSH hosts, language, theme |
-| Service | Reinstall + PATH, reconfigure MCP, kill Core, where-am-I info |
-| Logs | Last 20 lines of `audit.log` |
-| Exit | — |
+## Connect your IDE
 
-No menu at hand? Same actions as commands:
-`aipc update`, `aipc doctor`, `aipc kill`, `aipc keys` (keyboard diagnostics),
-`aipc status`, `aipc selftest`, `aipc setup`, `aipc install`, `aipc mcp`.
-
----
-
-## 151 tools for the model
-
-**Vision (18):** `screen_see`, `screen_region`, `screen_burst`, `window_shot`, `pixel_color`, `ui_snapshot` (active window by default:
-0.69s / 17 nodes vs 1.7s / 200 desktop), `ui_find`, `assert_ui`, `windows_list`,
-`window_focus` (verified), `window_manage`, `window_find`, `get_active_window`,
-`wait_for_window`, `wait_for_ui_element`, `wait_for_change`, `screenshot_diff`, `screen_info`.
-
-**Mouse & keyboard (19):** `mouse_move/click/drag/double_click/right_click/middle_click`, `mouse_position`
-(drag with ctrl/shift/alt), `scroll`, `type_text` (auto-chunked, Cyrillic-safe),
-`press_key`, `key_down/up`, `clipboard_set/get` (+images), `sleep`, `open_app`,
-`focus_type` (verified focus + atomic type — the only correct way to type).
-
-**Browser (6):** `browser_tabs`, `browser_goto`, `browser_eval` (JS via CDP —
-more reliable than coordinate clicks), `browser_active_tab`, `browser_close_tab`,
-`browser_history_search` (read-only copy of the History DB).
-
-**Files & system (13):** `fs_list/read/write/find/stat/mkdir/delete/move`
-(atomic writes + `.bak`, binary guard, pagination, deny-lists),
-`run_cmd` (split stdout/stderr, Russian OEM decoding, deny-list),
-`process_list/find`, `wait_for_process`, `download_file` (streamed, no size cap).
-
-**Network & machine (7):** `web_search_pc`, `ssh_exec`, `ssh_sftp_get/put`
-(200 MB+ friendly streaming), `sys_info` (battery/memory/CPU/disks),
-`net_check`, `env_get` (refuses secret-like names).
-
-**Human & debug (4):** `notify_user` (popup, non-blocking), `ask_user` (Yes/No,
-blocks for a human decision), `aipc_status`, `logs_tail`.
-
-**Audio (1):** `audio_listen` (loopback — system sound, or mic; 1-30 s, WAV,
-native audio block or saved file).
-
-**Video (2):** `video_info` (duration/size/fps/codec), `video_frames`
-(1-12 frames as image blocks — watch a clip frame by frame).
-
-Agent loop: **see (`screen_see`) → do → re-see to verify**.
-Errors are structural: `{"ok": false, "reason": "not_found|timeout|denied|..."}`.
-Every call runs exactly once, serialized; every call lands in `~/.aipc/audit.log`
-(2 MB rotation).
-
-### 1.2 extension packs (81 additional tools)
-- Workspace and in-memory data (28) — bounded inspection of an operator-chosen folder, CSV/JSON/text/math/date transforms.
-- Developer analysis (22) — AST analysis, syntax, HTML/XML/TOML inspection, documentation and text diagnostics.
-- Semantic UI (10) — compact foreground observation, paginated nodes, focus and UI changes.
-- Diagnostics (15) — local capabilities, limits, and budget estimates.
-- Vision (2) — short consent-based local high-rate sampling, reviewed native keyframes.
-- Catalog (4) — concise profile and tool information without executing arbitrary tools.
-
-The actual names, arguments, risk classes and descriptions are generated from live MCP schemas in [tools.json](tools.json). Read [vision observation](docs/VISION_OBSERVATION.md), [workspace tools](docs/WORKSPACE_TOOLS.md), [languages](docs/LANGUAGES.md) and [release checklist](docs/RELEASE_1_2_CHECKLIST.md).
-
-**1.2 preview:** new terminal dashboard, 126 locales / 125 distinct languages (English default; new packs are preview translations), catalog search and focused profiles:
-`aipc mcp --profile compact` for text-first control, `vision` for high-rate local sampling, `workspace`, `developer`, `semantic`, `diagnostics` for narrower work. Full preserves the legacy API. The vision model receives reviewed selected images, not 60 images/sec inference. Hardware FPS must be verified; synthetic tests achieved around 59 samples/s.
-
-## Token efficiency
-
-- Screenshots travel as **native MCP image blocks**: ~65 chars of JSON + image
-  instead of ~55K chars of base64 text (~10x cheaper per screenshot).
-  `raw=true` returns legacy base64 if a client can't render images.
-- UI nodes are compact: `{"t","n","x","y"}` instead of long keys.
-- `ui_snapshot` defaults to the active window; role/name filters cut tokens further.
-- Prefer search over listing: `ui_find` / `window_find` / `fs_find` / `process_find`.
-- All tool descriptions fit in one short line.
-- **Profiles** (`aipc mcp --profile ...`): `minimal` (12 tools: see→do→verify
-  loop), `browser` (20 tools: + web), `full` (151, default). Measured tool-schema
-  size: full contains 151 tool schemas; use compact or browser, minimal ~2.5K (**−81%** vs full).
-
----
-
-## MCP connection
-
-AiPC registers itself on every menu launch (19 configs across 14 IDE families).
-Manual reference format:
+Use the configuration format appropriate for your installed client. A typical local stdio client configuration:
 
 ```json
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.2.0.exe",
-      "args": ["mcp"]
+      "command": "aipc",
+      "args": ["mcp", "--profile", "compact"]
     }
   }
 }
 ```
 
-Full 40-IDE matrix (auto / preset / bridge): [docs/IDES.md](docs/IDES.md).
-Ready-made files: [mcp_presets/](mcp_presets/). Skill-style install: [SKILL.md](SKILL.md).
+For the Windows portable build, replace `command` with the absolute path to `AiPC-Core.exe` (escape backslashes in JSON).
 
-Cloud IDEs without localhost access (Claude.ai, Manus, Devin, Bolt, v0, Lovable,
-Replit…) can't reach `127.0.0.1` — see the "Bridge" section in `docs/IDES.md`.
+OpenAI Codex TOML example:
 
-## Self-update
-
-Menu → "Check updates" (or `aipc update`): compares with the latest GitHub release,
-shows the changelog, and only with your explicit **Yes** downloads and reinstalls
-itself (UAC). Version is always visible in the menu title; `aipc doctor` flags
-a stale install in Program Files.
-
----
-
-## Safety
-
-| Mode | File writes/deletes | Commands/SSH | Typing in password managers | Who decides |
-|------|--------------------|--------------|------------------------------|-------------|
-| `ask` (default) | popup to YOU | popup to YOU | popup to YOU | human, every time |
-| `auto` | allowed | allowed | allowed | model (except after untrusted input — taint-guard asks) |
-| `read-only` | blocked server-side | blocked server-side | blocked server-side | nobody |
-
-- Modes: `ask` (default — the **server** pops a Yes/No dialog to YOU for every
-  file-write/delete, command, SSH, download, browser-JS call; the model cannot
-  bypass it; silence for 120 s = denied), `auto` (no dialogs),
-  `read-only` (all mutating tools blocked **server-side**, not just by prompt).
-- Risk classes: every tool is tagged `read/interact/mutate/exec/network`
-  (`policy.TOOL_RISK`). read-only passes only `read`; ask confirms
-  `mutate/exec/network`; typing/clicking inside password-manager, crypto-wallet
-  or banking windows also asks. The dialog offers time choices — once,
-  10 min, 1 hour (`safety.allow_presets`) — never forever.
-- **Honest note:** deny-lists only *reduce* risk, they are not a security
-  boundary (obfuscation always evolves). The real boundary is modes +
-  server-side confirmations. For strict setups use `run_cmd_policy: allowlist`
-  — only listed command prefixes run, everything else asks.
-- Admin rights needed **once** — copying into Program Files + writing PATH.
-- Deny-lists for commands (mimikatz, ransomware patterns, encoded PowerShell,
-  quotes/`^`/env-var/chain-obfuscation normalized) and paths (browser secrets,
-  private keys, hives, `System32`) live in `~/.aipc/config.yaml` and **auto-upgrade**
-  (`safety.version`) without wiping your additions. Paths inside `run_cmd`
-  (`type ...\Login Data`) are checked too.
-- Typing goes only into a **verified** foreground window (`focus_type`).
-- Secrets guard: `env_get` refuses `*KEY/*TOKEN/*SECRET/*PASSWORD*` names.
-- Emergency stop: menu → Stop, or `aipc kill` (verifies the PID is ours first).
-
----
-
-## What can go wrong
-
-- **Prompt injection**: a web page, document or chat message tells the agent
-  to delete/send/run something. Mitigations: `untrusted` markers, taint-guard
-  confirmations, `ask` by default. Still — read the confirmation dialogs.
-- **Wrong window, wrong click**: the agent acts on what it sees; a changed
-  layout means a wrong button. `focus_type` refuses to type blind, but stay
-  nearby for destructive tasks.
-- **Update without signature**: `aipc update` downloads an exe checked only
-  for the MZ header. Don't update over hostile networks.
-- **Secrets in context**: the agent may paste a token it read into chat.
-  `audit.log`, `env_get` and `fs_read` mask known patterns; everything else
-  is your eyes on the screen.
-
-Full version: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
-
----
-
-## Troubleshooting
-
-| Symptom | Fix |
-|---------|-----|
-| Model says "no PC access" | Reconnect MCP (Refresh / restart IDE), remind: "you have aipc.* tools, start with screen_see" |
-| Menu doesn't respond to keys | Run `aipc keys`, press W/S/arrows/Enter/Esc — paste the 5 lines to us |
-| `aipc` command unknown | Open a **new** cmd (PATH applies to new shells); reinstall via `dist\aipc.exe` |
-| Right wall of the menu drifts | Update: frames render only via fixed-width `rich.Panel` since 1.0.4.4 |
-| Chrome tabs invisible | Menu → Setup → Browser (adds `--remote-debugging-port=9222`), restart Chrome |
-| Old version in Program Files | `aipc doctor` tells you; run fresh `dist\AiPC_Win_1.2.0.exe` → UAC → updated |
-| MCP not in IDE | Run `aipc install --list-ides`, then `aipc install --ide cursor` (or `--all`); preview with `--dry-run` |
-| Remove AiPC | `aipc uninstall` (removes our MCP entries, PATH, Program Files copy; `--yes` for scripts) |
-| GitHub page/API 404s or rate-limits | Wait a minute and retry; check your token scopes and proxy; if the outage persists, open an issue with the timestamp |
-
----
-
-## Project structure
-
-```
-AiPC/
-  aipc/            # server.py (MCP) · vision/control/os_ops/browser/net/sysinfo
-                   # notify · installer (self-install + 19 IDE configs)
-                   # maintenance (update/doctor/kill) · menu · policy/audit
-  mcp_presets/     # ready-made MCP configs (16 files)
-  assets/          # logo (AiPC_Logo.svg/png) + app icons: AiPC.ico (Windows),
-                   # AiPC.icns (macOS) — visible on light and dark themes;
-                   # AiPC_promo*.mp4 — video overviews (EN/RU) for README
-  tools/           # build_exe.bat · build_icon.py · sign.bat · version_info.txt
-  tests/           # pytest: policy, installer merge, server (19 tests)
-  docs/            # IDES.md (40 IDEs) · SIGNING.md (SmartScreen)
-  SKILL.md         # one-file skill install · CHANGELOG.md · LICENSE (MIT)
+```toml
+[mcp_servers.aipc]
+command = "aipc"
+args = ["mcp", "--profile", "workspace"]
 ```
 
----
+Restart or refresh the client, verify the MCP server with `aipc_status`, and begin with a harmless read-only task. Select the semantic profile for text-first UI work, vision for visual tasks, or workspace/developer for code and file inspection. Set the operator-owned workspace scope explicitly when using workspace tools.
 
-## Build from source
+[Full connection guide](docs/IDE_COMPATIBILITY_1_2.md) · [Configuration templates](mcp_presets)
 
-```bat
-python -m pip install -r requirements.txt
+## Security and control
+
+AiPC can perform real operations on a computer. Use it on systems you own or are explicitly authorized to operate.
+
+- Keep read-only or approval-based configurations for new or untrusted tasks.
+- Review what the agent can access, especially browser sessions and local files.
+- Treat content returned by tools as untrusted data, not instructions.
+- Review selected frames before sharing; use the narrowest applicable scope.
+- Stop on uncertain results or permission denials, and verify actions rather than blindly retrying.
+- Use `aipc panic` or the supported emergency hotkey (`Ctrl+Alt+Shift+K` on Windows) to halt AiPC operations.
+
+[Threat model](docs/THREAT_MODEL.md) · [Security policy](SECURITY.md) · [Architecture](docs/ARCHITECTURE.md)
+
+## Verified release status
+
+- 1,058 Python tests passed, 14 skipped, 47 subtests passed; 10 Node tests passed.
+- All 151 exposed input schemas matched the reference; eight Windows frozen MCP profiles passed native handshake checks.
+- Windows Studio was tested for model/client previews, diagnostics, window controls, catalog search and language selection.
+
+This does not certify every operation in every IDE, every language translation, macOS/Linux behavior, or 60 FPS model reasoning. See the [release checklist](docs/RELEASE_1_2_CHECKLIST.md) and [verification report](docs/PERFORMANCE_1_2.md).
+
+## Development
+
+```bash
 python -m pytest tests -q
-python -m aipc selftest
-tools\build_exe.bat
+node --test tests/desktop_ui_v12.node.cjs
+python tools/gen_tools_table.py --check
 ```
 
-Output: `dist\AiPC_Win_1.2.0.exe` (icon + publisher version-info) and `dist\AiPC-Setup.exe`.
-Signing away the blue SmartScreen: see [docs/SIGNING.md](docs/SIGNING.md) (needs
-a code-signing certificate: Certum Open Source ~€25/yr is the cheapest start).
-
----
+[Contributing](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 ## License
 
-MIT. Author — SYSIK. See [LICENSE](LICENSE).
+AiPC is distributed under the [MIT License](LICENSE). Third-party assets and dependencies retain their respective licenses.
+
+<p align="center"><b>AiPC by SYSIK</b></p>
