@@ -1,3 +1,10 @@
+# v1.2.0 — Performance & Studio
+
+- 151 MCP tools, adaptive model/client profiles, improved local performance and new Studio UI.
+- Native CI release targets: Windows x64/ARM64, macOS x64/ARM64, Linux x64/ARM64.
+- Added binary architecture validation, frozen MCP smoke checks and release SHA-256 manifests.
+- Полный двуязычный список изменений: [English / Русский](docs/RELEASE_1_2_NOTES.md).
+
 ## 1.2.0 — candidate
 
 - 151 registered MCP tools, 126 UI locale packs across 125 primary languages; 106 new machine/AI preview catalogs, semantic UI, opt-in local frame sampling, new terminal dashboard.

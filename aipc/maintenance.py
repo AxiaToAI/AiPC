@@ -92,24 +92,42 @@ def cached_update_notice(lang: str = "en") -> str:
         return ""
 
 
+def _native_release_target() -> str | None:
+    import platform
+    arch = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}.get(
+        platform.machine().lower()
+    )
+    os_name = {"win32": "windows", "darwin": "macos", "linux": "linux"}.get(sys.platform)
+    return f"{os_name}-{arch}" if os_name and arch else None
+
+
+# Unsuffixed historical macOS releases are Apple Silicon. The old Linux and
+# Windows unsuffixed names are x64. Explicit suffixes prevent cross-arch updates.
+_RELEASE_PATTERNS = {
+    "windows-x64": r"AiPC_Win_[0-9]+(?:\.[0-9]+)*(?:_x64)?\.exe",
+    "windows-arm64": r"AiPC_Win_[0-9]+(?:\.[0-9]+)*_arm64\.exe",
+    "macos-arm64": r"AiPC_macOS_[0-9]+(?:\.[0-9]+)*(?:_arm64)?",
+    "macos-x64": r"AiPC_macOS_[0-9]+(?:\.[0-9]+)*_x64",
+    "linux-x64": r"AiPC_Linux_[0-9]+(?:\.[0-9]+)*(?:_x64)?(?:\.tar\.gz)?",
+    "linux-arm64": r"AiPC_Linux_[0-9]+(?:\.[0-9]+)*_arm64(?:\.tar\.gz)?",
+}
+_RELEASE_MANIFESTS = {
+    "windows-x64": "SHA256SUMS-windows-latest.txt",
+    "windows-arm64": "SHA256SUMS-windows-arm64.txt",
+    "macos-arm64": "SHA256SUMS-macos-latest.txt",
+    "macos-x64": "SHA256SUMS-macos-x64.txt",
+    "linux-x64": "SHA256SUMS-ubuntu-latest.txt",
+    "linux-arm64": "SHA256SUMS-linux-arm64.txt",
+}
+
+
 def _wanted_asset(names: list[str]) -> str | None:
-    """Имя ассета под текущую ОС (первый подходящий)."""
-    lows = [(n or "").lower() for n in names]
-    if sys.platform == "win32":
-        for n, low in zip(names, lows):
-            if low.endswith(".exe"):
-                return n
+    """Select only an executable for the detected OS and architecture."""
+    import re
+    pattern = _RELEASE_PATTERNS.get(_native_release_target())
+    if not pattern:
         return None
-    if sys.platform == "darwin":
-        keys = ("macos", "darwin", "apple", ".dmg", ".zip")
-    else:
-        keys = ("linux", ".tar.gz", ".appimage", ".zip")
-    for n, low in zip(names, lows):
-        if low.endswith(".exe"):
-            continue
-        if any(k in low for k in keys):
-            return n
-    return None
+    return next((name for name in names if isinstance(name, str) and re.fullmatch(pattern, name, re.I)), None)
 
 
 def check_update(repo: str = UPDATE_REPO) -> dict:
@@ -128,7 +146,7 @@ def check_update(repo: str = UPDATE_REPO) -> dict:
                   for a in data.get("assets", [])]
         want = _wanted_asset([a["name"] for a in assets])
         exe = next((a for a in assets if a["name"] == want), None)
-        platform_manifest={"win32":"SHA256SUMS-windows-latest.txt","darwin":"SHA256SUMS-macos-latest.txt"}.get(sys.platform,"SHA256SUMS-ubuntu-latest.txt")
+        platform_manifest = _RELEASE_MANIFESTS.get(_native_release_target())
         sums=next((x for x in assets if x["name"]==platform_manifest),None)
         if sums is None:
             sums=next((x for x in assets if x["name"]=="SHA256SUMS.txt"),None)

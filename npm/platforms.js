@@ -5,9 +5,11 @@ const RELEASE_TAG = "v1.2.0";
 
 const ASSETS = {
   "win32-x64": "AiPC_Win_1.2.0.exe",
-  "darwin-x64": "AiPC_macOS_1.2.0",
+  "win32-arm64": "AiPC_Win_1.2.0_arm64.exe",
+  "darwin-x64": "AiPC_macOS_1.2.0_x64",
   "darwin-arm64": "AiPC_macOS_1.2.0",
   "linux-x64": "AiPC_Linux_1.2.0",
+  "linux-arm64": "AiPC_Linux_1.2.0_arm64",
 };
 
 function assetName() {

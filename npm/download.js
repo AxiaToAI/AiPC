@@ -32,8 +32,7 @@ function binaryPath() {
 }
 
 async function expectedHash(name) {
-  const os = process.platform === "win32" ? "windows" : process.platform === "darwin" ? "macos" : "ubuntu";
-  const res = await fetch(downloadUrl(`SHA256SUMS-${os}-latest.txt`));
+  const res = await fetch(downloadUrl("SHA256SUMS.txt"));
   let text = "";
   for await (const chunk of res) {
     text += chunk.toString("utf8");
@@ -58,9 +57,6 @@ async function downloadBinary() {
       `aipc-sysik: no prebuilt binary for ${process.platform}-${process.arch}. ` +
       "Use pip (git+https://github.com/AxiaToAI/AiPC.git) or a binary from Releases."
     );
-  }
-  if (process.platform === "darwin" && process.arch === "x64") {
-    console.warn("aipc-sysik: macOS binary is ARM64 (Apple Silicon); Intel Macs need a build from source.");
   }
   const url = downloadUrl(name);
   const dest = path.join(DEST_DIR, name);

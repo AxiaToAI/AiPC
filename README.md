@@ -8,7 +8,7 @@ A local MCP toolkit for screen understanding, desktop control, browser automatio
 
 <p align="center">
   <a href="https://github.com/AxiaToAI/AiPC/releases"><img src="https://img.shields.io/badge/download-Releases-2C575A?style=flat-square" alt="Releases"></a>
-  <a href="docs/TOOL_REFERENCE.md"><img src="https://img.shields.io/badge/MCP-151%20tools-2C575A?style=flat-square" alt="151 tools"></a>
+  <a href="docs/TOOL_REFERENCE.md"><img src="https://img.shields.io/badge/tools-151-2C575A?style=flat-square" alt="151 tools"></a>
   <img src="https://img.shields.io/badge/UI-126%20locales-2C575A?style=flat-square" alt="126 locale variants">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2C575A?style=flat-square" alt="MIT license"></a>
 </p>

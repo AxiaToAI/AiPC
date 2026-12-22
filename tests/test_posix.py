@@ -46,18 +46,33 @@ def test_base_dirs_windows(tmp_path):
     assert str(userprofile) == str(tmp_path)
 
 
-def test_wanted_asset():
-    from aipc.maintenance import _wanted_asset
+def test_wanted_asset(monkeypatch):
+    from aipc import maintenance as M
 
-    names = ["AiPC_Win_1.2.exe", "AiPC_Linux_1.2.tar.gz", "SHA256SUMS.txt"]
-    if sys.platform == "win32":
-        assert _wanted_asset(names) == "AiPC_Win_1.2.exe"
-    elif sys.platform == "darwin":
-        assert _wanted_asset(names + ["AiPC.dmg"]) in ("AiPC.dmg", None)
-    else:
-        assert _wanted_asset(names) == "AiPC_Linux_1.2.tar.gz"
-    assert _wanted_asset([]) is None
-    assert _wanted_asset(["README.md"]) is None
+    names = ["README.md", "SHA256SUMS.txt", "AiPC_Win_1.2.0_Desktop.zip",
+             "AiPC_Win_1.2.0_arm64_Desktop.zip", "AiPC_Win_1.2.0.exe",
+             "AiPC_Win_1.2.0_arm64.exe", "AiPC_macOS_1.2.0",
+             "AiPC_macOS_1.2.0_x64", "AiPC_Linux_1.2.0",
+             "AiPC_Linux_1.2.0_arm64", "hero.webp"]
+    expected = {
+        "windows-x64": "AiPC_Win_1.2.0.exe",
+        "windows-arm64": "AiPC_Win_1.2.0_arm64.exe",
+        "macos-arm64": "AiPC_macOS_1.2.0",
+        "macos-x64": "AiPC_macOS_1.2.0_x64",
+        "linux-x64": "AiPC_Linux_1.2.0",
+        "linux-arm64": "AiPC_Linux_1.2.0_arm64",
+    }
+    for target, name in expected.items():
+        monkeypatch.setattr(M, "_native_release_target", lambda: target)
+        assert M._wanted_asset(names) == name
+        assert M._wanted_asset(list(reversed(names))) == name
+        assert M._wanted_asset([n for n in names if n != name]) is None
+        assert M._wanted_asset([]) is None
+        assert M._wanted_asset(["README.md"]) is None
+    monkeypatch.setattr(M, "_native_release_target", lambda: "linux-x64")
+    assert M._wanted_asset(["AiPC_Linux_1.2.tar.gz"]) == "AiPC_Linux_1.2.tar.gz"
+    monkeypatch.setattr(M, "_native_release_target", lambda: None)
+    assert M._wanted_asset(names) is None
 
 
 def test_confirm_posix_console(monkeypatch):

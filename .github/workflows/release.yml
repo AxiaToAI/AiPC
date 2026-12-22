@@ -1,79 +1,171 @@
 name: release
-
 on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Exact version tag (must match aipc.__version__)"
+        required: true
+        default: "v1.2.0"
+        type: string
   push:
-    tags:
-      - "v*"
+    tags: ["v*"]
+
+concurrency:
+  group: release-${{ github.event.inputs.release_tag || github.ref_name }}
+  cancel-in-progress: false
 
 permissions:
-  contents: write # release artifacts
-  id-token: write # SLSA provenance (OIDC)
-  attestations: write # persist SLSA attestation
+  contents: read
 
 jobs:
   build:
+    name: Build ${{ matrix.target }}
+    timeout-minutes: 45
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - os: windows-latest
-            pattern: "AiPC_Win_*"
-          - os: macos-latest
-            pattern: "AiPC_macOS_*"
-          - os: ubuntu-latest
-            pattern: "AiPC_Linux_*"
-    runs-on: ${{ matrix.os }}
+          - runner: windows-2022
+            target: windows-x64
+            manifest: windows-latest
+            pattern: AiPC_Win_*
+            arch: x64
+          - runner: windows-11-arm
+            target: windows-arm64
+            manifest: windows-arm64
+            pattern: AiPC_Win_*_arm64*
+            arch: arm64
+          - runner: macos-15
+            target: macos-arm64
+            manifest: macos-latest
+            pattern: AiPC_macOS_*
+            arch: arm64
+          - runner: macos-15-intel
+            target: macos-x64
+            manifest: macos-x64
+            pattern: AiPC_macOS_*_x64
+            arch: x64
+          - runner: ubuntu-22.04
+            target: linux-x64
+            manifest: ubuntu-latest
+            pattern: AiPC_Linux_*
+            arch: x64
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+            manifest: linux-arm64
+            pattern: AiPC_Linux_*_arm64
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python -m pip install --upgrade pip
-      - run: pip install -r requirements.txt
-      - run: python -m compileall -q aipc tools
-      - run: python -m pytest tests -q
+          architecture: ${{ matrix.arch }}
+          cache: pip
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test tests/desktop_ui_v12.node.cjs
+      - name: Install Linux runtime test dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth scrot python3-tk libx11-6 libxext6 libxi6 libxtst6
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q aipc tools
       - run: python tools/gen_tools_table.py --check
-      - name: Build binary
-        run: python tools/build_all.py
-      - name: Rename sums per OS
-        shell: bash
-        run: mv dist/SHA256SUMS.txt "dist/SHA256SUMS-${{ matrix.os }}.txt"
-      - name: SLSA provenance (binary + sums)
+      - name: Set up .NET Desktop Runtime for Windows ARM64
+        if: matrix.target == 'windows-arm64'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Python tests (Linux headless)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python -m pytest tests -q
+      - name: Python tests
+        if: runner.os != 'Linux'
+        run: python -m pytest tests -q
+      - run: node --test tests/desktop_ui_v12.node.cjs
+      - name: Build and verify native binaries
+        env:
+          AIPC_RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
+        run: python tools/release_build.py --target ${{ matrix.target }} --manifest ${{ matrix.manifest }}
+      - name: SLSA build provenance
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             dist/${{ matrix.pattern }}
-            dist/SHA256SUMS-${{ matrix.os }}.txt
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+            dist/SHA256SUMS-${{ matrix.manifest }}.txt
+      - uses: actions/upload-artifact@v4
         with:
-          name: aipc-${{ matrix.os }}
+          name: aipc-${{ matrix.target }}
+          if-no-files-found: error
           path: |
             dist/${{ matrix.pattern }}
-            dist/SHA256SUMS-${{ matrix.os }}.txt
+            dist/SHA256SUMS-${{ matrix.manifest }}.txt
 
   publish:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist-all
           merge-multiple: true
-      - name: Add banner
+      - name: Verify matrix artifacts and prepare release images
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
         shell: bash
-        run: cp assets/aipc_poster_before_after_en_v2.png dist-all/
-      - name: Publish GitHub release
+        run: |
+          set -euo pipefail
+          v="${RELEASE_TAG#v}"
+          cd dist-all
+          for f in "AiPC_Win_${v}.exe" "AiPC_Win_${v}_Desktop.zip" "AiPC_Win_${v}_arm64.exe" "AiPC_Win_${v}_arm64_Desktop.zip" "AiPC_macOS_${v}" "AiPC_macOS_${v}_x64" "AiPC_Linux_${v}" "AiPC_Linux_${v}_arm64"; do
+            test -s "$f"
+          done
+          for name in windows-latest windows-arm64 macos-latest macos-x64 ubuntu-latest linux-arm64; do
+            test -s "SHA256SUMS-${name}.txt"
+            sha256sum -c "SHA256SUMS-${name}.txt"
+          done
+          cp ../assets/readme-1.2/{hero,tools,adaptive,performance}.webp .
+          cp ../assets/readme-1.2/studio.png .
+          cat SHA256SUMS-*.txt > SHA256SUMS.txt
+          sha256sum hero.webp tools.webp adaptive.webp performance.webp studio.png >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Create complete draft release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: AiPC 1.2 — Performance & Studio
+          body_path: docs/RELEASE_1_2_NOTES.md
+          draft: true
+          prerelease: false
+          make_latest: false
+          fail_on_unmatched_files: true
           files: dist-all/*
-          body: |
-            ## AiPC 1.2 by SYSIK
-            151 MCP tools, 126 UI locales across 125 languages (new translations are previews), compact profiles, semantic UI differences,
-            consent-based window observation, upgraded policy gates and diagnostics.
-            See README and release checklist; platform-dependent capabilities may be unavailable.
-            Verify SHA256SUMS for your OS before installing. No signature guarantee.
+
+      - name: Verify release assets and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json isDraft,assets > release.json
+          python - <<'PY'
+          import json, pathlib
+          record = json.loads(pathlib.Path("release.json").read_text())
+          assert record["isDraft"], "Release was not a draft"
+          wanted = {p.name: p.stat().st_size for p in pathlib.Path("dist-all").iterdir() if p.is_file()}
+          actual = {a["name"]: a["size"] for a in record["assets"]}
+          assert actual == wanted, (actual.keys(), wanted.keys())
+          print(f"Verified {len(wanted)} remote assets")
+          PY
+          gh release edit "$RELEASE_TAG" --draft=false --latest
