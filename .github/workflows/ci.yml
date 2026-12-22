@@ -25,6 +25,10 @@ jobs:
       - run: python -m compileall -q aipc tools
       - run: python tools/gen_tools_table.py --check
       - run: python -m pytest tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/desktop_ui_v12.node.cjs
 
   lint:
     runs-on: ubuntu-latest

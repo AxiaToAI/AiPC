@@ -3,6 +3,7 @@
 const fs = require("fs");
 const https = require("https");
 const path = require("path");
+const crypto = require("crypto");
 
 const { assetName, downloadUrl } = require("./platforms");
 
@@ -30,12 +31,32 @@ function binaryPath() {
   return name ? path.join(DEST_DIR, name) : null;
 }
 
+async function expectedHash(name) {
+  const os = process.platform === "win32" ? "windows" : process.platform === "darwin" ? "macos" : "ubuntu";
+  const res = await fetch(downloadUrl(`SHA256SUMS-${os}-latest.txt`));
+  let text = "";
+  for await (const chunk of res) {
+    text += chunk.toString("utf8");
+    if (text.length > 65536) throw new Error("Checksum manifest too large");
+  }
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^([a-fA-F0-9]{64})\s+\*?(.+?)\s*$/.exec(line);
+    if (m && m[2] === name) return m[1].toLowerCase();
+  }
+  throw new Error("No matching checksum in release manifest");
+}
+async function sha256(file) {
+  const hash = crypto.createHash("sha256");
+  for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
+  return hash.digest("hex");
+}
+
 async function downloadBinary() {
   const name = assetName();
   if (!name) {
     throw new Error(
       `aipc-sysik: no prebuilt binary for ${process.platform}-${process.arch}. ` +
-      "Use pip (git+https://github.com/SysikNagibator/AiPC.git) or a binary from Releases."
+      "Use pip (git+https://github.com/AxiaToAI/AiPC.git) or a binary from Releases."
     );
   }
   if (process.platform === "darwin" && process.arch === "x64") {
@@ -46,6 +67,7 @@ async function downloadBinary() {
   const tmp = dest + ".part";
   console.log(`aipc-sysik: downloading ${name} ...`);
   fs.mkdirSync(DEST_DIR, { recursive: true });
+  const expected = await expectedHash(name);
   const res = await fetch(url);
   await new Promise((resolve, reject) => {
     const out = fs.createWriteStream(tmp, { mode: 0o755 });
@@ -59,6 +81,7 @@ async function downloadBinary() {
     fs.unlinkSync(tmp);
     throw new Error(`aipc-sysik: downloaded file too small (${size} bytes) — broken download.`);
   }
+  if (await sha256(tmp) !== expected) { fs.unlinkSync(tmp); throw new Error("Release SHA256 mismatch"); }
   fs.renameSync(tmp, dest);
   if (process.platform !== "win32") {
     fs.chmodSync(dest, 0o755);

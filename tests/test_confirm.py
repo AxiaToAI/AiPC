@@ -38,6 +38,7 @@ def _all_tools():
 
 def test_every_tool_has_risk_class():
     for name in _all_tools():
+        assert name in P.TOOL_RISK, name  # never infer safety from a name
         r = P.risk_of(name)
         assert r in ("read", "interact", "mutate", "exec", "network"), name
     assert P.risk_of("no_such_tool_xyz") == "mutate"  # неизвестное — консервативно
@@ -131,7 +132,7 @@ def test_wrap_ask_timed_grants(monkeypatch, ask_mode):
     monkeypatch.setattr("aipc.notify.confirm_action", lambda *a, **k: "timed")
     res = S._wrap("fs_delete", _ok_fn, path="C:\\x")
     assert res == {"ok": True}
-    key = P.allow_key("fs_delete", S._describe("fs_delete", (), {"path": "C:\\x"}))
+    key = P.allow_key("fs_delete", S._grant_subject((), {"path": "C:\\x"}))
     assert P.is_allowed_timed(key) is True
 
 
@@ -216,7 +217,7 @@ def test_wrap_timed_tuple_minutes(monkeypatch, ask_mode):
                         lambda *a, **k: ("timed", 60))
     res = S._wrap("fs_delete", _ok_fn, path="C:\\y")
     assert res == {"ok": True}
-    key = P.allow_key("fs_delete", S._describe("fs_delete", (), {"path": "C:\\y"}))
+    key = P.allow_key("fs_delete", S._grant_subject((), {"path": "C:\\y"}))
     assert P.is_allowed_timed(key) is True
     data = P._load_allows()
     assert 55 * 60 < data[key] - _time.time() <= 60 * 60

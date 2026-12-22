@@ -60,7 +60,7 @@ def test_ssh_opt_in():
         ok, _ = P("C:\\Users\\x\\.ssh\\id_rsa")
         assert not ok  # каталог .ssh всё равно закрыт целиком
         ok, _ = P("C:\\deploy\\id_rsa")
-        assert ok, "opt-in должен открывать ключи вне запретных каталогов"
+        assert not ok, "MCP file reads never expose private authentication keys"
         ok, _ = P("C:\\deploy\\vault.kdbx")
         assert not ok, "kdbx не входит в opt-in"
     finally:
@@ -87,7 +87,7 @@ def test_audit_log_masks():
     blob = "\n".join(lines)
     assert "sup3r" not in blob
     assert "ghp_deadbeef1" not in blob
-    assert "password=***" in blob or "ghp_***" in blob
+    assert "[omitted]" in blob  # v1.2: audit metadata only
 
 
 def test_env_get_masks_value(monkeypatch):

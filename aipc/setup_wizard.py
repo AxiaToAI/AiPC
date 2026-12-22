@@ -5,28 +5,19 @@ from .config import ensure_default_config, load_config, save_config
 
 
 def choose_lang() -> None:
-    """Язык меню: English (база) или русский. Пишет config key "lang"."""
-    from .i18n import t
-    from .menu import MenuItem, run_menu
+    """Save only an explicit selection. Escape/EOF leaves preferences untouched."""
+    from .i18n import locale_name, t
+    from .menu import pause, pick_language, show_card
 
-    try:
-        from .menu import clear_screen
-
-        clear_screen()
-    except Exception:
-        pass
-    idx = run_menu(t("title.lang"),
-                   [MenuItem("English", "en"), MenuItem("Русский", "ru")])
-    if idx == "quit":
+    lang = pick_language()
+    if lang is None:
         return
-    lang = ["en", "ru"][idx]
     cfg = load_config()
     cfg["language"] = lang
-    cfg.pop("lang", None)  # старый ключ больше не нужен
+    cfg.pop("lang", None)
     save_config(cfg)
-    from .menu import show_card, pause
-
-    show_card(t("title.lang"), f'{t("lang.saved")}{lang}', kind="ok")
+    show_card(t("title.lang", lang=lang),
+              t("lang.saved", lang=lang) + locale_name(lang), kind="ok")
     pause()
 
 

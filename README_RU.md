@@ -1,6 +1,11 @@
 <p align="center">
+
+
   <img src="assets/aipc_banner_ru_v1_2.png" alt="AiPC by SYSIK">
 </p>
+
+**AiPC 1.2 Final Performance:** [Измеренное сравнение](docs/PERFORMANCE_1_2.md). 126 вариантов языка, 38 без отмеченных английских подстановок; [точные языковые данные](docs/LANGUAGE_COUNTS.json).
+
 
 <h1 align="center">AiPC by SYSIK</h1>
 
@@ -10,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SysikNagibator/AiPC/releases"><img src="https://img.shields.io/github/v/release/SysikNagibator/AiPC?label=release" alt="release"></a>
+  <a href="https://github.com/AxiaToAI/AiPC/releases"><img src="https://img.shields.io/github/v/release/AxiaToAI/AiPC?label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="platform">
   <img src="https://img.shields.io/badge/python-3.10%2B-green" alt="python">
-  <img src="https://img.shields.io/badge/tools-70-brightgreen" alt="tools">
+  <img src="https://img.shields.io/badge/tools-151-brightgreen" alt="tools">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="license">
   <a href="https://aipc.sysik.mom/ru/"><img src="https://img.shields.io/badge/сайт-aipc.sysik.mom-3DDC84" alt="сайт"></a>
 </p>
@@ -29,6 +34,10 @@
 
 ---
 
+## Графический AiPC Studio
+
+Распакуй Windows Desktop ZIP в папку и открой `AiPC.exe`. Рядом должны остаться `AiPC-Core.exe` и папки `core_runtime`, `gui_runtime`; отдельный процесс MCP для stdio-клиентов. Studio показывает каталог, профили, диагностику, активность и настройки, доступно 126 вариантов интерфейса на 125 отдельных языках. Английский по умолчанию. Новые переводы — предварительные, выполнены машинным переводом/ИИ без сертифицированной вычитки носителями; непроверенные чувствительные фразы явно отмечены `[EN]`. См. [покрытие языков](docs/LANGUAGES.md) и [отчёт по пакетам](docs/LANGUAGE_COUNTS.json). Он не подключается к IDE и не начинает захват автоматически. Из исходников: `python -m aipc gui`. Консольная сборка остаётся для скриптов и MCP.
+
 ## Содержание
 
 - [Что это](#что-это)
@@ -36,7 +45,7 @@
 - [Сначала прочитай: риски](#сначала-прочитай-риски)
 - [Быстрый старт](#быстрый-старт)
 - [Меню `aipc`](#меню-aipc)
-- [70 инструментов](#70-инструмента-для-модели)
+- [151 инструментов](#151-инструментов-для-модели)
 - [Экономия токенов](#экономия-токенов)
 - [Подключение MCP](#подключение-mcp)
 - [Самообновление](#самообновление)
@@ -108,14 +117,14 @@ AiPC даёт ИИ-агенту **настоящее управление тво
 
 ## Быстрый старт
 
-**Windows:** скачайте **`AiPC_Win_1.1.1.exe`** из [Releases](https://github.com/SysikNagibator/AiPC/releases) и запустите двойным щелчком.
+**Windows:** скачайте **`AiPC_Win_1.2.0.exe`** из [Releases](https://github.com/AxiaToAI/AiPC/releases) и запустите двойным щелчком.
 
 | Шаг | Что делать |
 |------|------------|
 | 1 | При первом запуске он **всё настроит сам**: запросит админа один раз (UAC) → скопирует себя в `C:\Program Files\AiPC\` → добавит команду `aipc` в PATH → откроет меню (регистрация MCP в IDE — **явная**: `aipc install --ide cursor` или меню → Настроить → Подключить IDE) |
 | 2 | В вашей IDE обновите MCP-серверы (Refresh / перезапуск) и дайте агенту задачу на простом языке |
 
-**macOS / Linux:** бинарники на той же странице [Releases](https://github.com/SysikNagibator/AiPC/releases) (`AiPC_macOS_*`, `AiPC_Linux_*`), либо установка из исходников:
+**macOS / Linux:** бинарники на той же странице [Releases](https://github.com/AxiaToAI/AiPC/releases) (`AiPC_macOS_*`, `AiPC_Linux_*`), либо установка из исходников:
 
 ```
 npm i -g aipc-sysik   # проще всего: сам скачает бинарь под твою ОС
@@ -177,7 +186,7 @@ aipc install --dry-run   # предпросмотр изменений пере�
 
 ---
 
-## 70 инструментов для модели
+## 151 инструментов для модели
 
 **Зрение (18):** `screen_see`, `screen_region`, `screen_burst`, `window_shot`, `pixel_color`, `ui_snapshot` (по умолчанию активное окно:
 0.69с / 17 узлов против 1.7с / 200 рабочих столов), `ui_find`, `assert_ui`, `windows_list`,
@@ -216,6 +225,18 @@ aipc install --dry-run   # предпросмотр изменений пере�
 Каждый вызов выполняется ровно один раз, сериализованно; каждый вызов попадает в `~/.aipc/audit.log`
 (ротация 2 МБ).
 
+### Пакеты 1.2 (81 новый инструмент)
+- Рабочая папка и данные (28): ограниченное чтение выбранной папки, CSV/JSON, текст, даты и числа.
+- Разработка (22): анализ AST, синтаксиса, HTML/XML/TOML, документации и текста.
+- Семантический UI (10): компактные узлы активного окна, поиск, фокус и различия.
+- Диагностика (15): возможности, лимиты и расчёты бюджетов.
+- Зрение (2): короткий локальный захват с подтверждением, выбранные кадры.
+- Каталог (4): поиск и справка по инструментам без их запуска.
+
+Точные имена, аргументы, риски и описания генерируются из MCP в [tools.json](tools.json). Подробности: [зрение](docs/VISION_OBSERVATION.md), [рабочая папка](docs/WORKSPACE_TOOLS.md), [языки](docs/LANGUAGES.md), [чек-лист](docs/RELEASE_1_2_CHECKLIST.md).
+
+**1.2:** новый терминальный интерфейс, 126 локалей / 125 отдельных языков (английский по умолчанию; новые переводы предварительные), поиск, профили `aipc mcp --profile compact`, `vision`, `workspace`, `developer`, `semantic`, `diagnostics`. Full сохраняет старые имена инструментов. Для vision-модели отправляются выбранные пользователем кадры; это не 60 FPS инференса. Синтетический тест дал около 59 выборок/с, Windows требует отдельного замера.
+
 ## Экономия токенов
 
 - Скриншоты передаются как **нативные MCP image-блоки**: ~65 символов JSON + изображение
@@ -226,8 +247,8 @@ aipc install --dry-run   # предпросмотр изменений пере�
 - Предпочитайте поиск перечислению: `ui_find` / `window_find` / `fs_find` / `process_find`.
 - Все описания инструментов укладываются в одну короткую строку.
 - **Профили** (`aipc mcp --profile ...`): `minimal` (12 инструментов: цикл
-  увидел→сделал→проверил), `browser` (20 инструментов: + веб), `full` (70,
-  по умолчанию). Замер размера схем: full ~12.9K символов, browser ~3.8K,
+  увидел→сделал→проверил), `browser` (20 инструментов: + веб), `full` (151,
+  по умолчанию). Замер размера схем: full содержит 151 схему; выбирайте compact или browser,
   minimal ~2.5K (**−81%** от full).
 
 ---
@@ -241,7 +262,7 @@ AiPC регистрирует себя при каждом запуске мен
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -323,7 +344,7 @@ Replit…) не могут достучаться до `127.0.0.1` — см. р�
 | Команда `aipc` неизвестна | Откройте **новый** cmd (PATH применяется к новым оболочкам); переустановите через `dist\aipc.exe` |
 | Правая стенка меню съезжает | Обновитесь: с 1.0.4.4 кадры рендерятся только через `rich.Panel` фиксированной ширины |
 | Вкладки Chrome не видны | Меню → Настройка → Браузер (добавляет `--remote-debugging-port=9222`), перезапустите Chrome |
-| Старая версия в Program Files | `aipc doctor` подскажет; запустите свежий `dist\AiPC_Win_1.1.1.exe` → UAC → обновлено |
+| Старая версия в Program Files | `aipc doctor` подскажет; запустите свежий `dist\AiPC_Win_1.2.0.exe` → UAC → обновлено |
 | MCP нет в IDE | Выполните `aipc install --list-ides`, затем `aipc install --ide cursor` (или `--all`); предпросмотр — `--dry-run` |
 | Удалить AiPC | `aipc uninstall` (убирает наши MCP-записи, PATH, копию в Program Files; `--yes` для скриптов) |
 | GitHub страница/API 404 или rate-limit | Подождите минуту и повторите; проверьте скоупы токена и прокси; если не проходит — откройте issue с меткой времени |
@@ -358,7 +379,7 @@ python -m aipc selftest
 tools\build_exe.bat
 ```
 
-Выход: `dist\AiPC_Win_1.1.1.exe` (~36 МБ, иконка + publisher version-info) и `dist\AiPC-Setup.exe`.
+Выход: `dist\AiPC_Win_1.2.0.exe` (иконка + publisher version-info) и `dist\AiPC-Setup.exe`.
 Подпись, убирающая синий SmartScreen: см. [docs/SIGNING.md](docs/SIGNING.md) (нужен
 сертификат code-signing: Certum Open Source ~€25/год — самый дешёвый старт).
 

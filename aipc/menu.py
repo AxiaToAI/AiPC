@@ -432,24 +432,10 @@ def _jump_range(items) -> str:
 
 
 def _tools_word(n: int, lang: str) -> str:
-    """N tools с правильным склонением (EN/RU)."""
-    from .i18n import EN, RU
+    """Localized count using the selected language pack."""
+    from .i18n import tools_word
 
-    table = RU if lang == "ru" else EN
-    if lang == "ru":
-        m = abs(n) % 100
-        d = m % 10
-        if 11 <= m <= 14:
-            w = table["tools.many"]
-        elif d == 1:
-            w = table["tools.one"]
-        elif 2 <= d <= 4:
-            w = table["tools.few"]
-        else:
-            w = table["tools.many"]
-    else:
-        w = table["tools.one"] if abs(n) == 1 else table["tools.many"]
-    return f"{n} {w}"
+    return tools_word(n, lang)
 
 
 def _mode_style(state: MenuState) -> str:
@@ -753,16 +739,8 @@ def build_screen(state: MenuState, lang: str, theme: str, width: int,
     return Group(*parts)
 def _tools_count() -> int:
     """Число tools из tools.json (для шапки)."""
-    try:
-        import json
-        from pathlib import Path
-
-        tj = Path(__file__).resolve().parent.parent / "tools.json"
-        if tj.exists():
-            return len(json.loads(tj.read_text(encoding="utf-8")).get("tools", []))
-    except Exception:
-        pass
-    return 0
+    from .tui_v12 import read_catalog
+    return len(read_catalog())
 
 
 def build_state(title: str, items: List[MenuItem], groups: Optional[List[List[str]]],
@@ -919,10 +897,6 @@ def splash(console, duration: float = 1.0) -> None:
                 _time.sleep(per)
     except Exception:
         pass
-    try:
-        clear_screen()
-    except Exception:
-        pass
 
 
 def _animations_on() -> bool:
@@ -987,155 +961,176 @@ def intro_reveal(live, state: MenuState, size) -> None:
         pass
 
 
+def _desk_key(ch: str) -> str:
+    if ch in ('\r', '\n'):
+        return 'enter'
+    if ch == '\x1b':
+        return 'esc'
+    if ch in ('\x08', '\x7f'):
+        return 'backspace'
+    if ch == '\t':
+        return 'tab'
+    if ch == '\x03' or not ch:
+        return 'interrupt'
+    return 'char:'+ch if ch.isprintable() else 'unknown'
+
+
+def _desk_windows_key() -> str:
+    import msvcrt
+    ch = msvcrt.getwch()
+    if ch in ('\x00', '\xe0'):
+        return {'H': 'up', 'P': 'down', 'K': 'up', 'M': 'down',
+                'G': 'home', 'O': 'end'}.get(msvcrt.getwch(), 'unknown')
+    return _desk_key(ch)
+
+
+def _desk_posix_key(fd: int) -> str:
+    """Use raw bytes throughout so buffered text cannot swallow an escape suffix."""
+    import codecs
+    import select
+    byte = os.read(fd, 1)
+    if byte == b'\x1b':
+        suffix = b''
+        while len(suffix) < 6 and select.select([fd], [], [], 0.045)[0]:
+            c = os.read(fd, 1)
+            if not c:
+                break
+            suffix += c
+            if suffix not in (b'[', b'O') and (c.isalpha() or c == b'~'):
+                break
+        if not suffix:
+            return 'esc'
+        return {b'[A': 'up', b'[B': 'down', b'[C': 'down', b'[D': 'up',
+                b'[H': 'home', b'[F': 'end', b'OH': 'home', b'OF': 'end',
+                b'[1~': 'home', b'[4~': 'end', b'[7~': 'home', b'[8~': 'end'}.get(suffix, 'unknown')
+    if not byte:
+        return 'interrupt'
+    decoder = codecs.getincrementaldecoder(sys.stdin.encoding or 'utf-8')(errors='replace')
+    for _ in range(5):
+        ch = decoder.decode(byte)
+        if ch:
+            return _desk_key(ch)
+        if not select.select([fd], [], [], 0.15)[0]:
+            break
+        byte = os.read(fd, 1)
+        if not byte:
+            break
+    return 'unknown'
+
+
+def _switch_desk_language(state, code):
+    """Translate existing items in place, keeping caller indices and permission mode."""
+    from .config import load_config, save_config
+    from .i18n import EN, t
+
+    cfg = load_config()
+    cfg['language'] = code
+    cfg.pop('lang', None)
+    save_config(cfg)
+    # Callers pass translated strings, including submenus with non-canonical IDs.
+    old_lang = state.lang
+    keys = ('title.', 'menu.', 'service.', 'setup.', 'theme.', 'mode.', 'update.')
+    lookup = {t(k, lang=old_lang): k for k in EN if k.startswith(keys)}
+    def translate(value):
+        return t(lookup[value], lang=code) if value and value in lookup else value
+    state.title = translate(state.title)
+    state.items = [MenuItem(translate(it.label), it.key, translate(it.hint)) for it in state.items]
+    state.lang = code
+    try:
+        from .maintenance import cached_update_notice
+        state.notice = cached_update_notice(code)
+    except (OSError, ValueError):
+        state.notice = ''
+
+
+def _desk_loop(console, state, *, language_only=False):
+    from contextlib import ExitStack
+    from rich.live import Live
+    from .tui_v12 import Desk, handle, open_languages, read_catalog, render
+
+    desk = Desk(cursor=state.selected, language_only=language_only)
+    if language_only:
+        open_languages(state, desk)
+    def frame():
+        return render(state, desk, *_term_size(console))
+
+    with ExitStack() as stack:
+        if os.name == 'nt':
+            read = _desk_windows_key
+        else:
+            import termios
+            import tty
+            fd = sys.stdin.fileno()
+            old = termios.tcgetattr(fd)
+            stack.callback(termios.tcsetattr, fd, termios.TCSADRAIN, old)
+            tty.setcbreak(fd)
+            read = lambda: _desk_posix_key(fd)
+        # A single owner of the alternate buffer; never clear scrollback.
+        with Live(frame(), console=console, screen=True, auto_refresh=False) as live:
+            while True:
+                event, value = handle(state, desk, read())
+                if event == 'quit':
+                    return None if language_only else 'quit'
+                if event == 'select':
+                    return value
+                if event == 'load_catalog':
+                    desk.catalog = read_catalog()
+                if event == 'language':
+                    if language_only:
+                        return value
+                    try:
+                        _switch_desk_language(state, value)
+                    except (OSError, ValueError) as err:
+                        from .i18n import t
+                        state.notice = f"{t('act.error', lang=state.lang)}: {type(err).__name__}"
+                    desk.page, desk.cursor, desk.query = 'actions', desk.home_cursor, ''
+                if event != 'noop':
+                    live.update(frame(), refresh=True)
+
+
+def _terminal_console():
+    from rich.console import Console
+    return Console(highlight=False, legacy_windows=False,
+                   color_system='auto', no_color='NO_COLOR' in os.environ)
+
+
 def run_menu(title: str, items: List[MenuItem], hint: Optional[str] = None,
              splash_first: bool = False, show_title: bool = True, box=None,
              groups: Optional[List[List[str]]] = None) -> int | str:
-    """Меню новым движком: один Live в альт-буфере, кадр только по событию.
-
-    show_title/box оставлены для совместимости (рамка всегда ROUNDED-стиля).
-    hint — зарезервировано (футер строится из i18n). Возвращает index/'quit'.
-    """
+    """Open the dashboard. Returns original item index or 'quit'; no action on render."""
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        return _fallback_numeric_menu(title, items)
     _ensure_utf8()
     _enable_windows_ansi()
-
-    try:
-        from rich.console import Console
-    except ImportError:
-        return _fallback_numeric_menu(title, items)
-
-    if not sys.stdin.isatty():
-        return _fallback_numeric_menu(title, items)
-
-    import os as _os
-
-    no_color = "NO_COLOR" in _os.environ
-    console = Console(highlight=False, legacy_windows=False,
-                      color_system="auto", no_color=no_color)
+    console = _terminal_console()
     state = build_state(title, items, groups, 0, show_title=show_title)
-    numbers = display_numbers(items)
-
-    if splash_first and _animations_on():
+    if splash_first and _animations_on() and not (state.no_color or state.ascii):
         splash(console)
-
-    if os.name != "nt":
-        return _posix_menu_loop(console, state)
-
-    from rich.live import Live
-
-    def _refresh(live, size):
-        try:
-            live.update(_render(state, size[0]), refresh=True)
-        except Exception:
-            pass
-
-    size = _term_size(console)
-    _alt_buffer(True)
     try:
-        with Live(_render(state, size[0]), console=console,
-                  screen=True, auto_refresh=False) as live:
-            if splash_first and _animations_on():
-                intro_reveal(live, state, size)
-                live.update(_render(state, size[0]), refresh=True)
-            while True:
-                try:
-                    key = _read_key_wide()
-                except (OSError, EOFError, KeyboardInterrupt) as e:
-                    _menu_log(f"input-error {type(e).__name__}")
-                    return _fallback_numeric_menu(title, items)
-                _menu_log(f"key={key!r} selected={state.selected}")
-                if key == "lang":
-                    # L: смена языка на лету, выбор и размеры сохраняем
-                    sel, size = state.selected, _term_size(console)
-                    toggle_language()
-                    state = build_state(title, items, groups, sel,
-                                        show_title=show_title)
-                    numbers = display_numbers(items)
-                    _refresh(live, size)
-                    continue
-                action, val = apply_key(state.selected, len(state.items), key,
-                                        numbers)
-                if action == "quit":
-                    _menu_log("return quit")
-                    return "quit"
-                if action == "select":
-                    _menu_log(f"return idx={val}")
-                    return val
-                if action == "move" and val != state.selected:
-                    state.selected = val
-                    size = _term_size(console)
-                    _refresh(live, size)
-                # noop/unknown — кадр не трогаем (нечего перерисовывать)
-    finally:
+        return _desk_loop(console, state)
+    except (OSError, EOFError, KeyboardInterrupt):
+        return 'quit'
+
+
+def pick_language() -> str | None:
+    """Choose a language by endonym/code. Never saves a choice automatically."""
+    from .i18n import t
+    from .tui_v12 import locales
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        choices = locales()
+        for idx, (code, name) in enumerate(choices, 1):
+            print(f'{idx:2d}. {code:6} {name}')
         try:
-            _alt_buffer(False)
-        except Exception:
-            pass
-
-
-def _posix_menu_loop(console, state: MenuState):
-    """Запасной цикл для POSIX: та же навигация, перерисовка через clear."""
-    import termios
-    import tty
-
-    def show():
-        try:
-            console.clear()
-        except Exception:
-            pass
-        console.print(_render(state, _term_size(console)[0]))
-
-    show()
-
-    fd = sys.stdin.fileno()
-    old = termios.tcgetattr(fd)
-    numbers = display_numbers(state.items)
+            answer = input(t('title.lang')+'> ').strip().casefold()
+        except (KeyboardInterrupt, EOFError):
+            return None
+        return next((code for i, (code, _) in enumerate(choices, 1)
+                     if answer in (code.casefold(), str(i))), None)
     try:
-        tty.setraw(fd)
-        while True:
-            ch = sys.stdin.read(1)
-            key = "unknown"
-            if ch == "\x1b":
-                nxt = sys.stdin.read(1)
-                if nxt == "[":
-                    nxt2 = sys.stdin.read(1)
-                    key = {"A": "up", "B": "down", "H": "home", "F": "end"}.get(nxt2, "unknown")
-                    if key == "unknown" and nxt2 in ("1", "4"):
-                        # ESC[1~ (Home), ESC[4~ (End)
-                        sys.stdin.read(1)
-                        key = "home" if nxt2 == "1" else "end"
-                else:
-                    return "quit"
-            elif ch in ("w", "W", "k", "K", "ц", "Ц"):
-                key = "up"
-            elif ch in ("s", "S", "j", "J", "ы", "Ы"):
-                key = "down"
-            elif ch in ("l", "L", "д", "Д"):
-                key = "lang"
-            elif ch == "\r" or ch == "\n":
-                key = "enter"
-            elif ch in ("q", "Q", "й", "Й"):
-                key = "quit"
-            elif ch.isdigit():
-                key = ch
-            if key == "lang":
-                sel = state.selected
-                toggle_language()
-                state = build_state(state.title, state.items, state.groups,
-                                    sel, show_title=state.show_title)
-                numbers = display_numbers(state.items)
-                show()
-                continue
-            action, val = apply_key(state.selected, len(state.items), key,
-                                    numbers)
-            if action == "quit":
-                return "quit"
-            if action == "select":
-                return val
-            if action == "move" and val != state.selected:
-                state.selected = val
-                show()
-    finally:
-        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+        state = build_state(t('title.lang'), [], None, 0)
+        return _desk_loop(_terminal_console(), state, language_only=True)
+    except (OSError, EOFError, KeyboardInterrupt):
+        return None
 
 
 def _ui_opts():
@@ -1225,8 +1220,6 @@ def _fallback_numeric_menu(title: str, items: List[MenuItem]):
     from .i18n import t as _t
 
     print(f"=== {title} ===")
-    print(LOGO_BLOCK)
-    print(LOGO_SUB)
     print()
     for i, it in enumerate(items, 1):
         print(f"  {i}. {it.label}")
@@ -1243,4 +1236,4 @@ def _fallback_numeric_menu(title: str, items: List[MenuItem]):
             return n - 1
     except ValueError:
         pass
-    return 0
+    return 'quit'

@@ -1,0 +1,42 @@
+{
+  "tiktoken": "0.14.0",
+  "definition": "MCP result as compact JSON, excl JSON-RPC envelope/model template; not billed tokens.",
+  "counts": {
+    "full": {
+      "list_tools": {
+        "utf8_bytes": 49376,
+        "o200k_base": 10598,
+        "cl100k_base": 10306
+      },
+      "revision": {
+        "utf8_bytes": 266,
+        "o200k_base": 94,
+        "cl100k_base": 93
+      }
+    },
+    "compact": {
+      "list_tools": {
+        "utf8_bytes": 7562,
+        "o200k_base": 1701,
+        "cl100k_base": 1649
+      },
+      "revision": {
+        "utf8_bytes": 267,
+        "o200k_base": 99,
+        "cl100k_base": 98
+      }
+    },
+    "minimal": {
+      "list_tools": {
+        "utf8_bytes": 3864,
+        "o200k_base": 867,
+        "cl100k_base": 840
+      },
+      "revision": {
+        "utf8_bytes": 267,
+        "o200k_base": 95,
+        "cl100k_base": 94
+      }
+    }
+  }
+}

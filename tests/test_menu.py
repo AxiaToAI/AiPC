@@ -54,7 +54,7 @@ def make_state(lang="en", theme="green", mode="ask", selected=0,
         groups=[list(g) for g in GROUPS], selected=selected, mode=mode,
         lang=lang, theme=theme, core_running=running, version=str(_ver),
         no_color=no_color, ascii=ascii, cwd="C:\\Users\\sysik",
-        center=False, tools=70, show_title=False)
+        center=False, tools=151, show_title=False)
 
 
 def render_text(state, w, color="truecolor"):
@@ -149,7 +149,7 @@ def test_ru_screen_no_english_labels():
     text = _plain(render_text(make_state("ru"), 80))
     for word in ("mode", "tools", "select"):
         assert not re.search(rf"\b{word}\b", text), word
-    assert "режим" in text and "инструментов" in text
+    assert "режим" in text and "151 инструмент" in text
 
 
 # --- позиции (колонки блока) ---
@@ -336,7 +336,7 @@ def test_header_mockup_content():
     text = _plain(render_text(make_state("en", running=False), 80))
     assert "by SYSIK" in text and f"v{_ver}" in text
     assert "core" in text and "stopped" in text
-    assert "70 tools" in text
+    assert "151 tools" in text
     assert "[ask]" not in text
     assert "mode ask" in text
 

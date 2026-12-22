@@ -15,7 +15,7 @@ Zed, Cline, OpenCode, Gemini CLI, Codex CLI и ещё 30+ — полная та�
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -28,7 +28,7 @@ Zed, Cline, OpenCode, Gemini CLI, Codex CLI и ещё 30+ — полная та�
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\path\\to\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\path\\to\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -73,4 +73,4 @@ Zed, Cline, OpenCode, Gemini CLI, Codex CLI и ещё 30+ — полная та�
   экранов, файлов, веба, браузера, SSH и буфера помечены `{"untrusted": true}`.
 - Ошибки структурные: `{"ok": false, "reason": "...", "hint": "..."}`.
 - Паника: человек замораживает всё через `aipc panic` или Ctrl+Alt+Shift+K.
-- Исходники + доки: https://github.com/SysikNagibator/AiPC (MIT).
+- Исходники + доки: https://github.com/AxiaToAI/AiPC (MIT).

@@ -1,0 +1,343 @@
+{
+  "sdk": "1.30.0",
+  "python": "3.13.15",
+  "measurement": "fresh process / warm OS cache; bytes not tokens",
+  "results": {
+    "v1.1.1::full": {
+      "meta": {
+        "tools": 70,
+        "tools_list_bytes": 21498,
+        "tools_list_sha256": "510144997b30805986be005be3a18700a65c3bb9386a5bb5112c54c21be36b3d",
+        "input_schema_bytes": 11765,
+        "description_bytes": 5835
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 1132.35,
+          "p95_ms": 1308.516
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 5.133,
+          "p95_ms": 6.016
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 4.333,
+          "p95_ms": 5.13
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.332,
+          "p95_ms": 2.871
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 7.207,
+          "p95_ms": 9.093
+        }
+      }
+    },
+    "v1.1.1::minimal": {
+      "meta": {
+        "tools": 12,
+        "tools_list_bytes": 3905,
+        "tools_list_sha256": "9b5ef50e4b7e0d3475355aceed04ad9de4583085edaa881586fdbdcaec50cf5e",
+        "input_schema_bytes": 2237,
+        "description_bytes": 1022
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 1065.905,
+          "p95_ms": 1152.743
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 3.202,
+          "p95_ms": 3.996
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 2.669,
+          "p95_ms": 3.22
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.183,
+          "p95_ms": 2.745
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 7.253,
+          "p95_ms": 8.171
+        }
+      }
+    },
+    "rounded::full": {
+      "meta": {
+        "tools": 151,
+        "tools_list_bytes": 49376,
+        "tools_list_sha256": "9c6261f9c23475fefa1ee3fca22b2c3ae6f1825ee0963622aac8be7a6feba6fe",
+        "input_schema_bytes": 30954,
+        "description_bytes": 9639
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 1020.27,
+          "p95_ms": 1129.93
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 7.908,
+          "p95_ms": 9.361
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 6.987,
+          "p95_ms": 8.388
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.442,
+          "p95_ms": 2.895
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.265,
+          "p95_ms": 4.852
+        },
+        "catalog_read": {
+          "n": 56,
+          "median_ms": 4.081,
+          "p95_ms": 5.128
+        },
+        "safe_syntax": {
+          "n": 56,
+          "median_ms": 4.108,
+          "p95_ms": 4.769
+        }
+      }
+    },
+    "rounded::minimal": {
+      "meta": {
+        "tools": 12,
+        "tools_list_bytes": 3864,
+        "tools_list_sha256": "a8c330c5e0c2807564341b2b04095e2570c4416d0b98d51ce3a309bfa8e2cd86",
+        "input_schema_bytes": 2602,
+        "description_bytes": 616
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 899.195,
+          "p95_ms": 971.223
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 3.102,
+          "p95_ms": 3.559
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 2.645,
+          "p95_ms": 3.397
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.105,
+          "p95_ms": 2.674
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.315,
+          "p95_ms": 5.004
+        }
+      }
+    },
+    "rounded::compact": {
+      "meta": {
+        "tools": 20,
+        "tools_list_bytes": 7562,
+        "tools_list_sha256": "1cfab31480e5f6d80d1f28be9a7320efb7a1f5d6a7aaf1a2e98bc8779b60820d",
+        "input_schema_bytes": 5073,
+        "description_bytes": 1358
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 919.397,
+          "p95_ms": 1026.347
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 3.591,
+          "p95_ms": 3.914
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 2.804,
+          "p95_ms": 3.383
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 1.998,
+          "p95_ms": 2.47
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.092,
+          "p95_ms": 4.487
+        },
+        "catalog_read": {
+          "n": 56,
+          "median_ms": 4.017,
+          "p95_ms": 4.378
+        }
+      }
+    },
+    "adaptive::full": {
+      "meta": {
+        "tools": 151,
+        "tools_list_bytes": 49376,
+        "tools_list_sha256": "9c6261f9c23475fefa1ee3fca22b2c3ae6f1825ee0963622aac8be7a6feba6fe",
+        "input_schema_bytes": 30954,
+        "description_bytes": 9639,
+        "revision_response_bytes": 266
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 1026.921,
+          "p95_ms": 1085.274
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 8.526,
+          "p95_ms": 10.84
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 6.387,
+          "p95_ms": 7.715
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.435,
+          "p95_ms": 3.027
+        },
+        "check_schema_revision": {
+          "n": 56,
+          "median_ms": 2.166,
+          "p95_ms": 2.886
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.176,
+          "p95_ms": 4.686
+        },
+        "catalog_read": {
+          "n": 56,
+          "median_ms": 3.996,
+          "p95_ms": 4.488
+        },
+        "safe_syntax": {
+          "n": 56,
+          "median_ms": 4.029,
+          "p95_ms": 5.04
+        }
+      }
+    },
+    "adaptive::minimal": {
+      "meta": {
+        "tools": 12,
+        "tools_list_bytes": 3864,
+        "tools_list_sha256": "a8c330c5e0c2807564341b2b04095e2570c4416d0b98d51ce3a309bfa8e2cd86",
+        "input_schema_bytes": 2602,
+        "description_bytes": 616,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 915.859,
+          "p95_ms": 971.834
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 2.894,
+          "p95_ms": 3.414
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 2.491,
+          "p95_ms": 2.931
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.08,
+          "p95_ms": 2.729
+        },
+        "check_schema_revision": {
+          "n": 56,
+          "median_ms": 2.139,
+          "p95_ms": 2.848
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.178,
+          "p95_ms": 4.881
+        }
+      }
+    },
+    "adaptive::compact": {
+      "meta": {
+        "tools": 20,
+        "tools_list_bytes": 7562,
+        "tools_list_sha256": "1cfab31480e5f6d80d1f28be9a7320efb7a1f5d6a7aaf1a2e98bc8779b60820d",
+        "input_schema_bytes": 5073,
+        "description_bytes": 1358,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 7,
+          "median_ms": 961.127,
+          "p95_ms": 993.8
+        },
+        "tools_list_first": {
+          "n": 7,
+          "median_ms": 3.772,
+          "p95_ms": 4.269
+        },
+        "tools_list_warm": {
+          "n": 56,
+          "median_ms": 2.879,
+          "p95_ms": 3.472
+        },
+        "prompts_list": {
+          "n": 56,
+          "median_ms": 2.21,
+          "p95_ms": 2.799
+        },
+        "check_schema_revision": {
+          "n": 56,
+          "median_ms": 2.143,
+          "p95_ms": 2.629
+        },
+        "status": {
+          "n": 56,
+          "median_ms": 4.27,
+          "p95_ms": 5.46
+        },
+        "catalog_read": {
+          "n": 56,
+          "median_ms": 4.165,
+          "p95_ms": 5.025
+        }
+      }
+    }
+  }
+}

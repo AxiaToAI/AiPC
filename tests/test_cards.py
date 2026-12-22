@@ -29,7 +29,8 @@ def test_card_renders_title_body():
             assert cell_len(s) == 76, s
 
 
-def test_card_kinds_border_colors():
+def test_card_kinds_border_colors(monkeypatch):
+    monkeypatch.delenv("NO_COLOR", raising=False)
     assert "38;2;255;107;107" in render_panel("T", "b", "err")  # красный
     assert "38;2;61;220;132" in render_panel("T", "b", "ok")  # акцент green
     assert "249;241;165" in render_panel("T", "b", "warn")  # жёлтый
@@ -37,7 +38,8 @@ def test_card_kinds_border_colors():
         assert "\x1b[48" not in render_panel("T", "b", kind)  # без заливок
 
 
-def test_card_themes():
+def test_card_themes(monkeypatch):
+    monkeypatch.delenv("NO_COLOR", raising=False)
     from aipc.config import load_config, save_config
 
     cfg = load_config()
@@ -54,6 +56,11 @@ def test_card_themes():
         ui["theme"] = old
         cfg["ui"] = ui
         save_config(cfg)
+
+
+def test_card_respects_no_color(monkeypatch):
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert "\x1b[" not in render_panel("T", "b", "err")
 
 
 def test_card_ascii(monkeypatch):

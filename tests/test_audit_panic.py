@@ -108,7 +108,7 @@ def test_loop_guard_and_reset():
         res = S._wrap("sys_info", fn)
         assert res["reason"] == "loop_guard" and "hint" in res
         # другой вызов сбрасывает счётчик
-        assert S._wrap("net_check", fn, host="h") == {"ok": True}
+        assert S._wrap("aipc_status", fn) == {"ok": True}  # another read-only call
         assert S._wrap("sys_info", fn) == {"ok": True}
     finally:
         _restore_safety(old)

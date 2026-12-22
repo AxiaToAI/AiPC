@@ -1,0 +1,1806 @@
+{
+  "af": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "e5bce0bd7f956de4c33ea1e0a70f3256f1ec7a61a302b0f0f32e944d5570abfe",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 20,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "am": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "ec2a306c2e8c6c150087f147edbc3004e5949ff0fd4200309fa2cae692405d0d",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.idle"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "as": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "94baf70ed9a4a3250a2b7182bd6a7d9abc3acd323ee1a260c49d14569baa9136",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ast": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "048bec39fa6994cd5fbfd3501511036fa704414f50acd03b9a496a8082429404",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "az": {
+    "english_fallback_excluded_from_sample": 3,
+    "english_fallback_total": 18,
+    "pack_sha256": "d29338f1aefba447610d737da8ee7dbc206e1514e390ee97951825f7c2097a5f",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 19,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "ba": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 28,
+    "pack_sha256": "939a4c1343257d925057db6b44c6d8a9722cd438655c79b968b82a2f3e6e819c",
+    "reviewed_keys_total": 0,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "be": {
+    "english_fallback_excluded_from_sample": 3,
+    "english_fallback_total": 17,
+    "pack_sha256": "0189efaded10d4b3ec8f8461a62b65294e1a84c2db58db4bd5e26c5b65d92a92",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 20,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [
+      "desktop.settings_desc"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "bg": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "c7df30a698dab7baa09909f50686ba1aac2b8f6db3c7cef2de797ef78ed02eb5",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "bho": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "74f3c38f2e85731bd18b00d7c6910d79014402236db95e9328fab77080ce29de",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "bn": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "9b22cf17376f17b8ab49678f8894447a841cbbdd24f40eb9cb69a8630252d740",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "bo": {
+    "english_fallback_excluded_from_sample": 7,
+    "english_fallback_total": 24,
+    "pack_sha256": "dc6aa378143e776e37f1e4ab6c9b474316856e6116abade1d2f39cba7e4f8439",
+    "reviewed_keys_total": 8,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "br": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 19,
+    "pack_sha256": "732db6c0c73c0c8abaebb0f733791abd0ab12c54333896bd86ab5b5c069142fb",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 11,
+    "sampled_reviewed_keys": [
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.save",
+      "tui.no_matches",
+      "desktop.settings_desc",
+      "desktop.no_events"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 7
+  },
+  "bs": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "d6fd8f49a72c33b510b14d8b414b41301b6d7d4ed1f963ebd148acdfa065087b",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "ca": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "f0ee40a03b2bddd347339d37e2ee6322ba89927b6b6dfd24c48660998a1af934",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "ceb": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "a274b84724bd7a41c4a98ea06af244ab2185620fd328428e2a603f1a62516638",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "co": {
+    "english_fallback_excluded_from_sample": 6,
+    "english_fallback_total": 21,
+    "pack_sha256": "e76e024bcea98e9770142ca5d67fe211ced952098c7a5fc80cf7ce5338e96407",
+    "reviewed_keys_total": 7,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "cs": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "f8a7f75893c8ed6e618168cf5a79ad3b9cd1008ff6465976755248567d30e600",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "cy": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "3c5314bbdcb15e48099162a89a987676f4428dcecf790a310778721a0a7630c3",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "da": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "86589d42eafd23ac9626f04606636d3a90ba0f29a1c5f9f9764c9aa4284043d0",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "dv": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 21,
+    "pack_sha256": "03194f3293d27a7e922140bde4e645650710e0602c4092b5826162b710f765fe",
+    "reviewed_keys_total": 7,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "dz": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 26,
+    "pack_sha256": "845119cbdc9cd1334e3e4521246c5c966802831abda077c73fca46a4ccee715a",
+    "reviewed_keys_total": 2,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "el": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "87f7c55b8f86be4a85fc077d48d1fa31de2501a5d44a5e90e4a1f6afbf0c7a1e",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 22,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.no_matches"
+    ],
+    "severe_keys": [],
+    "status": "human_review_suggested",
+    "territory_hints": [
+      [
+        "setup.ssh.port",
+        "PT"
+      ]
+    ],
+    "tested": 16,
+    "top1": 15
+  },
+  "eo": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "a3a89ae249ed0cb4ea70ad6600fe4d2eb2621c2a23807fa747b97a32e0f39ad3",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "et": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "6ee9eb943cc5ea666e38d5c79e5ecd1181daa10afd0dca36c5c9cf5a7c153b0c",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "eu": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "96039474a5f5c6c8b1ccd538dc64f9753e9f36cddbe1a284691be7dbb3a086a6",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 10
+  },
+  "fa": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "4982a0690f8684de68d2b9d3ab5d874f0e3c5298f5697695722aeea5e3867a15",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "fi": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "002f734bb1fdcc6377ca19f303738bd0c57bfd45982fbfaf11104c1f9dbebe11",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "fil": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "39efce54d530c6832783d7c09d083a1bb07ab11fed94aaf150d5c8cd2c11b5d3",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "fo": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 19,
+    "pack_sha256": "702589c46af8d53c14e00dabe5b0dd00dfa039025118b744e248e4fee90d8d2e",
+    "reviewed_keys_total": 9,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "fy": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "304d9cd9e18f45b07e1626c12e91137993ed9dfba01ffa59b3ab4e41528f1f85",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "ga": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "9b54f47035cf4d62e6012afc33f8a0c67b681baa4dc886762ae344c6927fd871",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto",
+      "desktop.disconnected"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "gd": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "768024cc0fe9d3ddc0eab8b7636f0ae5a576accbeae5d8228ea381ed0f5455b2",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 8
+  },
+  "gl": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "13c0ae93f92edcb634e56246b511c99941beeafddf33652eaff39c98a03bf3cd",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "gn": {
+    "english_fallback_excluded_from_sample": 7,
+    "english_fallback_total": 20,
+    "pack_sha256": "f325322ed36e28764c00ec402fd05cf29add5c88de124477e8c8aa164846b440",
+    "reviewed_keys_total": 8,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "gu": {
+    "english_fallback_excluded_from_sample": 3,
+    "english_fallback_total": 18,
+    "pack_sha256": "c0e15be446d0f0ec0906162aabb1832dd877f34220a669434c69fdf25f9d9d12",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 20,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.no_matches",
+      "desktop.idle",
+      "tui.search"
+    ],
+    "severe_keys": [
+      "desktop.idle"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ha": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "a781e533615b29e06b13366492c591ea9be8a665ffa1e789dffd73680f6c8f3a",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.save",
+      "st.menu",
+      "desktop.idle"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [
+      [
+        "ide.none",
+        "GR"
+      ]
+    ],
+    "tested": 16,
+    "top1": 8
+  },
+  "haw": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "bd3d667451fc2687b0affa765f8f8357eb2dd3de9072e4da017eefcb8722ef11",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "he": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "afcb8e16e45b579329040aaa86a88fb63a00b23bdba609a2617b04b89119b0d3",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "desktop.idle"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "hr": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "9830fd40131d91fb8aec643cde54f46fdd634801f95e46b3177aadcaa347a082",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "ht": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "dff26bd159f223ae1ce7033f258ed340b3622dde2b86711137603ac03f6b8523",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "hu": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "6870d01431d6a4ced29c0634e1382bbad2e983ba4b9423d16ae32cfbcb386426",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "hy": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "d1452473ef9fd16857c6270f774b4d05b26f6c6d0669ea52639ca81ebcae614b",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ig": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "45782a797b18a901db1ab53b4777cafd5f5d1521b3b3d33e1a99fbd8d7ff30a9",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "is": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "b4b216e1483839217188b0c0cceaa120832b041bb90d58eec2d880e7ad1e4ffc",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto",
+      "desktop.disconnected"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "jv": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "cd441ba1ef6c5af6bd5ea3a6f6d96b3742a850eb3d40e0f69bdeb638f699f121",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 9
+  },
+  "ka": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "20b68c31b86c01a817d35b65f7202591756ccc1a69ed646cfe5227eae6bb413d",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 14,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "tui.no_matches"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "kk": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "0e97fd6dcef926b29b1dbe2bd79c2d189c5bb70ae9056f50b67aee1410bb8855",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "km": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "539f20f0f8b2df501ea418fbe8f1615ea9e2d1fe2f1f037f8a52dd50ffc204e3",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "kn": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "fc2ac180cd33c004afdf265ffda37be026c350f9f843c29b1758e667a56e6885",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 14,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.save",
+      "tui.no_matches",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.settings_desc"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 10
+  },
+  "ku": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "5533d93d9ee25bc649627ae02c194781a05ae8184bcb75aacd2c898a523eaa7c",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro"
+    ],
+    "severe_keys": [
+      "desktop.save"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ky": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "1b7a6c61154971fa59144edd3e959f289667fc147e995b1eacf2e91fadd7c1f7",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "la": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "8a2a910a50c4cc81b37a49d0cc3168c712b5af5ebea9319dbbdf7ee2781781db",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 11,
+    "sampled_reviewed_keys": [
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "lb": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "da2efca768d7b703b85b8e85419ca3d01f8fa3e929113a6cd20e91df92771ba9",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "lg": {
+    "english_fallback_excluded_from_sample": 6,
+    "english_fallback_total": 22,
+    "pack_sha256": "bfb64730ade5f2bc60726b5eb908880457a3142c65ddffa8485b09b856e84064",
+    "reviewed_keys_total": 7,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "lo": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "1a4bf695d8ab9d2d5d0a85409fe7ba2d22bf8e7404979171edc5810a42fd917a",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "tui.shortcuts"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "lt": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "e8876f8ddae2dcf6cd3d26b57068c398cb8130e9befb2e4ad92d3b6afda84349",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "lv": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "baa5a97f9456ba997e312ba9d072e369536094333bb552f916359e91f42833e1",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "mg": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "82e944720367b53244a5ffbf0fe07f81dc11843e9f8ad9ab3f299869c5759e31",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 13,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.save"
+    ],
+    "severe_keys": [
+      "desktop.save"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 7
+  },
+  "mi": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "02b4967777e212682701b200d0765f6660ad99803c1a2f109c9223255a2df68d",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "mk": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "d69f23d648a3f3adc305fd09ed2bbd538bbc8032d6640eeadeefb4e887ae9a3c",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ml": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "fa9ce1fdc6d70122eccc4317861341a005e28fea0692d38b9b179c0798322e73",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "mn": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "c191bf2f387be9662b5234f7f46e224af9cec7eef6e3b83f87b8e1acb93b9338",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "mr": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "01383119bd151724501b6af7430274e8e577a82982e8b21def5f9b907e81e1ce",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "ms": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "07c13818c54767f600b6bf79918257d83c5dc971544259ae9c276e563099f1bc",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "mt": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "c1b2107abf26e564b558de36ee9d444a2c1b9b3d32c101263e2195df161ea8fa",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "my": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "53b43dc634ff605413edd707af2a65cc7d573b662669d02b298abca224e0c499",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "ne": {
+    "english_fallback_excluded_from_sample": 3,
+    "english_fallback_total": 15,
+    "pack_sha256": "6c1bb4c3f4464cddd9605f80618ca93440078b0cf3665cf0b0134031bf4b1f7b",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 14,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto",
+      "act.stop.title"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "no": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "f450fc1fbefb59bb0492cae6cb6fe3826ddb4799030298aa96527e0e486c9bd6",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "desktop.session",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "nso": {
+    "english_fallback_excluded_from_sample": 6,
+    "english_fallback_total": 22,
+    "pack_sha256": "a915f75d43eadcc89f2d1af678b53745b89ec3674dc4e5b71214aa709bb928ee",
+    "reviewed_keys_total": 9,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "ny": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "1292390bcfc2a9a8989fd80b3110574e90366932312827fea20116edac11fa67",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "oc": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "c78f0a1f9943e87cd5baaffb16e6b94cac62cc9f9ca1f38a36addfb64ec636a2",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "om": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "d3b736ddba44c21e1a4d50899b6913c6aca25fc16f73f8c542b2014067004abc",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 11,
+    "sampled_reviewed_keys": [
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "setup.lang.hint",
+      "desktop.settings_desc",
+      "desktop.connection_hint"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 8
+  },
+  "or": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "d46b62d55ebc7efd9d0ff1fa6a9ae3bac7041c49f35ce0f45c0c1eca9f9c84dc",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "pa": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "8faae3e2e9d37898bca3bdde5db507b5f1faa528e50e13af26cc2d50745d9fba",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "desktop.idle",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "ps": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "a90e78d83380c7940954b0cacec860951605a006c1fc70df277901df4759af85",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "human_review_suggested",
+    "territory_hints": [
+      [
+        "setup.browser.title",
+        "BR"
+      ],
+      [
+        "st.browser",
+        "BR"
+      ]
+    ],
+    "tested": 16,
+    "top1": 13
+  },
+  "qu": {
+    "english_fallback_excluded_from_sample": 7,
+    "english_fallback_total": 23,
+    "pack_sha256": "3bdb35630c76e32482f7e8ac756b5d29d2edfa9bcc6fbf8c507c356f73b453f7",
+    "reviewed_keys_total": 5,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "rm": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "a4fbcf3437f9f3f3379e81587644cf1ec59c00c16cdcd6e2e553e81672b9dc0d",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "ro": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "53765c75850c44c115c16d987c7c69c0282aee1a5bbcc2df6e918becf3eca8dd",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "rw": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "a452d9121b79bee0bd3f8907b950d2eb49371c6fe4c79269bae63c3a9032bdf9",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "sa": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 20,
+    "pack_sha256": "5e369e4bfd2bb1d98d8c3d21a825c216e3eee886fdf5ecfc040a3dd6244dc8fb",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 8,
+    "sampled_reviewed_keys": [
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "sd": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "10043ed105bbcf5d8c48d6fede01f7252143b3f8adfa79f8d36a4f1ffe8e491d",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "se": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 28,
+    "pack_sha256": "4235fd37987156b8cc6cda842b9102f8ddfcccb983de709bab82eff72c1e2084",
+    "reviewed_keys_total": 0,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "si": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "4606040c8de76915e77c765f003fed89552ce37e07150a31eb731cd294c63e77",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "sk": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "d5019112e0ba55b9d1fb5e60bbf949e3c3ed458cc10e807daba846de29d00970",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 16
+  },
+  "sl": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "2c2c843028ffae5f683a5ee07b4a2e1e65ee460d67153c1d20ffffcd483706ab",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 19,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "desktop.save",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "sn": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "8f585fd6e0f2678411f40b7276420ad6b4075dcfafcbd80b47403cc2ac47323d",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "so": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "fefd51f87b5e74ddc43f675510ea6e7460a960836a3ce5e32b7da01ce442a111",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.connect_confirm",
+      "desktop.save"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "sq": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "f3fb909aef2745acce5d830fccf4b24b5fb69d1d768286d764d290844f558318",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "sr": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "703581d19c1ae8d2f61bf455b86d9809c35f99ff6364c329f140944baa158a16",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "st": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 19,
+    "pack_sha256": "7957ea74d56caa4603c62df06c0d2afc60619429b70db96887b94045ede579f8",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "su": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "0eba58371e52a5622a4e4fb8169a48ef1905dc3561a6edfdd33b548eed91ee55",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 9
+  },
+  "sv": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "91aa49412fa6870411bce68d732782cee698d729846a3ad61fcdd2a1eb4886c5",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "sw": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "9f08b27fb8661fa3a01e8c9ca4c17f2260aa3fedc0446f382968909b6d62a38b",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 11
+  },
+  "ta": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "4cda3bce0edaa06276d359ffdfc153ab336fa12203445aec5d5bef934a42fff9",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "desktop.idle",
+      "tui.search"
+    ],
+    "severe_keys": [
+      "desktop.idle"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 14
+  },
+  "te": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "cbb551233ce889352c0e4560b484eb2c2fb46481159e719a05c0e2da1f420e87",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "tg": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "f581839e5d70013cd0e23a55d967526a5d2e5d7d2ba6290d9645df8d7430775d",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "ti": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 24,
+    "pack_sha256": "9724d55b668b0802d0e958534373efac628ad3b47dab4a52e17b209891103f6c",
+    "reviewed_keys_total": 4,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "tk": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "b6a9d53f38181c319ff3dc476e35657a15f3468a82f97c84ee2517e69f7e873b",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "tt": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "e49349eb34354b20b8ca9266a5d298a243f48ec77233d8777af6bf3b5a53798b",
+    "reviewed_keys_total": 12,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "ug": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "9651d8ce7b42d71b02a59f549a72896c0e3b209a09a895f52330e19d6fe369a1",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "ur": {
+    "english_fallback_excluded_from_sample": 1,
+    "english_fallback_total": 16,
+    "pack_sha256": "a44150c23f1a565f24d5dba1f6585497587d62988f430f490578b72914b1664f",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 21,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.catalog_desc",
+      "desktop.activity_desc",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 15
+  },
+  "uz": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 19,
+    "pack_sha256": "56b86507ba153fb52f500aaf095254b27d13cc53da1b027fc5134dfc09d2bb4f",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 18,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "desktop.dark",
+      "tui.search"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 12
+  },
+  "xh": {
+    "english_fallback_excluded_from_sample": 4,
+    "english_fallback_total": 16,
+    "pack_sha256": "4d00d628a6034c9f01bedaf5847367084181cd9eb3ee03ead69c36b4b96dd6c0",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 12,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.stop_confirm",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [
+      "desktop.connect_confirm"
+    ],
+    "status": "human_review_suggested",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 10
+  },
+  "yi": {
+    "english_fallback_excluded_from_sample": 2,
+    "english_fallback_total": 14,
+    "pack_sha256": "b6f7b61fdf33a0a93e61c18d927d9cd337655c9b662e476a806cc09fea534d8f",
+    "polarity_review_keys": [],
+    "reviewed_keys_total": 15,
+    "sampled_reviewed_keys": [
+      "desktop.connect_confirm",
+      "desktop.settings_note",
+      "desktop.stop_confirm",
+      "desktop.mode_hint",
+      "mode.ask",
+      "mode.ro",
+      "mode.auto"
+    ],
+    "severe_keys": [],
+    "status": "no_strong_signal_in_translated_sample",
+    "territory_hints": [],
+    "tested": 16,
+    "top1": 13
+  },
+  "yo": {
+    "english_fallback_excluded_from_sample": 5,
+    "english_fallback_total": 17,
+    "pack_sha256": "206208acad1cd623c57b83b9098f3981eed622d55a08e6833247526a05f5b2c5",
+    "reviewed_keys_total": 11,
+    "status": "unsupported",
+    "tested": 0
+  },
+  "zu": {
+    "english_fallback_excluded_from_sample": 8,
+    "english_fallback_total": 28,
+    "pack_sha256": "e5061413fbc6a71065d5bf6afff3863b65a855526aa7ae5b2fd5ff9ba4ea2964",
+    "reviewed_keys_total": 0,
+    "status": "unsupported",
+    "tested": 0
+  }
+}

@@ -48,43 +48,59 @@ def download_file(url: str, path: str, timeout: int = 120, max_mb: int = 0) -> d
             name = Path(urlparse(url).path).name or "download.bin"
             p = p / name
         p.parent.mkdir(parents=True, exist_ok=True)
+        ok, err = check_path_allowed(str(p))
+        if not ok:
+            return denied(err,"Choose an allowed destination.")
+        # Never destroy or partially replace an existing destination.
+        if p.exists():
+            return {"ok":False,"reason":"conflict","error":"Destination already exists."}
         ok, err = check_free_space(str(p))
         if not ok:
             return {"ok": False, "reason": "no_space", "error": err}
         req = Request(url, headers={"User-Agent": "AiPC-downloader"})
-        too_big = False
-        with urlopen(req, timeout=timeout) as r, p.open("wb") as f:
-            while True:
-                chunk = r.read(1024 * 256)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if limit and size > limit:
-                    too_big = True
-                    break
-                f.write(chunk)
-        if too_big:
-            try:
-                p.unlink()  # после close: на Windows открытый файл не удалить
-            except Exception:
-                pass
-            return {"ok": False, "reason": "too_big", "error": f"файл больше лимита {eff_mb} МБ"}
+        import tempfile, os
+        fd,tmp=tempfile.mkstemp(prefix=".aipc-download-",dir=str(p.parent))
+        pending=Path(tmp)
+        try:
+            with os.fdopen(fd,"wb") as f, urlopen(req, timeout=timeout) as r:
+                while True:
+                    chunk=r.read(1024*256)
+                    if not chunk: break
+                    size+=len(chunk)
+                    if size>limit:
+                        return {"ok":False,"reason":"too_big","error":f"File exceeds {eff_mb} MiB limit."}
+                    f.write(chunk)
+            ok,err=check_path_allowed(str(p))
+            if not ok: return denied(err,"Choose an allowed destination.")
+            # Create only if absent, so a concurrent file cannot be overwritten.
+            os.link(pending,p)
+        finally:
+            pending.unlink(missing_ok=True)
         return {"ok": True, "path": str(p), "bytes": size}
     except Exception as e:
         return {"ok": False, "error": str(e)}
 
 
 def _ssh_connect(host: str, username: str, key_path=None, password=None, port: int = 22, timeout: int = 30):
-    """Соединение с доверием первому ключу (TOFU, как ssh по умолчанию).
-
-    Строгая проверка known_hosts здесь осознанно не включена: инструмент для
-    своих серверов из config.yaml, MITM внутри доверенной сети вне модели угроз v1.
-    """
-    import paramiko  # type: ignore
-
-    c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(host, port=port, username=username, key_filename=key_path, password=password, timeout=timeout)
+    """Connect only to a human-configured host with a verified host key."""
+    import paramiko
+    from .config import load_config
+    saved=(load_config().get("ssh_hosts") or {}).get(host)
+    if not isinstance(saved,dict):
+        raise ValueError("SSH host is not configured by the operator.")
+    configured_port=int(saved.get("port",22))
+    if int(port)!=configured_port:
+        raise ValueError("SSH port does not match the configured connection.")
+    if saved.get("username") and username!=saved["username"]:
+        raise ValueError("SSH username does not match configuration.")
+    if password is not None:
+        raise ValueError("Passwords cannot be supplied through MCP tools.")
+    c=paramiko.SSHClient()
+    c.load_system_host_keys()
+    c.set_missing_host_key_policy(paramiko.RejectPolicy())
+    credential=saved.get("key_path")
+    c.connect(host,port=configured_port,username=username,key_filename=credential,
+              timeout=max(1,min(60,int(timeout))),allow_agent=True,look_for_keys=True)
     return c
 
 

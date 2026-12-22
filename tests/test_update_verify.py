@@ -93,6 +93,7 @@ def test_no_sums_aborts(monkeypatch, capsys):
 
 def test_per_os_sums_name(monkeypatch):
     import json
+    monkeypatch.setattr(M.sys, 'platform', 'win32')
 
     rel = {"tag_name": "v9.9.9", "html_url": "https://x/y", "body": "",
            "assets": [

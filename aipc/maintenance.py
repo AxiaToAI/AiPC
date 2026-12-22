@@ -18,7 +18,7 @@ def parse_version(s: str) -> tuple[int, ...]:
     return tuple(parts) or (0,)
 
 
-UPDATE_REPO = "SysikNagibator/AiPC"
+UPDATE_REPO = "AxiaToAI/AiPC"
 
 # Кэш авто-проверки обновлений: {"latest": str, "has": bool, "ts": float}.
 _update_cache: dict = {}
@@ -128,9 +128,10 @@ def check_update(repo: str = UPDATE_REPO) -> dict:
                   for a in data.get("assets", [])]
         want = _wanted_asset([a["name"] for a in assets])
         exe = next((a for a in assets if a["name"] == want), None)
-        sums = next((a for a in assets
-                     if a["name"] and a["name"].lower().startswith(
-                         ("sha256sums", "sha256sum", "checksums"))), None)
+        platform_manifest={"win32":"SHA256SUMS-windows-latest.txt","darwin":"SHA256SUMS-macos-latest.txt"}.get(sys.platform,"SHA256SUMS-ubuntu-latest.txt")
+        sums=next((x for x in assets if x["name"]==platform_manifest),None)
+        if sums is None:
+            sums=next((x for x in assets if x["name"]=="SHA256SUMS.txt"),None)
         if parse_version(tag) > parse_version(cur):
             return {"ok": True, "update": True, "current": cur, "latest": tag,
                     "url": data.get("html_url"), "exe_url": exe["url"] if exe else None,

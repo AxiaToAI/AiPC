@@ -55,7 +55,7 @@ def test_bad_lang_falls_back_to_en(monkeypatch):
     from aipc import i18n as m
 
     cfg = load_config()
-    cfg["lang"] = "de"
+    cfg["lang"] = "zz-unknown"
     save_config(cfg)
     try:
         assert m.current_lang() == "en"

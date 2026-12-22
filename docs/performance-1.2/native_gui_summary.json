@@ -1,0 +1,46 @@
+{
+  "native_launch_seconds_two_single_runs": [
+    2.19,
+    1.257
+  ],
+  "model_id": "openai/gpt-6.3-astra",
+  "client_id": "vscode",
+  "client_total": 63,
+  "unknown_fallback_seen": true,
+  "metadata_auto_default_off": true,
+  "native_diagnostics": true,
+  "maximize_restore": true,
+  "dwm_maximized": [
+    0,
+    1
+  ],
+  "dwm_restored": [
+    0,
+    2
+  ],
+  "tool_catalog_search": true,
+  "catalog_scroll_movement_observed": false,
+  "language_picker": {
+    "count": 126,
+    "unique_count": 126,
+    "has_zh_TW": true,
+    "has_nso": true
+  },
+  "language_popup_scrolled": true,
+  "language_search": {
+    "Gujarati": [
+      [
+        "langOpt-gu",
+        "ગુજરાતી gu"
+      ]
+    ],
+    "nso": [
+      [
+        "langOpt-nso",
+        "Sesotho sa Leboa nso"
+      ]
+    ]
+  },
+  "language_persistence_not_retested": true,
+  "note": "Isolated test profiles. Initial test navigation to appearance from Diagnostics failed; corrected in standalone language-picker test. No network operation. Catalog scroll movement was not demonstrated with the UIA/pointer test; no overall scrolling guarantee."
+}

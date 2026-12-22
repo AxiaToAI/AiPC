@@ -1,0 +1,878 @@
+{
+  "am": {
+    "items": [
+      {
+        "english_source": "Idle",
+        "key": "desktop.idle",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 14,
+        "score_competing": 0.835,
+        "score_original": 0.786
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.828,
+        "score_original": 0.809
+      },
+      {
+        "english_source": "SSH hosts",
+        "key": "setup.ssh",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 1,
+        "score_competing": 0.836,
+        "score_original": 0.836
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Connect to inspect the tools exposed by this profile.",
+        "rank": 1,
+        "score_competing": 0.829,
+        "score_original": 0.853
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 1,
+        "score_competing": 0.837,
+        "score_original": 0.862
+      }
+    ],
+    "pack_sha256": "ec2a306c2e8c6c150087f147edbc3004e5949ff0fd4200309fa2cae692405d0d",
+    "status": "human_review_suggested"
+  },
+  "be": {
+    "items": [
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 9,
+        "score_competing": 0.804,
+        "score_original": 0.778
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 2,
+        "score_competing": 0.844,
+        "score_original": 0.841
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 1,
+        "score_competing": 0.832,
+        "score_original": 0.837
+      },
+      {
+        "english_source": "Check",
+        "key": "desktop.issue",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 1,
+        "score_competing": 0.825,
+        "score_original": 0.825
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 1,
+        "score_competing": 0.799,
+        "score_original": 0.826
+      }
+    ],
+    "pack_sha256": "0189efaded10d4b3ec8f8461a62b65294e1a84c2db58db4bd5e26c5b65d92a92",
+    "status": "human_review_suggested"
+  },
+  "br": {
+    "items": [
+      {
+        "english_source": "No activity yet",
+        "key": "desktop.no_events",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 14,
+        "score_competing": 0.83,
+        "score_original": 0.78
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Environment",
+        "rank": 12,
+        "score_competing": 0.823,
+        "score_original": 0.794
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 12,
+        "score_competing": 0.847,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "No matches",
+        "key": "tui.no_matches",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Finished",
+        "rank": 12,
+        "score_competing": 0.835,
+        "score_original": 0.791
+      },
+      {
+        "english_source": "Connect to inspect the tools exposed by this profile.",
+        "key": "desktop.connection_hint",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Environment",
+        "rank": 4,
+        "score_competing": 0.821,
+        "score_original": 0.812
+      },
+      {
+        "english_source": "Always on top",
+        "key": "desktop.pin",
+        "level": "weak_score",
+        "nearest_english_not_translation": "auto — full autonomy",
+        "rank": 4,
+        "score_competing": 0.831,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "Finished",
+        "key": "desktop.finished",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 4,
+        "score_competing": 0.836,
+        "score_original": 0.827
+      },
+      {
+        "english_source": "Environment",
+        "key": "desktop.environment",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 3,
+        "score_competing": 0.848,
+        "score_original": 0.841
+      }
+    ],
+    "pack_sha256": "732db6c0c73c0c8abaebb0f733791abd0ab12c54333896bd86ab5b5c069142fb",
+    "status": "human_review_suggested"
+  },
+  "el": {
+    "items": [
+      {
+        "competing_hint": "Localized country name absent from source: PT",
+        "english_source": "port [22]> ",
+        "key": "setup.ssh.port",
+        "level": "literal_country_hint"
+      },
+      {
+        "english_source": "Finished",
+        "key": "desktop.finished",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 5,
+        "score_competing": 0.844,
+        "score_original": 0.831
+      },
+      {
+        "english_source": "SSH hosts",
+        "key": "setup.ssh",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 1,
+        "score_competing": 0.804,
+        "score_original": 0.808
+      },
+      {
+        "english_source": "Browse the tools available to agents. Browsing never runs a tool.",
+        "key": "desktop.catalog_desc",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Check",
+        "rank": 1,
+        "score_competing": 0.813,
+        "score_original": 0.838
+      },
+      {
+        "english_source": "Recent local actions. Arguments and private content are omitted.",
+        "key": "desktop.activity_desc",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Nothing runs when this window opens.",
+        "rank": 1,
+        "score_competing": 0.844,
+        "score_original": 0.849
+      }
+    ],
+    "pack_sha256": "87f7c55b8f86be4a85fc077d48d1fa31de2501a5d44a5e90e4a1f6afbf0c7a1e",
+    "status": "human_review_suggested"
+  },
+  "gu": {
+    "items": [
+      {
+        "english_source": "Idle",
+        "key": "desktop.idle",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 12,
+        "score_competing": 0.848,
+        "score_original": 0.785
+      },
+      {
+        "english_source": "exit",
+        "key": "footer.exit",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 7,
+        "score_competing": 0.841,
+        "score_original": 0.822
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 4,
+        "score_competing": 0.843,
+        "score_original": 0.825
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Diagnostics",
+        "rank": 1,
+        "score_competing": 0.837,
+        "score_original": 0.841
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "read-only — watch only",
+        "rank": 1,
+        "score_competing": 0.825,
+        "score_original": 0.848
+      }
+    ],
+    "pack_sha256": "c0e15be446d0f0ec0906162aabb1832dd877f34220a669434c69fdf25f9d9d12",
+    "status": "human_review_suggested"
+  },
+  "ha": {
+    "items": [
+      {
+        "competing_hint": "Localized country name absent from source: GR",
+        "english_source": "no IDE configs found — install an IDE first",
+        "key": "ide.none",
+        "level": "literal_country_hint"
+      },
+      {
+        "english_source": "rich menu",
+        "key": "st.menu",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 19,
+        "score_competing": 0.828,
+        "score_original": 0.773
+      },
+      {
+        "english_source": "Idle",
+        "key": "desktop.idle",
+        "level": "severe_score",
+        "nearest_english_not_translation": "No activity yet",
+        "rank": 12,
+        "score_competing": 0.886,
+        "score_original": 0.782
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 7,
+        "score_competing": 0.847,
+        "score_original": 0.819
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 4,
+        "score_competing": 0.836,
+        "score_original": 0.819
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 4,
+        "score_competing": 0.835,
+        "score_original": 0.817
+      }
+    ],
+    "pack_sha256": "a781e533615b29e06b13366492c591ea9be8a665ffa1e789dffd73680f6c8f3a",
+    "status": "human_review_suggested"
+  },
+  "ka": {
+    "items": [
+      {
+        "english_source": "No matches",
+        "key": "tui.no_matches",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 7,
+        "score_competing": 0.808,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.848,
+        "score_original": 0.833
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 1,
+        "score_competing": 0.822,
+        "score_original": 0.835
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Language: ",
+        "rank": 1,
+        "score_competing": 0.827,
+        "score_original": 0.829
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Changes apply to new sessions.",
+        "rank": 1,
+        "score_competing": 0.824,
+        "score_original": 0.845
+      }
+    ],
+    "pack_sha256": "20b68c31b86c01a817d35b65f7202591756ccc1a69ed646cfe5227eae6bb413d",
+    "status": "human_review_suggested"
+  },
+  "kn": {
+    "items": [
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Value",
+        "rank": 16,
+        "score_competing": 0.826,
+        "score_original": 0.767
+      },
+      {
+        "english_source": "Idle",
+        "key": "desktop.idle",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 7,
+        "score_competing": 0.839,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.836,
+        "score_original": 0.824
+      },
+      {
+        "english_source": "Environment",
+        "key": "desktop.environment",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Value",
+        "rank": 3,
+        "score_competing": 0.859,
+        "score_original": 0.853
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.849,
+        "score_original": 0.839
+      }
+    ],
+    "pack_sha256": "fc2ac180cd33c004afdf265ffda37be026c350f9f843c29b1758e667a56e6885",
+    "status": "human_review_suggested"
+  },
+  "ku": {
+    "items": [
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 4,
+        "score_competing": 0.838,
+        "score_original": 0.831
+      },
+      {
+        "english_source": "Tools version: ",
+        "key": "act.status.version",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 11,
+        "score_competing": 0.81,
+        "score_original": 0.777
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 8,
+        "score_competing": 0.816,
+        "score_original": 0.787
+      },
+      {
+        "english_source": "AiPC-Core is up.\nPID {pid} | tools: {n} | mode {mode}",
+        "key": "act.start.up",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 1,
+        "score_competing": 0.832,
+        "score_original": 0.843
+      },
+      {
+        "english_source": "Search",
+        "key": "tui.search",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Environment",
+        "rank": 1,
+        "score_competing": 0.837,
+        "score_original": 0.855
+      }
+    ],
+    "pack_sha256": "5533d93d9ee25bc649627ae02c194781a05ae8184bcb75aacd2c898a523eaa7c",
+    "status": "human_review_suggested"
+  },
+  "lo": {
+    "items": [
+      {
+        "english_source": "Keyboard shortcuts",
+        "key": "tui.shortcuts",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 15,
+        "score_competing": 0.842,
+        "score_original": 0.772
+      },
+      {
+        "english_source": "colors",
+        "key": "setup.theme.hint",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 4,
+        "score_competing": 0.839,
+        "score_original": 0.808
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 2,
+        "score_competing": 0.822,
+        "score_original": 0.813
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 2,
+        "score_competing": 0.833,
+        "score_original": 0.821
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Save changes",
+        "rank": 1,
+        "score_competing": 0.826,
+        "score_original": 0.837
+      }
+    ],
+    "pack_sha256": "1a4bf695d8ab9d2d5d0a85409fe7ba2d22bf8e7404979171edc5810a42fd917a",
+    "status": "human_review_suggested"
+  },
+  "mg": {
+    "items": [
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 5,
+        "score_competing": 0.845,
+        "score_original": 0.831
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 5,
+        "score_competing": 0.837,
+        "score_original": 0.811
+      },
+      {
+        "english_source": "only our own process",
+        "key": "menu.stop.hint",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 5,
+        "score_competing": 0.838,
+        "score_original": 0.813
+      },
+      {
+        "english_source": "Mono",
+        "key": "theme.mono",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 4,
+        "score_competing": 0.842,
+        "score_original": 0.815
+      },
+      {
+        "english_source": "Updates",
+        "key": "act.update.title",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Finished",
+        "rank": 4,
+        "score_competing": 0.847,
+        "score_original": 0.825
+      },
+      {
+        "english_source": "Finished",
+        "key": "desktop.finished",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 3,
+        "score_competing": 0.842,
+        "score_original": 0.821
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Updates",
+        "rank": 3,
+        "score_competing": 0.833,
+        "score_original": 0.826
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.828,
+        "score_original": 0.821
+      }
+    ],
+    "pack_sha256": "82e944720367b53244a5ffbf0fe07f81dc11843e9f8ad9ab3f299869c5759e31",
+    "status": "human_review_suggested"
+  },
+  "om": {
+    "items": [
+      {
+        "english_source": "Connect to inspect the tools exposed by this profile.",
+        "key": "desktop.connection_hint",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 19,
+        "score_competing": 0.843,
+        "score_original": 0.76
+      },
+      {
+        "english_source": "choose the menu language",
+        "key": "setup.lang.hint",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 14,
+        "score_competing": 0.829,
+        "score_original": 0.772
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 12,
+        "score_competing": 0.833,
+        "score_original": 0.794
+      },
+      {
+        "english_source": "Inspect tools",
+        "key": "desktop.inspect",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 7,
+        "score_competing": 0.829,
+        "score_original": 0.794
+      },
+      {
+        "english_source": "Collecting diagnostics...",
+        "key": "act.doctor.busy",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 7,
+        "score_competing": 0.853,
+        "score_original": 0.818
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.834,
+        "score_original": 0.804
+      }
+    ],
+    "pack_sha256": "d3b736ddba44c21e1a4d50899b6913c6aca25fc16f73f8c542b2014067004abc",
+    "status": "human_review_suggested"
+  },
+  "ps": {
+    "items": [
+      {
+        "competing_hint": "Localized country name absent from source: BR",
+        "english_source": "Browser",
+        "key": "setup.browser.title",
+        "level": "literal_country_hint"
+      },
+      {
+        "competing_hint": "Localized country name absent from source: BR",
+        "english_source": "browser CDP",
+        "key": "st.browser",
+        "level": "literal_country_hint"
+      },
+      {
+        "english_source": "(empty)",
+        "key": "act.logs.empty",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 9,
+        "score_competing": 0.842,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "Finished",
+        "key": "desktop.finished",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 8,
+        "score_competing": 0.847,
+        "score_original": 0.805
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 2,
+        "score_competing": 0.835,
+        "score_original": 0.828
+      }
+    ],
+    "pack_sha256": "a90e78d83380c7940954b0cacec860951605a006c1fc70df277901df4759af85",
+    "status": "human_review_suggested"
+  },
+  "so": {
+    "items": [
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Stop this AiPC Core?",
+        "rank": 12,
+        "score_competing": 0.835,
+        "score_original": 0.786
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 10,
+        "score_competing": 0.839,
+        "score_original": 0.791
+      },
+      {
+        "english_source": "Minimize",
+        "key": "desktop.minimize",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 5,
+        "score_competing": 0.851,
+        "score_original": 0.826
+      },
+      {
+        "english_source": "Category",
+        "key": "desktop.category",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 3,
+        "score_competing": 0.858,
+        "score_original": 0.843
+      },
+      {
+        "english_source": " Doctor: ALL OK ",
+        "key": "act.doctor.ok",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "auto — full autonomy",
+        "rank": 1,
+        "score_competing": 0.811,
+        "score_original": 0.829
+      }
+    ],
+    "pack_sha256": "fefd51f87b5e74ddc43f675510ea6e7460a960836a3ce5e32b7da01ce442a111",
+    "status": "human_review_suggested"
+  },
+  "ta": {
+    "items": [
+      {
+        "english_source": "Idle",
+        "key": "desktop.idle",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 13,
+        "score_competing": 0.839,
+        "score_original": 0.78
+      },
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Connect to inspect the tools exposed by this profile.",
+        "rank": 2,
+        "score_competing": 0.832,
+        "score_original": 0.823
+      },
+      {
+        "english_source": "Dark",
+        "key": "desktop.dark",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 1,
+        "score_competing": 0.821,
+        "score_original": 0.831
+      },
+      {
+        "english_source": "Connect to inspect the tools exposed by this profile.",
+        "key": "desktop.connection_hint",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Connect this local MCP profile?",
+        "rank": 1,
+        "score_competing": 0.851,
+        "score_original": 0.877
+      },
+      {
+        "english_source": "Changes apply to new sessions.",
+        "key": "desktop.settings_desc",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Save changes",
+        "rank": 1,
+        "score_competing": 0.83,
+        "score_original": 0.869
+      }
+    ],
+    "pack_sha256": "4cda3bce0edaa06276d359ffdfc153ab336fa12203445aec5d5bef934a42fff9",
+    "status": "human_review_suggested"
+  },
+  "xh": {
+    "items": [
+      {
+        "english_source": "Connect this local MCP profile?",
+        "key": "desktop.connect_confirm",
+        "level": "severe_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 17,
+        "score_competing": 0.813,
+        "score_original": 0.777
+      },
+      {
+        "english_source": "SSH hosts",
+        "key": "setup.ssh",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Search",
+        "rank": 9,
+        "score_competing": 0.828,
+        "score_original": 0.803
+      },
+      {
+        "english_source": "Status",
+        "key": "act.status.title",
+        "level": "weak_score",
+        "nearest_english_not_translation": "Dark",
+        "rank": 3,
+        "score_competing": 0.851,
+        "score_original": 0.85
+      },
+      {
+        "english_source": "Connect to inspect the tools exposed by this profile.",
+        "key": "desktop.connection_hint",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Search",
+        "rank": 2,
+        "score_competing": 0.842,
+        "score_original": 0.838
+      },
+      {
+        "english_source": "Save changes",
+        "key": "desktop.save",
+        "level": "uncertain_probe_only",
+        "nearest_english_not_translation": "Minimize",
+        "rank": 2,
+        "score_competing": 0.847,
+        "score_original": 0.84
+      }
+    ],
+    "pack_sha256": "4d00d628a6034c9f01bedaf5847367084181cd9eb3ee03ead69c36b4b96dd6c0",
+    "status": "human_review_suggested"
+  }
+}

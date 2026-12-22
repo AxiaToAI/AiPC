@@ -1,6 +1,11 @@
 <p align="center">
+
+
   <img src="assets/aipc_banner_en_v1_1.png" alt="AiPC by SYSIK">
 </p>
+
+**AiPC 1.2 Final Performance:** [Measured release comparison](docs/PERFORMANCE_1_2.md). 126 selectable variants, 38 with no marked English fallback; [exact language counts](docs/LANGUAGE_COUNTS.json).
+
 
 <h1 align="center">AiPC by SYSIK</h1>
 
@@ -12,10 +17,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SysikNagibator/AiPC/releases"><img src="https://img.shields.io/github/v/release/SysikNagibator/AiPC?label=release" alt="release"></a>
+  <a href="https://github.com/AxiaToAI/AiPC/releases"><img src="https://img.shields.io/github/v/release/AxiaToAI/AiPC?label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="platform">
   <img src="https://img.shields.io/badge/python-3.10%2B-green" alt="python">
-  <img src="https://img.shields.io/badge/tools-70-brightgreen" alt="tools">
+  <img src="https://img.shields.io/badge/tools-151-brightgreen" alt="tools">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="license">
   <a href="https://aipc.sysik.mom"><img src="https://img.shields.io/badge/website-aipc.sysik.mom-3DDC84" alt="website"></a>
 </p>
@@ -31,6 +36,10 @@
 
 ---
 
+## AiPC Studio desktop
+
+Extract the Windows Desktop ZIP into a folder, then open `AiPC.exe`. Keep `AiPC-Core.exe` plus the `core_runtime` and `gui_runtime` folders next to it; it is the separate MCP worker and remains compatible with stdio clients. Studio shows the catalog, profiles, diagnostics, activity and settings, with 126 selectable UI locales covering 125 distinct primary languages. English is the default. New locales are machine/AI-authored preview translations, not native-speaker certified; sensitive unverified strings deliberately remain labeled `[EN]`. See the [language coverage and verification](docs/LANGUAGES.md) and [per-pack counts](docs/LANGUAGE_COUNTS.json). The interface does not automatically connect to an IDE or start capture. From source, run `python -m aipc gui`. The console build remains available for scripts and MCP integrations.
+
 ## Contents
 
 - [What it is](#what-it-is)
@@ -38,7 +47,7 @@
 - [Read this first: risks](#read-this-first-risks)
 - [Quick start](#quick-start)
 - [The `aipc` menu](#the-aipc-menu)
-- [70 tools](#70-tools-for-the-model)
+- [151 tools](#151-tools-for-the-model)
 - [Token efficiency](#token-efficiency)
 - [MCP connection](#mcp-connection)
 - [Self-update](#self-update)
@@ -110,14 +119,14 @@ That is the point — and the risk.
 
 ## Quick start
 
-**Windows:** download **`AiPC_Win_1.1.1.exe`** from [Releases](https://github.com/SysikNagibator/AiPC/releases) and double-click it.
+**Windows:** download **`AiPC_Win_1.2.0.exe`** from [Releases](https://github.com/AxiaToAI/AiPC/releases) and double-click it.
 
 | Step | What to do |
 |------|------------|
 | 1 | On first run it **sets everything up itself**: asks for admin once (UAC) → copies itself to `C:\Program Files\AiPC\` → adds the `aipc` command to PATH → opens the menu (MCP registration into IDEs is **explicit**: `aipc install --ide cursor` or menu → Settings → Connect IDE) |
 | 2 | In your IDE refresh MCP servers (Refresh / restart) and give the agent a plain-language task |
 
-**macOS / Linux:** binaries come from the same [Releases](https://github.com/SysikNagibator/AiPC/releases) page (`AiPC_macOS_*`, `AiPC_Linux_*`), or install from source:
+**macOS / Linux:** binaries come from the same [Releases](https://github.com/AxiaToAI/AiPC/releases) page (`AiPC_macOS_*`, `AiPC_Linux_*`), or install from source:
 
 ```
 npm i -g aipc-sysik   # easiest: downloads the binary for your OS
@@ -179,7 +188,7 @@ No menu at hand? Same actions as commands:
 
 ---
 
-## 70 tools for the model
+## 151 tools for the model
 
 **Vision (18):** `screen_see`, `screen_region`, `screen_burst`, `window_shot`, `pixel_color`, `ui_snapshot` (active window by default:
 0.69s / 17 nodes vs 1.7s / 200 desktop), `ui_find`, `assert_ui`, `windows_list`,
@@ -218,6 +227,19 @@ Errors are structural: `{"ok": false, "reason": "not_found|timeout|denied|..."}`
 Every call runs exactly once, serialized; every call lands in `~/.aipc/audit.log`
 (2 MB rotation).
 
+### 1.2 extension packs (81 additional tools)
+- Workspace and in-memory data (28) — bounded inspection of an operator-chosen folder, CSV/JSON/text/math/date transforms.
+- Developer analysis (22) — AST analysis, syntax, HTML/XML/TOML inspection, documentation and text diagnostics.
+- Semantic UI (10) — compact foreground observation, paginated nodes, focus and UI changes.
+- Diagnostics (15) — local capabilities, limits, and budget estimates.
+- Vision (2) — short consent-based local high-rate sampling, reviewed native keyframes.
+- Catalog (4) — concise profile and tool information without executing arbitrary tools.
+
+The actual names, arguments, risk classes and descriptions are generated from live MCP schemas in [tools.json](tools.json). Read [vision observation](docs/VISION_OBSERVATION.md), [workspace tools](docs/WORKSPACE_TOOLS.md), [languages](docs/LANGUAGES.md) and [release checklist](docs/RELEASE_1_2_CHECKLIST.md).
+
+**1.2 preview:** new terminal dashboard, 126 locales / 125 distinct languages (English default; new packs are preview translations), catalog search and focused profiles:
+`aipc mcp --profile compact` for text-first control, `vision` for high-rate local sampling, `workspace`, `developer`, `semantic`, `diagnostics` for narrower work. Full preserves the legacy API. The vision model receives reviewed selected images, not 60 images/sec inference. Hardware FPS must be verified; synthetic tests achieved around 59 samples/s.
+
 ## Token efficiency
 
 - Screenshots travel as **native MCP image blocks**: ~65 chars of JSON + image
@@ -228,8 +250,8 @@ Every call runs exactly once, serialized; every call lands in `~/.aipc/audit.log
 - Prefer search over listing: `ui_find` / `window_find` / `fs_find` / `process_find`.
 - All tool descriptions fit in one short line.
 - **Profiles** (`aipc mcp --profile ...`): `minimal` (12 tools: see→do→verify
-  loop), `browser` (20 tools: + web), `full` (70, default). Measured tool-schema
-  size: full ~12.9K chars, browser ~3.8K, minimal ~2.5K (**−81%** vs full).
+  loop), `browser` (20 tools: + web), `full` (151, default). Measured tool-schema
+  size: full contains 151 tool schemas; use compact or browser, minimal ~2.5K (**−81%** vs full).
 
 ---
 
@@ -242,7 +264,7 @@ Manual reference format:
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -324,7 +346,7 @@ Full version: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
 | `aipc` command unknown | Open a **new** cmd (PATH applies to new shells); reinstall via `dist\aipc.exe` |
 | Right wall of the menu drifts | Update: frames render only via fixed-width `rich.Panel` since 1.0.4.4 |
 | Chrome tabs invisible | Menu → Setup → Browser (adds `--remote-debugging-port=9222`), restart Chrome |
-| Old version in Program Files | `aipc doctor` tells you; run fresh `dist\AiPC_Win_1.1.1.exe` → UAC → updated |
+| Old version in Program Files | `aipc doctor` tells you; run fresh `dist\AiPC_Win_1.2.0.exe` → UAC → updated |
 | MCP not in IDE | Run `aipc install --list-ides`, then `aipc install --ide cursor` (or `--all`); preview with `--dry-run` |
 | Remove AiPC | `aipc uninstall` (removes our MCP entries, PATH, Program Files copy; `--yes` for scripts) |
 | GitHub page/API 404s or rate-limits | Wait a minute and retry; check your token scopes and proxy; if the outage persists, open an issue with the timestamp |
@@ -359,7 +381,7 @@ python -m aipc selftest
 tools\build_exe.bat
 ```
 
-Output: `dist\AiPC_Win_1.1.1.exe` (~36 MB, icon + publisher version-info) and `dist\AiPC-Setup.exe`.
+Output: `dist\AiPC_Win_1.2.0.exe` (icon + publisher version-info) and `dist\AiPC-Setup.exe`.
 Signing away the blue SmartScreen: see [docs/SIGNING.md](docs/SIGNING.md) (needs
 a code-signing certificate: Certum Open Source ~€25/yr is the cheapest start).
 

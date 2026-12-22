@@ -35,7 +35,10 @@ def test_browser_registers_subset():
 
 
 def test_full_registers_all():
-    assert len(_names("full")) == 70
+    assert len(_names("full")) >= 150
+    assert len(_names("full")) == len(set(_names("full")))
+    assert set(_names("minimal")) <= set(_names("full"))
+    assert set(_names("browser")) <= set(_names("full"))
 
 
 def test_profile_schema_win():

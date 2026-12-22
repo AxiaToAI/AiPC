@@ -1,0 +1,175 @@
+{
+  "sdk": "1.30.0",
+  "python": "3.13.15",
+  "measurement": "fresh process / warm OS cache; bytes not tokens",
+  "results": {
+    "prelazy::minimal": {
+      "meta": {
+        "tools": 12,
+        "tools_list_bytes": 3864,
+        "tools_list_sha256": "a8c330c5e0c2807564341b2b04095e2570c4416d0b98d51ce3a309bfa8e2cd86",
+        "input_schema_bytes": 2602,
+        "description_bytes": 616,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 8,
+          "median_ms": 827.948,
+          "p95_ms": 891.145
+        },
+        "tools_list_first": {
+          "n": 8,
+          "median_ms": 2.9,
+          "p95_ms": 3.239
+        },
+        "tools_list_warm": {
+          "n": 64,
+          "median_ms": 2.195,
+          "p95_ms": 2.643
+        },
+        "prompts_list": {
+          "n": 64,
+          "median_ms": 1.852,
+          "p95_ms": 2.172
+        },
+        "check_schema_revision": {
+          "n": 64,
+          "median_ms": 1.897,
+          "p95_ms": 2.317
+        },
+        "status": {
+          "n": 64,
+          "median_ms": 2.85,
+          "p95_ms": 3.391
+        }
+      }
+    },
+    "prelazy::browser": {
+      "meta": {
+        "tools": 20,
+        "tools_list_bytes": 6212,
+        "tools_list_sha256": "7691fc29e5e5c0d150ea35ac0d2a1fbd588f7a8d7a3a19fca7233c4bda1980a4",
+        "input_schema_bytes": 4068,
+        "description_bytes": 1027,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 8,
+          "median_ms": 826.21,
+          "p95_ms": 867.774
+        },
+        "tools_list_first": {
+          "n": 8,
+          "median_ms": 3.162,
+          "p95_ms": 3.349
+        },
+        "tools_list_warm": {
+          "n": 64,
+          "median_ms": 2.449,
+          "p95_ms": 2.838
+        },
+        "prompts_list": {
+          "n": 64,
+          "median_ms": 1.841,
+          "p95_ms": 2.333
+        },
+        "check_schema_revision": {
+          "n": 64,
+          "median_ms": 1.898,
+          "p95_ms": 2.21
+        },
+        "status": {
+          "n": 64,
+          "median_ms": 2.832,
+          "p95_ms": 3.307
+        }
+      }
+    },
+    "final::minimal": {
+      "meta": {
+        "tools": 12,
+        "tools_list_bytes": 3864,
+        "tools_list_sha256": "a8c330c5e0c2807564341b2b04095e2570c4416d0b98d51ce3a309bfa8e2cd86",
+        "input_schema_bytes": 2602,
+        "description_bytes": 616,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 8,
+          "median_ms": 802.535,
+          "p95_ms": 809.894
+        },
+        "tools_list_first": {
+          "n": 8,
+          "median_ms": 2.826,
+          "p95_ms": 3.199
+        },
+        "tools_list_warm": {
+          "n": 64,
+          "median_ms": 2.257,
+          "p95_ms": 2.455
+        },
+        "prompts_list": {
+          "n": 64,
+          "median_ms": 1.868,
+          "p95_ms": 2.108
+        },
+        "check_schema_revision": {
+          "n": 64,
+          "median_ms": 1.931,
+          "p95_ms": 2.147
+        },
+        "status": {
+          "n": 64,
+          "median_ms": 2.908,
+          "p95_ms": 3.2
+        }
+      }
+    },
+    "final::browser": {
+      "meta": {
+        "tools": 20,
+        "tools_list_bytes": 6212,
+        "tools_list_sha256": "7691fc29e5e5c0d150ea35ac0d2a1fbd588f7a8d7a3a19fca7233c4bda1980a4",
+        "input_schema_bytes": 4068,
+        "description_bytes": 1027,
+        "revision_response_bytes": 267
+      },
+      "summary": {
+        "process_and_initialize": {
+          "n": 8,
+          "median_ms": 804.979,
+          "p95_ms": 822.151
+        },
+        "tools_list_first": {
+          "n": 8,
+          "median_ms": 3.148,
+          "p95_ms": 3.533
+        },
+        "tools_list_warm": {
+          "n": 64,
+          "median_ms": 2.396,
+          "p95_ms": 2.673
+        },
+        "prompts_list": {
+          "n": 64,
+          "median_ms": 1.845,
+          "p95_ms": 2.121
+        },
+        "check_schema_revision": {
+          "n": 64,
+          "median_ms": 1.876,
+          "p95_ms": 2.119
+        },
+        "status": {
+          "n": 64,
+          "median_ms": 2.823,
+          "p95_ms": 3.102
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1470 @@
+{
+  "name": "aipc",
+  "version": "1.2.0",
+  "tools": [
+    {
+      "name": "aipc_status",
+      "args": [],
+      "category": "Human & debug",
+      "risk": "read",
+      "description": "Report AiPC version, mode and available capabilities."
+    },
+    {
+      "name": "ask_user",
+      "args": [
+        "question",
+        "timeout"
+      ],
+      "category": "Human & debug",
+      "risk": "interact",
+      "description": "Ask the human a bounded yes/no question."
+    },
+    {
+      "name": "assert_ui",
+      "args": [
+        "text",
+        "present"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Check whether a visible UI label is present."
+    },
+    {
+      "name": "audio_listen",
+      "args": [
+        "source",
+        "seconds",
+        "rate",
+        "save_to"
+      ],
+      "category": "Audio",
+      "risk": "mutate",
+      "description": "Capture explicitly approved bounded audio; requires one-time human consent."
+    },
+    {
+      "name": "browser_active_tab",
+      "args": [],
+      "category": "Browser",
+      "risk": "read",
+      "description": "Return active tab metadata."
+    },
+    {
+      "name": "browser_close_tab",
+      "args": [
+        "tab_id"
+      ],
+      "category": "Browser",
+      "risk": "mutate",
+      "description": "Close a specified browser tab after approval if required."
+    },
+    {
+      "name": "browser_eval",
+      "args": [
+        "js"
+      ],
+      "category": "Browser",
+      "risk": "exec",
+      "description": "Execute explicitly approved browser JavaScript; privileged."
+    },
+    {
+      "name": "browser_goto",
+      "args": [
+        "url"
+      ],
+      "category": "Browser",
+      "risk": "network",
+      "description": "Navigate a browser tab to a user-requested URL."
+    },
+    {
+      "name": "browser_history_search",
+      "args": [
+        "query",
+        "limit"
+      ],
+      "category": "Browser",
+      "risk": "read",
+      "description": "Search explicitly requested browser history metadata."
+    },
+    {
+      "name": "browser_tabs",
+      "args": [],
+      "category": "Browser",
+      "risk": "read",
+      "description": "List available browser tabs through the configured connection."
+    },
+    {
+      "name": "clipboard_get",
+      "args": [],
+      "category": "Mouse & keyboard",
+      "risk": "read",
+      "description": "Read clipboard text when explicitly needed."
+    },
+    {
+      "name": "clipboard_get_image",
+      "args": [
+        "raw"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "read",
+      "description": "Return explicitly requested clipboard image as native content."
+    },
+    {
+      "name": "clipboard_set",
+      "args": [
+        "text"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Set clipboard text; respect user approval and privacy."
+    },
+    {
+      "name": "clipboard_set_image",
+      "args": [
+        "image_b64"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Set clipboard image from an explicit PNG payload."
+    },
+    {
+      "name": "date_offset",
+      "args": [
+        "start",
+        "days"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Add or subtract calendar days from an ISO date, crossing month/year boundaries."
+    },
+    {
+      "name": "date_span",
+      "args": [
+        "start",
+        "end"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "For a half-open date interval [start,end), count elapsed days and Monday–Friday weekdays (no holidays)."
+    },
+    {
+      "name": "diag_approval_deadlines",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Show the configured approval timeout and default temporary grant duration."
+    },
+    {
+      "name": "diag_call_limits",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Show call-rate and repeated-call ceilings, without touching live counters."
+    },
+    {
+      "name": "diag_clock",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Check which clock and resolution are available for measuring capture timings."
+    },
+    {
+      "name": "diag_context_budget",
+      "args": [
+        "context_tokens",
+        "input_tokens",
+        "reserve_output"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Check caller-supplied token counts against a context window. No text is sent or tokenized."
+    },
+    {
+      "name": "diag_dependencies",
+      "args": [
+        "group"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Check installed distribution versions in a fixed dependency group, without importing them."
+    },
+    {
+      "name": "diag_frame_interval",
+      "args": [
+        "fps"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Convert a target frame rate into a processing time budget; not measured FPS."
+    },
+    {
+      "name": "diag_permissions",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Summarize mode, shell confirmation policy and number of custom allowlist rules, not their content."
+    },
+    {
+      "name": "diag_raw_frame_size",
+      "args": [
+        "width",
+        "height",
+        "channels"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Estimate uncompressed bytes per tightly packed frame; does not capture an image."
+    },
+    {
+      "name": "diag_release",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Identify the installed AiPC release and the diagnostics schema."
+    },
+    {
+      "name": "diag_runtime",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Identify Python compatibility, pointer width and endianness; omit paths and host identity."
+    },
+    {
+      "name": "diag_timestamp",
+      "args": [
+        "unix_seconds"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Convert a Unix timestamp to UTC ISO 8601, without using the local time zone."
+    },
+    {
+      "name": "diag_transfer_budget",
+      "args": [
+        "frame_bytes",
+        "frames_per_second"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Estimate payload bandwidth and a one-minute volume; excludes protocol overhead."
+    },
+    {
+      "name": "diag_untrusted_policy",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Show whether the untrusted-result guard is enabled and its history window."
+    },
+    {
+      "name": "diag_viewport_fit",
+      "args": [
+        "width",
+        "height",
+        "max_width",
+        "max_height"
+      ],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Fit a frame to a bounding box without stretching or upscaling."
+    },
+    {
+      "name": "diag_workspace_status",
+      "args": [],
+      "category": "Diagnostics",
+      "risk": "read",
+      "description": "Report whether a workspace was configured, without displaying or traversing its path."
+    },
+    {
+      "name": "download_file",
+      "args": [
+        "url",
+        "path"
+      ],
+      "category": "Files & system",
+      "risk": "network",
+      "description": "Download an explicitly requested file to an allowed path."
+    },
+    {
+      "name": "env_get",
+      "args": [
+        "name"
+      ],
+      "category": "Network & machine",
+      "risk": "read",
+      "description": "Read one allowed non-secret environment variable."
+    },
+    {
+      "name": "focus_type",
+      "args": [
+        "title_substr",
+        "text"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Focus a matching window, verify it, then type."
+    },
+    {
+      "name": "fs_delete",
+      "args": [
+        "path",
+        "recursive"
+      ],
+      "category": "Files & system",
+      "risk": "mutate",
+      "description": "Delete a user-approved allowed path; recursive only when explicit."
+    },
+    {
+      "name": "fs_find",
+      "args": [
+        "pattern",
+        "path",
+        "max_results"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "Search allowed files by glob with a bounded result count."
+    },
+    {
+      "name": "fs_list",
+      "args": [
+        "path"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "List a specified allowed directory."
+    },
+    {
+      "name": "fs_mkdir",
+      "args": [
+        "path"
+      ],
+      "category": "Files & system",
+      "risk": "mutate",
+      "description": "Create a specified allowed directory."
+    },
+    {
+      "name": "fs_move",
+      "args": [
+        "src",
+        "dst"
+      ],
+      "category": "Files & system",
+      "risk": "mutate",
+      "description": "Move an allowed path to an explicit destination."
+    },
+    {
+      "name": "fs_read",
+      "args": [
+        "path",
+        "limit",
+        "offset"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "Read a bounded portion of an allowed text file."
+    },
+    {
+      "name": "fs_stat",
+      "args": [
+        "path"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "Inspect metadata for a specified allowed path."
+    },
+    {
+      "name": "fs_write",
+      "args": [
+        "path",
+        "text",
+        "backup"
+      ],
+      "category": "Files & system",
+      "risk": "mutate",
+      "description": "Write a specified file subject to human approval and policy."
+    },
+    {
+      "name": "get_active_window",
+      "args": [],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Return the current foreground window metadata."
+    },
+    {
+      "name": "html_accessibility_summary",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count HTML links, images and missing alt attributes without rendering."
+    },
+    {
+      "name": "html_tag_inventory",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count HTML tags without loading scripts, links, or any network resource."
+    },
+    {
+      "name": "iso_week_dates",
+      "args": [
+        "year",
+        "week"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Convert an ISO week-year and week number to its Monday and Sunday calendar dates."
+    },
+    {
+      "name": "json_changes",
+      "args": [
+        "before",
+        "after",
+        "limit"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Diff JSON structurally, returning changed paths and change types, not value dumps."
+    },
+    {
+      "name": "json_merge_preview",
+      "args": [
+        "document",
+        "patch"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Apply RFC 7396 JSON Merge Patch in memory and preview the merged value."
+    },
+    {
+      "name": "json_pointer",
+      "args": [
+        "json_text",
+        "pointer"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Select one value by RFC 6901 JSON Pointer. Empty pointer selects the root."
+    },
+    {
+      "name": "json_structure",
+      "args": [
+        "json_text"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Summarize JSON structure: top-level keys, node types and maximum nesting."
+    },
+    {
+      "name": "key_down",
+      "args": [
+        "key"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Hold the specified key."
+    },
+    {
+      "name": "key_up",
+      "args": [
+        "key"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Release the specified key."
+    },
+    {
+      "name": "logs_tail",
+      "args": [
+        "n"
+      ],
+      "category": "Human & debug",
+      "risk": "read",
+      "description": "Read recent redacted audit events."
+    },
+    {
+      "name": "markdown_fence_summary",
+      "args": [
+        "text"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count Markdown fenced blocks by declared language and flag unclosed blocks."
+    },
+    {
+      "name": "markdown_heading_jumps",
+      "args": [
+        "text"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Identify skipped heading levels outside fenced code blocks."
+    },
+    {
+      "name": "mouse_click",
+      "args": [
+        "x",
+        "y",
+        "button"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Click a specified point with the selected mouse button."
+    },
+    {
+      "name": "mouse_double_click",
+      "args": [
+        "x",
+        "y"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Double-click at specified relative coordinates."
+    },
+    {
+      "name": "mouse_drag",
+      "args": [
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "modifier"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Drag between specified points; optional modifier."
+    },
+    {
+      "name": "mouse_middle_click",
+      "args": [
+        "x",
+        "y"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Middle-click at specified relative coordinates."
+    },
+    {
+      "name": "mouse_move",
+      "args": [
+        "x",
+        "y"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Move the pointer to relative coordinates."
+    },
+    {
+      "name": "mouse_position",
+      "args": [],
+      "category": "Mouse & keyboard",
+      "risk": "read",
+      "description": "Return pointer position in pixel and relative coordinates."
+    },
+    {
+      "name": "mouse_right_click",
+      "args": [
+        "x",
+        "y"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Right-click at specified relative coordinates."
+    },
+    {
+      "name": "net_check",
+      "args": [
+        "host"
+      ],
+      "category": "Network & machine",
+      "risk": "network",
+      "description": "Check connectivity to an explicitly requested host."
+    },
+    {
+      "name": "notify_user",
+      "args": [
+        "text"
+      ],
+      "category": "Human & debug",
+      "risk": "interact",
+      "description": "Show a local notification; not an approval."
+    },
+    {
+      "name": "number_summary",
+      "args": [
+        "values"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Summarize a finite sample with minimum, maximum, median, mean and population deviation."
+    },
+    {
+      "name": "observe_foreground",
+      "args": [
+        "duration_ms",
+        "target_fps",
+        "max_frames",
+        "max_edge"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Ask the local operator to select and inspect a one-off foreground-window burst."
+    },
+    {
+      "name": "open_app",
+      "args": [
+        "name_or_path"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "exec",
+      "description": "Open a specified installed application."
+    },
+    {
+      "name": "pixel_color",
+      "args": [
+        "x",
+        "y"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Read one screen pixel at relative coordinates."
+    },
+    {
+      "name": "press_key",
+      "args": [
+        "keys"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Press the specified key combination."
+    },
+    {
+      "name": "process_find",
+      "args": [
+        "name"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "Find a process matching a specified name."
+    },
+    {
+      "name": "process_list",
+      "args": [
+        "limit"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "List a bounded set of process metadata."
+    },
+    {
+      "name": "python_classes",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "List Python classes and their direct method names."
+    },
+    {
+      "name": "python_complexity",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count branch-like AST nodes per function (approximate complexity)."
+    },
+    {
+      "name": "python_control_flow_inventory",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count loop/branch/return/raise/await nodes for a static Python overview."
+    },
+    {
+      "name": "python_definitions",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Summarize function definitions with line ranges and argument counts."
+    },
+    {
+      "name": "python_documentation_coverage",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Check whether public definitions have docstrings, without copying them."
+    },
+    {
+      "name": "python_duplicate_imports",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Identify identical static imports repeated in the same lexical scope."
+    },
+    {
+      "name": "python_exception_summary",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "List exception handlers by line and detect bare catches without executing code."
+    },
+    {
+      "name": "python_imports",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Inventory static Python imports; does not import any modules."
+    },
+    {
+      "name": "python_syntax",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Check Python syntax without executing code."
+    },
+    {
+      "name": "python_token_summary",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count Python lexical token kinds without emitting token contents."
+    },
+    {
+      "name": "python_type_hint_coverage",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Summarize annotated parameters and returns for Python functions."
+    },
+    {
+      "name": "run_cmd",
+      "args": [
+        "cmd",
+        "cwd"
+      ],
+      "category": "Files & system",
+      "risk": "exec",
+      "description": "Run an explicitly authorized shell command subject to policy."
+    },
+    {
+      "name": "screen_burst",
+      "args": [
+        "count",
+        "interval"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Return a bounded requested image sequence for visual verification."
+    },
+    {
+      "name": "screen_info",
+      "args": [],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Return screen dimensions and monitor metadata."
+    },
+    {
+      "name": "screen_region",
+      "args": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "monitor",
+        "raw"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Inspect a specified 0–1000 screen rectangle as a native image."
+    },
+    {
+      "name": "screen_see",
+      "args": [
+        "monitor",
+        "max_width",
+        "raw"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Capture a requested screen as a native image; inspect before and after actions."
+    },
+    {
+      "name": "screenshot_diff",
+      "args": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "delay"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Measure change in a requested screen region."
+    },
+    {
+      "name": "scroll",
+      "args": [
+        "dy"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Scroll vertically by the requested amount."
+    },
+    {
+      "name": "semantic_children",
+      "args": [
+        "snapshot",
+        "parent",
+        "start",
+        "limit",
+        "budget_bytes"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "List only the immediate children of one captured branch, with pagination."
+    },
+    {
+      "name": "semantic_diff",
+      "args": [
+        "before",
+        "after",
+        "start",
+        "limit",
+        "budget_bytes"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Diff explicit samples as [op,oldID,newID]: + added, - gone, ~ changed, ? identity/membership uncertain."
+    },
+    {
+      "name": "semantic_find",
+      "args": [
+        "snapshot",
+        "text",
+        "role",
+        "start",
+        "limit",
+        "budget_bytes"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Search captured control labels by literal substring and/or exact normalized role."
+    },
+    {
+      "name": "semantic_focus",
+      "args": [
+        "snapshot"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Report the captured focused control if visible and exposable, never its entered value."
+    },
+    {
+      "name": "semantic_forget",
+      "args": [
+        "snapshot"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Forget one observation immediately, even after its window loses focus."
+    },
+    {
+      "name": "semantic_node",
+      "args": [
+        "snapshot",
+        "node"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Expand one compact ID to named fields, state and captured child count."
+    },
+    {
+      "name": "semantic_open",
+      "args": [
+        "max_nodes",
+        "preview_rows"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Capture the approved foreground window; optional preview_rows (1–16) includes page one without another request."
+    },
+    {
+      "name": "semantic_page",
+      "args": [
+        "snapshot",
+        "start",
+        "limit",
+        "budget_bytes"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Page captured compact rows [id,parent,role,label,flags]; start=next for more."
+    },
+    {
+      "name": "semantic_path",
+      "args": [
+        "snapshot",
+        "node"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Get the breadcrumb from the foreground root to one captured control."
+    },
+    {
+      "name": "semantic_summary",
+      "args": [
+        "snapshot"
+      ],
+      "category": "Semantic",
+      "risk": "read",
+      "description": "Compact role histogram, disabled count and focus ID instead of resending the tree."
+    },
+    {
+      "name": "series_changes",
+      "args": [
+        "values"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Compute adjacent changes and signed percent changes relative to the prior value; zero baselines yield null."
+    },
+    {
+      "name": "sleep",
+      "args": [
+        "seconds"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "read",
+      "description": "Wait a bounded interval; prefer event waits."
+    },
+    {
+      "name": "ssh_exec",
+      "args": [
+        "host",
+        "username",
+        "cmd"
+      ],
+      "category": "Network & machine",
+      "risk": "exec",
+      "description": "Run a user-authorized command on a configured SSH host."
+    },
+    {
+      "name": "ssh_sftp_get",
+      "args": [
+        "host",
+        "username",
+        "remote",
+        "local"
+      ],
+      "category": "Network & machine",
+      "risk": "network",
+      "description": "Transfer an explicitly requested SSH file to an allowed local destination."
+    },
+    {
+      "name": "ssh_sftp_put",
+      "args": [
+        "host",
+        "username",
+        "local",
+        "remote"
+      ],
+      "category": "Network & machine",
+      "risk": "network",
+      "description": "Transfer an explicitly approved local file to a configured SSH host."
+    },
+    {
+      "name": "sys_info",
+      "args": [],
+      "category": "Network & machine",
+      "risk": "read",
+      "description": "Report system resources and platform metadata."
+    },
+    {
+      "name": "table_column_profile",
+      "args": [
+        "csv_text",
+        "column",
+        "delimiter"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Profile one column: uniqueness, blanks, distinct lengths and most common values."
+    },
+    {
+      "name": "table_group_sum",
+      "args": [
+        "csv_text",
+        "group",
+        "value",
+        "delimiter"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Group a fully numeric column by exact category; invalid cells produce an error."
+    },
+    {
+      "name": "table_key_check",
+      "args": [
+        "csv_text",
+        "column",
+        "delimiter"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Check a primary-key candidate for missing or duplicate values, returning row numbers."
+    },
+    {
+      "name": "table_select",
+      "args": [
+        "csv_text",
+        "columns",
+        "first_row",
+        "count",
+        "delimiter"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Project named columns and a positional window of data rows."
+    },
+    {
+      "name": "table_shape",
+      "args": [
+        "csv_text",
+        "delimiter"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Validate a delimited table and count its rows, columns and empty cells."
+    },
+    {
+      "name": "table_to_records",
+      "args": [
+        "csv_text",
+        "delimiter",
+        "count"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Convert the first rows to typed-as-text JSON records; never evaluates cells."
+    },
+    {
+      "name": "text_chunk",
+      "args": [
+        "text",
+        "offset",
+        "budget"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Page a long text by Unicode offset, preferring paragraph then line boundaries; pages reassemble exactly."
+    },
+    {
+      "name": "text_find_lines",
+      "args": [
+        "text",
+        "term",
+        "case_sensitive",
+        "limit"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Find literal matches and return numbered compact snippets, not a regex search."
+    },
+    {
+      "name": "text_indentation_summary",
+      "args": [
+        "text"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Summarize leading tabs/spaces and mixed indentation."
+    },
+    {
+      "name": "text_line_ending_summary",
+      "args": [
+        "text"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count CRLF, LF and CR line terminators without modifying text."
+    },
+    {
+      "name": "text_metrics",
+      "args": [
+        "text"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Count Unicode characters, UTF-8 bytes, words, lines and blank lines."
+    },
+    {
+      "name": "text_overlong_lines",
+      "args": [
+        "text",
+        "width"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Report line numbers exceeding a configurable character count."
+    },
+    {
+      "name": "text_reflow",
+      "args": [
+        "text",
+        "width"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Rewrap paragraphs to a fixed character width, keeping blank paragraph boundaries."
+    },
+    {
+      "name": "text_replace_preview",
+      "args": [
+        "text",
+        "old",
+        "new",
+        "count"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Preview an exact literal replacement as a line diff; never modifies files."
+    },
+    {
+      "name": "text_term_frequency",
+      "args": [
+        "text",
+        "limit"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Rank normalized Unicode words by occurrence, breaking ties alphabetically."
+    },
+    {
+      "name": "text_unicode_summary",
+      "args": [
+        "text"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count Unicode code points, categories and invisible format characters."
+    },
+    {
+      "name": "text_unique_lines",
+      "args": [
+        "text",
+        "ignore_case"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Drop duplicate lines in memory, preserving the first occurrence and input order."
+    },
+    {
+      "name": "text_whitespace_audit",
+      "args": [
+        "text"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Find trailing or invisible layout characters; return affected line numbers, not text."
+    },
+    {
+      "name": "toml_validate",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Validate TOML syntax offline (requires Python 3.11+)."
+    },
+    {
+      "name": "tool_catalog",
+      "args": [
+        "query",
+        "group",
+        "start",
+        "limit",
+        "details"
+      ],
+      "category": "Catalog",
+      "risk": "read",
+      "description": "Search tools; details=true adds descriptions in one page. No tools are executed."
+    },
+    {
+      "name": "tool_context_size",
+      "args": [
+        "text"
+      ],
+      "category": "Catalog",
+      "risk": "read",
+      "description": "Measure UTF-8 bytes and characters of supplied text, plus this profile's schema size."
+    },
+    {
+      "name": "tool_help",
+      "args": [
+        "name"
+      ],
+      "category": "Catalog",
+      "risk": "read",
+      "description": "Explain one tool's purpose, category, risk and availability in this profile."
+    },
+    {
+      "name": "tool_profiles",
+      "args": [],
+      "category": "Catalog",
+      "risk": "read",
+      "description": "List profiles and tool counts; select profile at server launch."
+    },
+    {
+      "name": "type_text",
+      "args": [
+        "text"
+      ],
+      "category": "Mouse & keyboard",
+      "risk": "interact",
+      "description": "Type text into the current verified target; prefer focus_type."
+    },
+    {
+      "name": "ui_find",
+      "args": [
+        "text",
+        "role"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Find a visible control by name and optional role."
+    },
+    {
+      "name": "ui_snapshot",
+      "args": [
+        "max_nodes",
+        "monitor",
+        "role",
+        "name_contains",
+        "scope"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Read a compact UI tree; by default the active window."
+    },
+    {
+      "name": "unit_convert",
+      "args": [
+        "value",
+        "source",
+        "target"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Convert compatible length, mass, time, temperature or data units; symbols are case-sensitive."
+    },
+    {
+      "name": "video_frames",
+      "args": [
+        "path",
+        "times",
+        "count",
+        "max_width"
+      ],
+      "category": "Video",
+      "risk": "interact",
+      "description": "Extract bounded frames from an explicitly requested local video."
+    },
+    {
+      "name": "video_info",
+      "args": [
+        "path"
+      ],
+      "category": "Video",
+      "risk": "read",
+      "description": "Inspect media file metadata without playback."
+    },
+    {
+      "name": "vision_caps",
+      "args": [],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Static capabilities; does not open a window or examine the desktop."
+    },
+    {
+      "name": "wait_for_change",
+      "args": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "timeout"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Wait for a specified region to change, then stop."
+    },
+    {
+      "name": "wait_for_process",
+      "args": [
+        "name",
+        "timeout"
+      ],
+      "category": "Files & system",
+      "risk": "read",
+      "description": "Wait for a requested process with a timeout."
+    },
+    {
+      "name": "wait_for_ui_element",
+      "args": [
+        "text",
+        "role",
+        "timeout"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Wait for a matching UI element with a timeout."
+    },
+    {
+      "name": "wait_for_window",
+      "args": [
+        "title",
+        "timeout"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Wait for a specified visible window with a timeout."
+    },
+    {
+      "name": "web_search_pc",
+      "args": [
+        "query",
+        "limit"
+      ],
+      "category": "Network & machine",
+      "risk": "network",
+      "description": "Search the web for a user-requested query."
+    },
+    {
+      "name": "weighted_average",
+      "args": [
+        "values",
+        "weights"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Calculate a nonnegative-weighted average with explicit validation of missing or zero weights."
+    },
+    {
+      "name": "window_find",
+      "args": [
+        "substring"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Find a window matching specified text."
+    },
+    {
+      "name": "window_focus",
+      "args": [
+        "title_substr",
+        "timeout"
+      ],
+      "category": "Vision",
+      "risk": "interact",
+      "description": "Focus a matching visible window and verify focus."
+    },
+    {
+      "name": "window_manage",
+      "args": [
+        "title_substr",
+        "action"
+      ],
+      "category": "Vision",
+      "risk": "mutate",
+      "description": "Minimize, maximize, restore, or close a matching window."
+    },
+    {
+      "name": "window_shot",
+      "args": [
+        "title_substr"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "Capture the matching foreground window only."
+    },
+    {
+      "name": "windows_list",
+      "args": [
+        "limit"
+      ],
+      "category": "Vision",
+      "risk": "read",
+      "description": "List visible windows with a bounded result count."
+    },
+    {
+      "name": "workspace_compare",
+      "args": [
+        "left_path",
+        "right_path",
+        "context"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Preview a bounded line diff between two named documents, never writing either."
+    },
+    {
+      "name": "workspace_excerpt",
+      "args": [
+        "path",
+        "first_line",
+        "line_count"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Read up to 100 lines of one selected UTF-8 project document (1-based)."
+    },
+    {
+      "name": "workspace_format",
+      "args": [
+        "path"
+      ],
+      "category": "Workspace",
+      "risk": "read",
+      "description": "Inspect one document's line endings, indentation, size and final newline without returning its text."
+    },
+    {
+      "name": "xml_structure",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Count XML element types and maximum depth without emitting attribute values."
+    },
+    {
+      "name": "xml_validate",
+      "args": [
+        "source"
+      ],
+      "category": "Developer",
+      "risk": "read",
+      "description": "Check XML syntax with DTD/entities disabled; no network access."
+    }
+  ]
+}

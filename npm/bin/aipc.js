@@ -14,7 +14,7 @@ async function main() {
   if (!name) {
     console.error(
       `aipc: no prebuilt binary for ${process.platform}-${process.arch}. ` +
-      "Use pip (git+https://github.com/SysikNagibator/AiPC.git) or a binary from Releases."
+      "Use pip (git+https://github.com/AxiaToAI/AiPC.git) or a binary from Releases."
     );
     process.exit(1);
   }

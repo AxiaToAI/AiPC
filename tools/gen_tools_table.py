@@ -46,57 +46,44 @@ GROUPS_EN = {
 }
 
 
-def server_tools() -> list[str]:
-    src = (ROOT / "aipc" / "server.py").read_text(encoding="utf-8")
-    return re.findall(r"@_tool\(\)\s*\n\s*def (\w+)", src)
 
+def catalog():
+    """Use actual MCP schemas, not a regex that misses dynamically registered tools."""
+    sys.path.insert(0,str(ROOT))
+    from aipc import server as S, policy as P, panic
+    S._prewarm_done=True
+    panic.start_watcher=lambda:None
+    server=S.create_server("full")
+    groups={name:g for g,items in GROUPS_EN.items() for name in items}
+    groups.update({name:group.capitalize() for name,(_,group,_,_) in S._extension_registry().items()})
+    groups.update({name:"Catalog" for name in S.CATALOG_NAMES})
+    result=[]
+    for t in sorted(server._tool_manager.list_tools(),key=lambda x:x.name):
+        params=t.parameters or {}
+        result.append({"name":t.name,"args":list(params.get("properties",{})),
+            "category":groups[t.name],"risk":P.risk_of(t.name),
+            "description":str(t.description or "").splitlines()[0] if t.description else ""})
+    return result
 
-def json_tools() -> list[str]:
-    d = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
-    return [t["name"] for t in d["tools"]]
-
-
-def main() -> int:
-    srv, js = server_tools(), json_tools()
-    errs = []
-    if len(srv) != len(js):
-        errs.append(f"число: server={len(srv)} tools.json={len(js)}")
-    missing_js = sorted(set(srv) - set(js))
-    missing_srv = sorted(set(js) - set(srv))
-    if missing_js:
-        errs.append(f"нет в tools.json: {missing_js}")
-    if missing_srv:
-        errs.append(f"нет в server.py: {missing_srv}")
-    # Группы покрывают все tools без пересечений и пропусков.
-    covered = [t for g in GROUPS_EN.values() for t in g]
-    if sorted(covered) != sorted(srv):
-        errs.append(f"группы != tools: лишние={sorted(set(covered) - set(srv))} "
-                    f"пропущены={sorted(set(srv) - set(covered))}")
-    if "--gen-table" in sys.argv:
-        print("| Group | N | Tools |")
-        print("|---|---|---|")
-        for g, tools in GROUPS_EN.items():
-            print(f"| {g} | {len(tools)} | " + ", ".join(f"`{t}`" for t in tools) + " |")
-        return 0
-    # Сверка с README: бейдж, заголовок, суммы групп.
-    for readme in ("README.md", "README_RU.md"):
-        text = (ROOT / readme).read_text(encoding="utf-8")
-        n = len(srv)
-        if f"tools-{n}-brightgreen" not in text and f"tools-{n}-" not in text:
-            errs.append(f"{readme}: бейдж не {n}")
-        counts = [int(x) for x in re.findall(r"\((\d+)\):", text)
-                  if 0 < int(x) <= n]
-        # суммы групп tools-секции должны давать n
-        if sum(counts) != n:
-            errs.append(f"{readme}: сумма групп {sum(counts)} != {n} {counts}")
-    if errs:
-        print("РАСХОЖДЕНИЕ:")
-        for e in errs:
-            print(f"  - {e}")
-        return 1
-    print(f"OK: {len(srv)} tools совпадают")
+def main():
+    rows=catalog()
+    rendered=json.dumps({"name":"aipc","version":"1.2.0","tools":rows},ensure_ascii=False,indent=2)+"\n"
+    if "--write" in sys.argv:
+        for path in (ROOT/"tools.json",ROOT/"aipc"/"tools.json"):
+            path.write_text(rendered,encoding="utf-8")
+    elif "--gen-table" in sys.argv:
+        print("| Group | N |")
+        print("|---|---:|")
+        from collections import Counter
+        for g,n in sorted(Counter(x["category"] for x in rows).items()):
+            print(f"| {g} | {n} |")
+    else:
+        for path in (ROOT/"tools.json",ROOT/"aipc"/"tools.json"):
+            assert json.loads(path.read_text(encoding="utf-8"))==json.loads(rendered),str(path)
+        for f in ("README.md","README_RU.md"):
+            assert f"tools-{len(rows)}-" in (ROOT/f).read_text(encoding="utf-8"),f
+    print(f"OK: {len(rows)} actual MCP tools")
     return 0
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())

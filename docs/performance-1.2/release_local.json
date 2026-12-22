@@ -1,0 +1,166 @@
+{
+  "python": "3.13.15",
+  "description": "Unprofiled paired local fixtures; p95 across per-call timings; GUI import excludes Python process startup and WebView2; JPEG is synthetic and already reviewed, no live capture.",
+  "results": {
+    "adaptive": {
+      "proofs": {
+        "desktop_import_asyncio": true,
+        "config_hot": "d67707cb1d33c4e73c3f5c6c9afb1a6588c07f45fa69bbe2a5568f14243fbe0d",
+        "audit_tail_80_of_240": "30972b4b5d239c80ba0b225eff2fdde4ae2c6b22715357e6cf496369676a68fa",
+        "guarded_python_syntax": "69275a56e05f23a924d146c5074f2a9b559ec2cc2999ffc65ce1329b66fcc0e2",
+        "model_count": 1719,
+        "models_empty_page": "0a371a462408c088762cd02126b3c3f3e95364e4e71d44770544688e57fd4bd6",
+        "models_one_term": "c351385cb9f6112e86be8d1ea9936c52259781985dc5f7a99b3a51c9ce716b3b",
+        "models_two_terms": "5a4faa9ede9efeb07a3d5d357c0f9fd91cee1d6e431c5de2f462a9989c3ee9e3",
+        "clients_one_term": "20ea65b02ca15ed818344d946b79243b518fa21f3265a63ffdd9db99ab13b5cd",
+        "desktop_filter_two_terms": "2ef2b736bb91e50bef29723c9dcbc3beae3dd6764487a5045d66a6e38020095e",
+        "indent_80000chars": "3942eb8e6e32d67bd06b8a87e43c7d75276f34148c8cac811f09b8174e0bf460",
+        "assemble_html_en": "e6d69bc818cc04d9ec91fa779c443e3addf1ac67966e128a49caa45b3c249ea2",
+        "synthetic_jpeg_each_bytes": 141906,
+        "reviewed_image_3": "3eca2efe9d3fef1c3bb2b74b91941a825d909616d93d3fa5bcc246970823e7a4"
+      },
+      "summary": {
+        "desktop_module_import": {
+          "n": 5,
+          "p50_ms": 91.1878,
+          "p95_ms": 93.6099
+        },
+        "config_hot": {
+          "n": 1500,
+          "p50_ms": 0.225,
+          "p95_ms": 0.2492
+        },
+        "audit_tail_80_of_240": {
+          "n": 600,
+          "p50_ms": 2.89805,
+          "p95_ms": 3.1133
+        },
+        "guarded_python_syntax": {
+          "n": 500,
+          "p50_ms": 1.4599,
+          "p95_ms": 1.5779
+        },
+        "models_empty_page": {
+          "n": 2000,
+          "p50_ms": 0.123,
+          "p95_ms": 0.1285
+        },
+        "models_one_term": {
+          "n": 2000,
+          "p50_ms": 0.5663,
+          "p95_ms": 0.5898
+        },
+        "models_two_terms": {
+          "n": 2000,
+          "p50_ms": 0.5849,
+          "p95_ms": 0.6064
+        },
+        "clients_one_term": {
+          "n": 2000,
+          "p50_ms": 0.0323,
+          "p95_ms": 0.0493
+        },
+        "desktop_filter_two_terms": {
+          "n": 1250,
+          "p50_ms": 0.109,
+          "p95_ms": 0.1141
+        },
+        "indent_80000chars": {
+          "n": 175,
+          "p50_ms": 18.6123,
+          "p95_ms": 19.1433
+        },
+        "assemble_html_en": {
+          "n": 150,
+          "p50_ms": 6.3302,
+          "p95_ms": 6.6921
+        },
+        "reviewed_image_3": {
+          "n": 900,
+          "p50_ms": 2.3368,
+          "p95_ms": 2.4731
+        }
+      }
+    },
+    "final": {
+      "proofs": {
+        "desktop_import_asyncio": false,
+        "config_hot": "d67707cb1d33c4e73c3f5c6c9afb1a6588c07f45fa69bbe2a5568f14243fbe0d",
+        "audit_tail_80_of_240": "30972b4b5d239c80ba0b225eff2fdde4ae2c6b22715357e6cf496369676a68fa",
+        "guarded_python_syntax": "69275a56e05f23a924d146c5074f2a9b559ec2cc2999ffc65ce1329b66fcc0e2",
+        "model_count": 1719,
+        "models_empty_page": "0a371a462408c088762cd02126b3c3f3e95364e4e71d44770544688e57fd4bd6",
+        "models_one_term": "c351385cb9f6112e86be8d1ea9936c52259781985dc5f7a99b3a51c9ce716b3b",
+        "models_two_terms": "5a4faa9ede9efeb07a3d5d357c0f9fd91cee1d6e431c5de2f462a9989c3ee9e3",
+        "clients_one_term": "20ea65b02ca15ed818344d946b79243b518fa21f3265a63ffdd9db99ab13b5cd",
+        "desktop_filter_two_terms": "2ef2b736bb91e50bef29723c9dcbc3beae3dd6764487a5045d66a6e38020095e",
+        "indent_80000chars": "3942eb8e6e32d67bd06b8a87e43c7d75276f34148c8cac811f09b8174e0bf460",
+        "assemble_html_en": "55afa8dceb585fece8cc912dc81dc0f77c3fccf599d38cc37fe7e5692b5d6d8d",
+        "synthetic_jpeg_each_bytes": 141906,
+        "reviewed_image_3": "3eca2efe9d3fef1c3bb2b74b91941a825d909616d93d3fa5bcc246970823e7a4"
+      },
+      "summary": {
+        "desktop_module_import": {
+          "n": 5,
+          "p50_ms": 40.0794,
+          "p95_ms": 41.3152
+        },
+        "config_hot": {
+          "n": 1500,
+          "p50_ms": 0.07,
+          "p95_ms": 0.0738
+        },
+        "audit_tail_80_of_240": {
+          "n": 600,
+          "p50_ms": 0.9999,
+          "p95_ms": 1.0234
+        },
+        "guarded_python_syntax": {
+          "n": 500,
+          "p50_ms": 0.7239,
+          "p95_ms": 0.7976
+        },
+        "models_empty_page": {
+          "n": 2000,
+          "p50_ms": 0.0093,
+          "p95_ms": 0.0104
+        },
+        "models_one_term": {
+          "n": 2000,
+          "p50_ms": 0.1221,
+          "p95_ms": 0.1892
+        },
+        "models_two_terms": {
+          "n": 2000,
+          "p50_ms": 0.1442,
+          "p95_ms": 0.1508
+        },
+        "clients_one_term": {
+          "n": 2000,
+          "p50_ms": 0.0144,
+          "p95_ms": 0.0155
+        },
+        "desktop_filter_two_terms": {
+          "n": 1250,
+          "p50_ms": 0.1069,
+          "p95_ms": 0.1202
+        },
+        "indent_80000chars": {
+          "n": 175,
+          "p50_ms": 10.5562,
+          "p95_ms": 11.0642
+        },
+        "assemble_html_en": {
+          "n": 150,
+          "p50_ms": 3.3535,
+          "p95_ms": 3.5209
+        },
+        "reviewed_image_3": {
+          "n": 900,
+          "p50_ms": 0.0074,
+          "p95_ms": 0.0076
+        }
+      }
+    }
+  }
+}

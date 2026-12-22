@@ -35,8 +35,11 @@ def fs_list(path: str) -> dict:
         p = Path(path).expanduser()
         if not p.exists():
             return {"ok": False, "reason": "not_found", "error": f"нет пути: {path}"}
-        items = [{"name": x.name, "is_dir": x.is_dir()} for x in p.iterdir()]
-        return {"ok": True, "path": str(p), "items": items[:2000]}
+        from itertools import islice
+        import os
+        with os.scandir(p) as scan:
+            items = [{"name": e.name, "is_dir": e.is_dir()} for e in islice(scan, 2001)]
+        return {"ok": True, "path": str(p), "items": items[:2000], "truncated": len(items)>2000}
     except Exception as e:
         return {"ok": False, "reason": "error", "error": str(e)}
 
@@ -46,16 +49,33 @@ def fs_read(path: str, limit: int = 20000, offset: int = 0) -> dict:
     if not ok:
         return denied(err, "выбери путь вне запретных (safety.deny_paths в ~/.aipc/config.yaml)")
     try:
-        raw = Path(path).expanduser().read_bytes()
-        if b"\x00" in raw[:8000]:
-            return {"ok": False, "reason": "binary",
-                    "error": f"бинарный файл ({len(raw)} байт), текст не читаю"}
-        data = raw.decode("utf-8", errors="replace")
-        off = max(0, offset)
+        p=Path(path).expanduser()
+        if not p.is_file():
+            return {"ok":False,"reason":"not_found","error":"Not a regular file."}
+        if p.stat().st_size>16*1024*1024:
+            return {"ok":False,"reason":"limit","error":"Text file exceeds the 16 MiB legacy reader cap.","hint":"Use a smaller selected document or a local editor."}
+        off=max(0,min(int(offset),16*1024*1024))
+        capacity=max(100,min(int(limit),100000))
         from .audit import mask_secrets
-
-        chunk = mask_secrets(data[off:off + max(100, limit)])
-        return {"ok": True, "text": chunk, "size": len(data), "offset": off}
+        with p.open("rb") as f:
+            if b"\x00" in f.read(8000):
+                return {"ok":False,"reason":"binary","error":"Binary file; text reader refused."}
+        # Stream characters so UTF-8 offsets remain compatible without loading the file.
+        size=0; parts=[]; begin=max(0,off-512); end=off+capacity+512
+        with p.open("r",encoding="utf-8",errors="replace",newline="") as f:
+            while True:
+                block=f.read(65536)
+                if not block: break
+                after=size+len(block)
+                if after>begin and size<end: parts.append(block[max(0,begin-size):min(len(block),end-size)])
+                size=after
+                if size>16*1024*1024:
+                    return {"ok":False,"reason":"limit","error":"File grew beyond reading limit."}
+        window="".join(parts)
+        clean=mask_secrets(window)
+        # With possible secrets near a page boundary, do not return a sliced raw fragment.
+        chunk=clean[off-begin:off-begin+capacity] if clean==window else "[Sensitive values redacted; page omitted]"
+        return {"ok":True,"text":chunk,"size":size,"offset":off,"truncated":off+capacity<size}
     except FileNotFoundError:
         return {"ok": False, "reason": "not_found", "error": f"нет файла: {path}"}
     except Exception as e:
@@ -206,22 +226,28 @@ def fs_find(pattern: str, path: str = ".", max_results: int = 50, max_seconds: i
                 break
             cur = stack.pop()
             try:
-                with _os.scandir(cur) as it:
-                    entries = list(it)
+                # Stream directory entries; a huge directory no longer has to be
+                # materialized before the first result, and honors the deadline.
+                with _os.scandir(cur) as entries:
+                    for idx, e in enumerate(entries):
+                        if idx % 64 == 0 and _time.monotonic() > deadline:
+                            timed_out = True
+                            break
+                        try:
+                            if e.name in skip:
+                                continue
+                            if e.is_dir(follow_symlinks=False):
+                                stack.append(Path(e.path))
+                            elif _fn.fnmatch(e.name, pattern):
+                                out.append(e.path)
+                                if len(out) >= limit:
+                                    break
+                        except OSError:
+                            continue
             except OSError:
                 continue
-            for e in entries:
-                try:
-                    if e.name in skip:
-                        continue
-                    if e.is_dir(follow_symlinks=False):
-                        stack.append(Path(e.path))
-                    elif _fn.fnmatch(e.name, pattern):
-                        out.append(e.path)
-                        if len(out) >= limit:
-                            break
-                except OSError:
-                    continue
+            if timed_out:
+                break
             if len(out) >= limit:
                 break
         return {"ok": True, "found": out, "count": len(out),

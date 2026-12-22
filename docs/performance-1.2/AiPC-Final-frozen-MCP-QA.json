@@ -1,0 +1,192 @@
+{
+  "version": "1.2.0",
+  "browser": {
+    "initialize_ms_single_run": 1001.55,
+    "tools": 20,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "browser",
+      "tool_count": 20,
+      "list_result_utf8_bytes": 6212,
+      "sha256": "7691fc29e5e5c0d150ea35ac0d2a1fbd588f7a8d7a3a19fca7233c4bda1980a4"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 821,
+    "unknown_prompt_chars": 761,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "compact": {
+    "initialize_ms_single_run": 788.06,
+    "tools": 20,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "compact",
+      "tool_count": 20,
+      "list_result_utf8_bytes": 7562,
+      "sha256": "1cfab31480e5f6d80d1f28be9a7320efb7a1f5d6a7aaf1a2e98bc8779b60820d"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 823,
+    "unknown_prompt_chars": 763,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "developer": {
+    "initialize_ms_single_run": 735.93,
+    "tools": 27,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "developer",
+      "tool_count": 27,
+      "list_result_utf8_bytes": 8040,
+      "sha256": "6628b4c3072bc05bf4e6855f09043866aa71e49e52bfc73d1aa8a45f7d25d250"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 820,
+    "unknown_prompt_chars": 765,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "diagnostics": {
+    "initialize_ms_single_run": 737.0,
+    "tools": 20,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "diagnostics",
+      "tool_count": 20,
+      "list_result_utf8_bytes": 6133,
+      "sha256": "bdd63eb1356436dbc91f44da0ab150909190652f3ab4b1dd702a24111259647a"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 830,
+    "unknown_prompt_chars": 775,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "full": {
+    "initialize_ms_single_run": 871.16,
+    "tools": 151,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "full",
+      "tool_count": 151,
+      "list_result_utf8_bytes": 49376,
+      "sha256": "9c6261f9c23475fefa1ee3fca22b2c3ae6f1825ee0963622aac8be7a6feba6fe"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 831,
+    "unknown_prompt_chars": 771,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "minimal": {
+    "initialize_ms_single_run": 768.89,
+    "tools": 12,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "minimal",
+      "tool_count": 12,
+      "list_result_utf8_bytes": 3864,
+      "sha256": "a8c330c5e0c2807564341b2b04095e2570c4416d0b98d51ce3a309bfa8e2cd86"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 818,
+    "unknown_prompt_chars": 758,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "semantic": {
+    "initialize_ms_single_run": 811.11,
+    "tools": 24,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "semantic",
+      "tool_count": 24,
+      "list_result_utf8_bytes": 9094,
+      "sha256": "7e853eb6d147a1f91aa5244b01b045b3116b14198531f289945609ff2cadccba"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 836,
+    "unknown_prompt_chars": 776,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "vision": {
+    "initialize_ms_single_run": 808.95,
+    "tools": 26,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "vision",
+      "tool_count": 26,
+      "list_result_utf8_bytes": 9812,
+      "sha256": "b4d6a52c2ecd1a0b9d311109a4406234b96b14d34d353f3e1beb6603c9565de3"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 843,
+    "unknown_prompt_chars": 783,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  },
+  "workspace": {
+    "initialize_ms_single_run": 782.3,
+    "tools": 55,
+    "schemata_equal": true,
+    "revision": {
+      "format": 1,
+      "profile": "workspace",
+      "tool_count": 55,
+      "list_result_utf8_bytes": 18912,
+      "sha256": "1242d36fa353c5b0bcbc448dfa56d1f5ca7484b8c55ae8e3a1e9a787d90068ef"
+    },
+    "prompts": [
+      "aipc_instructions",
+      "aipc_session"
+    ],
+    "known_prompt_chars": 824,
+    "unknown_prompt_chars": 769,
+    "safe_status": true,
+    "invalid_refused": true,
+    "model_client_catalogs_usable": true
+  }
+}

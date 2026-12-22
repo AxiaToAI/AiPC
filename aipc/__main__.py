@@ -1,5 +1,6 @@
 """Точка входа команды `aipc`. Использование:
   aipc            -> красивое меню
+  aipc gui        -> AiPC Studio desktop interface
   aipc mcp        -> MCP-сервер (stdio) для IDE
   aipc status     -> быстрая проверка
   aipc selftest   -> проверка работы
@@ -18,29 +19,16 @@ import sys
 
 
 def _first_run_setup() -> None:
-    """Авто-настройка при запуске exe: конфиг + эталонные пресеты рядом. Без вопросов."""
+    """Initialize only AiPC's own config. Client examples are explicit previews.
+
+    Never synthesize one generic MCP preset in the checkout or change a user's
+    IDE config on first run. Shipped examples and the local client registry own
+    each supported vendor format.
+    """
     try:
         from .config import ensure_default_config
 
         ensure_default_config()
-    except Exception:
-        pass
-    try:
-        import json
-        from pathlib import Path
-
-        from .installer import mcp_server_entry
-
-        command, args = mcp_server_entry()
-        preset = {"mcpServers": {"aipc": {"command": command, "args": args}}}
-        base = Path(__file__).resolve().parent.parent / "mcp_presets"
-        for fname in ("antigravity.json", "cursor.json", "vscode.json", "claude_desktop.json"):
-            p = base / fname
-            if not p.exists():
-                try:
-                    p.write_text(json.dumps(preset, ensure_ascii=False, indent=2), encoding="utf-8")
-                except Exception:
-                    pass
     except Exception:
         pass
 
@@ -70,14 +58,8 @@ def cmd_menu() -> int:
         refresh_update_cache_async()  # фоновая проверка релизов на новом гите
     except Exception:
         pass
-    try:
-        from .installer import ensure_installed
-
-        ensure_installed()  # сам в Program Files + MCP во все IDE (с UAC если надо)
-    except SystemExit:
-        raise
-    except Exception:
-        pass
+    # Service > Install and the explicit install command own installation.
+    # Simply opening the legacy operator menu must never request UAC or modify IDEs.
     first = True
     while True:
         idx = run_menu(
@@ -206,6 +188,9 @@ def service_menu() -> None:
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
+        if getattr(sys, "frozen", False) and sys.executable.lower().endswith("aipc-core.exe"):
+            print("AiPC Core · use AiPC.exe for the graphical interface or mcp for an IDE.")
+            return 0
         return cmd_menu()
     cmd = argv[0].lower()
     if cmd == "-m":
@@ -217,6 +202,10 @@ def main(argv: list[str] | None = None) -> int:
         if not argv:
             return cmd_menu()
         cmd = argv[0].lower()
+    if cmd == "gui":
+        from .desktop_v12 import main as gui_main
+
+        return gui_main()
     if cmd == "mcp":
         from .server import main as server_main
 
@@ -237,6 +226,9 @@ def main(argv: list[str] | None = None) -> int:
 
         setup_menu()
         return 0
+    if cmd in ("install", "--self-install", "update", "uninstall") and getattr(sys, "frozen", False) and sys.executable.lower().endswith("aipc-core.exe"):
+        print("Portable AiPC Core: use the standalone CLI installer for system installation or updates.")
+        return 2
     if cmd == "install" or cmd == "--self-install":
         # Привилегированный шаг: копия в Program Files + PATH + MCP во все IDE.
         # Без админа — сам просит UAC и делает, руками ничего не надо.
@@ -317,6 +309,28 @@ def main(argv: list[str] | None = None) -> int:
         print("Горячая клавиша Ctrl+Alt+Shift+K тоже ставит PANIC (снимается только через CLI).")
         return 0
 
+    if cmd == "keys":
+        from .menu import _read_key_wide
+
+        print("Жми клавиши (W/S/стрелки/Enter/Esc), 5 нажатий...")
+        for i in range(5):
+            try:
+                print(f"  {i + 1}: {_read_key_wide()}")
+            except (OSError, EOFError, KeyboardInterrupt) as e:
+                print(f"  ОШИБКА ВВОДА: {type(e).__name__}: {e}")
+                return 1
+        return 0
+    if cmd in ("--help", "-h", "help"):
+        print(__doc__)
+        return 0
+    if cmd in ("--version", "-v"):
+        from aipc import __version__
+
+        print(__version__)
+        return 0
+    print(f"Неизвестная команда: {cmd}\n{__doc__}")
+    return 1
+
 
 def cmd_audit(args: list[str]) -> int:
     """aipc audit --tail N | --since ISO | --tool NAME — просмотр audit.log."""
@@ -353,27 +367,6 @@ def cmd_audit(args: list[str]) -> int:
         dec = f"[{e.get('decision')}]" if e.get("decision") else ""
         print(f"{e.get('ts')} {e.get('mode')} {e.get('tool')} ok={e.get('ok')} {dec} :: {e.get('note', '')}")
     return 0
-    if cmd == "keys":
-        from .menu import _read_key_wide
-
-        print("Жми клавиши (W/S/стрелки/Enter/Esc), 5 нажатий...")
-        for i in range(5):
-            try:
-                print(f"  {i + 1}: {_read_key_wide()}")
-            except (OSError, EOFError, KeyboardInterrupt) as e:
-                print(f"  ОШИБКА ВВОДА: {type(e).__name__}: {e}")
-                return 1
-        return 0
-    if cmd in ("--help", "-h", "help"):
-        print(__doc__)
-        return 0
-    if cmd in ("--version", "-v"):
-        from aipc import __version__
-
-        print(__version__)
-        return 0
-    print(f"Неизвестная команда: {cmd}\n{__doc__}")
-    return 1
 
 
 if __name__ == "__main__":

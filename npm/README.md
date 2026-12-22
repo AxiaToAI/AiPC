@@ -3,7 +3,7 @@
 AiPC by SYSIK — local MCP server + terminal menu: gives Claude and other
 AI assistants eyes and hands on your PC. This npm package is a thin wrapper:
 on install it downloads the prebuilt binary for your OS from
-[Releases](https://github.com/SysikNagibator/AiPC/releases) and exposes
+[Releases](https://github.com/AxiaToAI/AiPC/releases) and exposes
 the `aipc` command.
 
 [Русская версия](README-RU.md)
@@ -15,12 +15,12 @@ aipc mcp        # MCP command for your IDE
 ```
 
 Full documentation (EN/RU), risks and platform matrix — in the
-[main repository](https://github.com/SysikNagibator/AiPC#readme).
+[main repository](https://github.com/AxiaToAI/AiPC#readme).
 
 ## How it works
 
 `postinstall` (`install.js`) detects `process.platform`/`process.arch`,
-downloads the matching `v1.1.1` release file (`AiPC_Win_*.exe`, `AiPC_macOS_*`,
+downloads the matching `v1.2.0` release file (`AiPC_Win_*.exe`, `AiPC_macOS_*`,
 `AiPC_Linux_*`) into `bin/` and makes it executable. The `bin/aipc.js` shim
 passes arguments through to the binary one-to-one.
 
@@ -33,7 +33,7 @@ Supported: Windows x64, macOS ARM64, Linux x64. Everyone else —
 
 ## Versions
 
-The npm package version tracks AiPC releases (`1.1.3` = release `v1.1.1`).
+The npm package version tracks AiPC releases (`1.1.3` = release `v1.2.0`).
 The OS → file map lives in `platforms.js` and is updated with each release.
 
 ## GitHub Packages mirror

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "aipc": {
+      "command": "aipc",
+      "args": [
+        "mcp",
+        "--profile",
+        "workspace"
+      ],
+      "type": "local"
+    }
+  }
+}

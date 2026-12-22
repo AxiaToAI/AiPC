@@ -1,0 +1,4399 @@
+[
+  {
+    "name": "aipc_status",
+    "schema": {
+      "properties": {},
+      "title": "aipc_statusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "workspace",
+      "developer",
+      "semantic",
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "ask_user",
+    "schema": {
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 0,
+          "title": "Timeout",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "ask_userArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "question": "Continue?"
+    },
+    "risk": "interact",
+    "profiles": [
+      "minimal",
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "assert_ui",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "present": {
+          "default": true,
+          "title": "Present",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "assert_uiArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "audio_listen",
+    "schema": {
+      "properties": {
+        "source": {
+          "default": "loopback",
+          "title": "Source",
+          "type": "string"
+        },
+        "seconds": {
+          "default": 5.0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "rate": {
+          "default": 0,
+          "title": "Rate",
+          "type": "integer"
+        },
+        "save_to": {
+          "default": "",
+          "title": "Save To",
+          "type": "string"
+        }
+      },
+      "title": "audio_listenArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "browser_active_tab",
+    "schema": {
+      "properties": {},
+      "title": "browser_active_tabArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "browser_close_tab",
+    "schema": {
+      "properties": {
+        "tab_id": {
+          "title": "Tab Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tab_id"
+      ],
+      "title": "browser_close_tabArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "tab_id": "chosen-tab-id"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "browser_eval",
+    "schema": {
+      "properties": {
+        "js": {
+          "title": "Js",
+          "type": "string"
+        }
+      },
+      "required": [
+        "js"
+      ],
+      "title": "browser_evalArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "js": "document.title"
+    },
+    "risk": "exec",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "browser_goto",
+    "schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "browser_gotoArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "url": "https://example.com"
+    },
+    "risk": "network",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "browser_history_search",
+    "schema": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "browser_history_searchArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "query": "sample"
+    },
+    "risk": "read",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "browser_tabs",
+    "schema": {
+      "properties": {},
+      "title": "browser_tabsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "clipboard_get",
+    "schema": {
+      "properties": {},
+      "title": "clipboard_getArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "clipboard_get_image",
+    "schema": {
+      "properties": {
+        "raw": {
+          "default": false,
+          "title": "Raw",
+          "type": "boolean"
+        }
+      },
+      "title": "clipboard_get_imageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "clipboard_set",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "clipboard_setArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "clipboard_set_image",
+    "schema": {
+      "properties": {
+        "image_b64": {
+          "title": "Image B64",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_b64"
+      ],
+      "title": "clipboard_set_imageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "image_b64": "<explicit PNG payload>"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "date_offset",
+    "schema": {
+      "properties": {
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "days": {
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "days"
+      ],
+      "title": "date_offsetArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2026-01-01",
+      "days": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "date_span",
+    "schema": {
+      "properties": {
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "date_spanArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "start": "2026-01-01",
+      "end": "2026-01-02"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_approval_deadlines",
+    "schema": {
+      "properties": {},
+      "title": "diag_approval_deadlinesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_call_limits",
+    "schema": {
+      "properties": {},
+      "title": "diag_call_limitsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_clock",
+    "schema": {
+      "properties": {},
+      "title": "diag_clockArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_context_budget",
+    "schema": {
+      "properties": {
+        "context_tokens": {
+          "title": "Context Tokens",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "reserve_output": {
+          "default": 1024,
+          "title": "Reserve Output",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_tokens",
+        "input_tokens"
+      ],
+      "title": "diag_context_budgetArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "context_tokens": 1,
+      "input_tokens": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_dependencies",
+    "schema": {
+      "properties": {
+        "group": {
+          "default": "core",
+          "title": "Group",
+          "type": "string"
+        }
+      },
+      "title": "diag_dependenciesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_frame_interval",
+    "schema": {
+      "properties": {
+        "fps": {
+          "title": "Fps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fps"
+      ],
+      "title": "diag_frame_intervalArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "fps": 1.0
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_permissions",
+    "schema": {
+      "properties": {},
+      "title": "diag_permissionsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_raw_frame_size",
+    "schema": {
+      "properties": {
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "channels": {
+          "default": 4,
+          "title": "Channels",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "diag_raw_frame_sizeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "width": 1,
+      "height": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_release",
+    "schema": {
+      "properties": {},
+      "title": "diag_releaseArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_runtime",
+    "schema": {
+      "properties": {},
+      "title": "diag_runtimeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_timestamp",
+    "schema": {
+      "properties": {
+        "unix_seconds": {
+          "title": "Unix Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unix_seconds"
+      ],
+      "title": "diag_timestampArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "unix_seconds": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_transfer_budget",
+    "schema": {
+      "properties": {
+        "frame_bytes": {
+          "title": "Frame Bytes",
+          "type": "integer"
+        },
+        "frames_per_second": {
+          "title": "Frames Per Second",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_bytes",
+        "frames_per_second"
+      ],
+      "title": "diag_transfer_budgetArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "frame_bytes": 100000,
+      "frames_per_second": 60.0
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_untrusted_policy",
+    "schema": {
+      "properties": {},
+      "title": "diag_untrusted_policyArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_viewport_fit",
+    "schema": {
+      "properties": {
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "max_width": {
+          "title": "Max Width",
+          "type": "integer"
+        },
+        "max_height": {
+          "title": "Max Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "max_width",
+        "max_height"
+      ],
+      "title": "diag_viewport_fitArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "width": 1,
+      "height": 1,
+      "max_width": 1,
+      "max_height": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "diag_workspace_status",
+    "schema": {
+      "properties": {},
+      "title": "diag_workspace_statusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "download_file",
+    "schema": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "path"
+      ],
+      "title": "download_fileArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "url": "https://example.com",
+      "path": "example.txt"
+    },
+    "risk": "network",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "env_get",
+    "schema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "env_getArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "example"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "focus_type",
+    "schema": {
+      "properties": {
+        "title_substr": {
+          "title": "Title Substr",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title_substr",
+        "text"
+      ],
+      "title": "focus_typeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "title_substr": "Notepad",
+      "text": "Example text"
+    },
+    "risk": "interact",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "fs_delete",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "recursive": {
+          "default": false,
+          "title": "Recursive",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "fs_deleteArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "fs_find",
+    "schema": {
+      "properties": {
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        },
+        "path": {
+          "default": ".",
+          "title": "Path",
+          "type": "string"
+        },
+        "max_results": {
+          "default": 50,
+          "title": "Max Results",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "fs_findArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "pattern": "*.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "fs_list",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "fs_listArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "fs_mkdir",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "fs_mkdirArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "fs_move",
+    "schema": {
+      "properties": {
+        "src": {
+          "title": "Src",
+          "type": "string"
+        },
+        "dst": {
+          "title": "Dst",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "dst"
+      ],
+      "title": "fs_moveArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "src": "example.txt",
+      "dst": "example-copy.txt"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "fs_read",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20000,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "fs_readArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "fs_stat",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "fs_statArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "fs_write",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "backup": {
+          "default": false,
+          "title": "Backup",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "text"
+      ],
+      "title": "fs_writeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt",
+      "text": "Example text"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "get_active_window",
+    "schema": {
+      "properties": {},
+      "title": "get_active_windowArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "html_accessibility_summary",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "html_accessibility_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "<img alt='Example'>"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "html_tag_inventory",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "html_tag_inventoryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "<p>Example</p>"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "iso_week_dates",
+    "schema": {
+      "properties": {
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "week": {
+          "title": "Week",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "year",
+        "week"
+      ],
+      "title": "iso_week_datesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "year": 2026,
+      "week": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "json_changes",
+    "schema": {
+      "properties": {
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "title": "After",
+          "type": "string"
+        },
+        "limit": {
+          "default": 30,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "title": "json_changesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "before": "{\"a\":1}",
+      "after": "{\"a\":2}"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "json_merge_preview",
+    "schema": {
+      "properties": {
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "patch": {
+          "title": "Patch",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document",
+        "patch"
+      ],
+      "title": "json_merge_previewArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "document": "{\"name\":\"sample\"}",
+      "patch": "{\"name\":\"updated\"}"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "json_pointer",
+    "schema": {
+      "properties": {
+        "json_text": {
+          "title": "Json Text",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "json_text",
+        "pointer"
+      ],
+      "title": "json_pointerArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "json_text": "{\"name\":\"sample\"}",
+      "pointer": "/name"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "json_structure",
+    "schema": {
+      "properties": {
+        "json_text": {
+          "title": "Json Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "json_text"
+      ],
+      "title": "json_structureArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "json_text": "{\"name\":\"sample\"}"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "key_down",
+    "schema": {
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "key_downArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "key": "example"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "key_up",
+    "schema": {
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "key_upArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "key": "example"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "logs_tail",
+    "schema": {
+      "properties": {
+        "n": {
+          "default": 20,
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "title": "logs_tailArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "markdown_fence_summary",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "markdown_fence_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "markdown_heading_jumps",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "markdown_heading_jumpsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_click",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "button": {
+          "default": "left",
+          "title": "Button",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "mouse_clickArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "interact",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_double_click",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "mouse_double_clickArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_drag",
+    "schema": {
+      "properties": {
+        "x1": {
+          "title": "X1",
+          "type": "integer"
+        },
+        "y1": {
+          "title": "Y1",
+          "type": "integer"
+        },
+        "x2": {
+          "title": "X2",
+          "type": "integer"
+        },
+        "y2": {
+          "title": "Y2",
+          "type": "integer"
+        },
+        "modifier": {
+          "default": "",
+          "title": "Modifier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "title": "mouse_dragArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x1": 1,
+      "y1": 1,
+      "x2": 1,
+      "y2": 1
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_middle_click",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "mouse_middle_clickArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_move",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "mouse_moveArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_position",
+    "schema": {
+      "properties": {},
+      "title": "mouse_positionArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "mouse_right_click",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "mouse_right_clickArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "net_check",
+    "schema": {
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "title": "net_checkArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "host": "operator-configured-host"
+    },
+    "risk": "network",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "notify_user",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "notify_userArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "number_summary",
+    "schema": {
+      "properties": {
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "array",
+          "maxItems": 65536
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "title": "number_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "observe_foreground",
+    "schema": {
+      "properties": {
+        "duration_ms": {
+          "default": 600,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "target_fps": {
+          "default": 60,
+          "title": "Target Fps",
+          "type": "integer"
+        },
+        "max_frames": {
+          "default": 2,
+          "title": "Max Frames",
+          "type": "integer"
+        },
+        "max_edge": {
+          "default": 640,
+          "title": "Max Edge",
+          "type": "integer"
+        }
+      },
+      "title": "observe_foregroundArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "full"
+    ]
+  },
+  {
+    "name": "open_app",
+    "schema": {
+      "properties": {
+        "name_or_path": {
+          "title": "Name Or Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name_or_path"
+      ],
+      "title": "open_appArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "name_or_path": "Notepad"
+    },
+    "risk": "exec",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "pixel_color",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "pixel_colorArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "press_key",
+    "schema": {
+      "properties": {
+        "keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keys",
+          "type": "array",
+          "maxItems": 65536
+        }
+      },
+      "required": [
+        "keys"
+      ],
+      "title": "press_keyArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "keys": [
+        "ctrl",
+        "a"
+      ]
+    },
+    "risk": "interact",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "process_find",
+    "schema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "process_findArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "example"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "process_list",
+    "schema": {
+      "properties": {
+        "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "process_listArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "python_classes",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_classesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_complexity",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_complexityArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_control_flow_inventory",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_control_flow_inventoryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_definitions",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_definitionsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_documentation_coverage",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_documentation_coverageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_duplicate_imports",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_duplicate_importsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_exception_summary",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_exception_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_imports",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_importsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_syntax",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_syntaxArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_token_summary",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_token_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "python_type_hint_coverage",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "python_type_hint_coverageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "x = 1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "run_cmd",
+    "schema": {
+      "properties": {
+        "cmd": {
+          "title": "Cmd",
+          "type": "string"
+        },
+        "cwd": {
+          "default": "",
+          "title": "Cwd",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "run_cmdArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "cmd": "echo hello"
+    },
+    "risk": "exec",
+    "profiles": [
+      "minimal",
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "screen_burst",
+    "schema": {
+      "properties": {
+        "count": {
+          "default": 5,
+          "title": "Count",
+          "type": "integer"
+        },
+        "interval": {
+          "default": 0.5,
+          "title": "Interval",
+          "type": "number"
+        }
+      },
+      "title": "screen_burstArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "screen_info",
+    "schema": {
+      "properties": {},
+      "title": "screen_infoArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "screen_region",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "w": {
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "title": "H",
+          "type": "integer"
+        },
+        "monitor": {
+          "default": 0,
+          "title": "Monitor",
+          "type": "integer"
+        },
+        "raw": {
+          "default": false,
+          "title": "Raw",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "screen_regionArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500,
+      "w": 100,
+      "h": 100
+    },
+    "risk": "read",
+    "profiles": [
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "screen_see",
+    "schema": {
+      "properties": {
+        "monitor": {
+          "default": 0,
+          "title": "Monitor",
+          "type": "integer"
+        },
+        "max_width": {
+          "default": 1280,
+          "title": "Max Width",
+          "type": "integer"
+        },
+        "raw": {
+          "default": false,
+          "title": "Raw",
+          "type": "boolean"
+        }
+      },
+      "title": "screen_seeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "screenshot_diff",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "w": {
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "title": "H",
+          "type": "integer"
+        },
+        "delay": {
+          "default": 1.0,
+          "title": "Delay",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "screenshot_diffArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500,
+      "w": 100,
+      "h": 100
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "scroll",
+    "schema": {
+      "properties": {
+        "dy": {
+          "default": -500,
+          "title": "Dy",
+          "type": "integer"
+        }
+      },
+      "title": "scrollArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_children",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 16,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "budget_bytes": {
+          "default": 2048,
+          "title": "Budget Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot",
+        "parent"
+      ],
+      "title": "semantic_childrenArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>",
+      "parent": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_diff",
+    "schema": {
+      "properties": {
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "title": "After",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 16,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "budget_bytes": {
+          "default": 2048,
+          "title": "Budget Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "title": "semantic_diffArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "before": "<first handle>",
+      "after": "<second handle>"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_find",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 12,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "budget_bytes": {
+          "default": 1536,
+          "title": "Budget Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "title": "semantic_findArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_focus",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "title": "semantic_focusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>"
+    },
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_forget",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "title": "semantic_forgetArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_node",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "node": {
+          "title": "Node",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot",
+        "node"
+      ],
+      "title": "semantic_nodeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>",
+      "node": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_open",
+    "schema": {
+      "properties": {
+        "max_nodes": {
+          "default": 96,
+          "title": "Max Nodes",
+          "type": "integer"
+        },
+        "preview_rows": {
+          "default": 0,
+          "title": "Preview Rows",
+          "type": "integer"
+        }
+      },
+      "title": "semantic_openArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_page",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 16,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "budget_bytes": {
+          "default": 2048,
+          "title": "Budget Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "title": "semantic_pageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_path",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "node": {
+          "title": "Node",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot",
+        "node"
+      ],
+      "title": "semantic_pathArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>",
+      "node": 1
+    },
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "semantic_summary",
+    "schema": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "title": "semantic_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "snapshot": "<handle from semantic_open>"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "series_changes",
+    "schema": {
+      "properties": {
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "array",
+          "maxItems": 65536
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "title": "series_changesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "sleep",
+    "schema": {
+      "properties": {
+        "seconds": {
+          "default": 1.0,
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "title": "sleepArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "ssh_exec",
+    "schema": {
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "username": {
+          "title": "Username",
+          "type": "string"
+        },
+        "cmd": {
+          "title": "Cmd",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "username",
+        "cmd"
+      ],
+      "title": "ssh_execArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "host": "operator-configured-host",
+      "username": "operator",
+      "cmd": "echo hello"
+    },
+    "risk": "exec",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "ssh_sftp_get",
+    "schema": {
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "username": {
+          "title": "Username",
+          "type": "string"
+        },
+        "remote": {
+          "title": "Remote",
+          "type": "string"
+        },
+        "local": {
+          "title": "Local",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "username",
+        "remote",
+        "local"
+      ],
+      "title": "ssh_sftp_getArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "host": "operator-configured-host",
+      "username": "operator",
+      "remote": "example.txt",
+      "local": "example.txt"
+    },
+    "risk": "network",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "ssh_sftp_put",
+    "schema": {
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "username": {
+          "title": "Username",
+          "type": "string"
+        },
+        "local": {
+          "title": "Local",
+          "type": "string"
+        },
+        "remote": {
+          "title": "Remote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "username",
+        "local",
+        "remote"
+      ],
+      "title": "ssh_sftp_putArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "host": "operator-configured-host",
+      "username": "operator",
+      "local": "example.txt",
+      "remote": "example.txt"
+    },
+    "risk": "network",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "sys_info",
+    "schema": {
+      "properties": {},
+      "title": "sys_infoArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "table_column_profile",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csv_text",
+        "column"
+      ],
+      "title": "table_column_profileArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n",
+      "column": "value"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "table_group_sum",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "group": {
+          "title": "Group",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csv_text",
+        "group",
+        "value"
+      ],
+      "title": "table_group_sumArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n",
+      "group": "name",
+      "value": "value"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "table_key_check",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csv_text",
+        "column"
+      ],
+      "title": "table_key_checkArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n",
+      "column": "value"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "table_select",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array",
+          "maxItems": 65536
+        },
+        "first_row": {
+          "default": 1,
+          "title": "First Row",
+          "type": "integer"
+        },
+        "count": {
+          "default": 10,
+          "title": "Count",
+          "type": "integer"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csv_text",
+        "columns"
+      ],
+      "title": "table_selectArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n",
+      "columns": [
+        "name",
+        "value"
+      ]
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "table_shape",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csv_text"
+      ],
+      "title": "table_shapeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "table_to_records",
+    "schema": {
+      "properties": {
+        "csv_text": {
+          "title": "Csv Text",
+          "type": "string"
+        },
+        "delimiter": {
+          "default": ",",
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "count": {
+          "default": 10,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "csv_text"
+      ],
+      "title": "table_to_recordsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "csv_text": "name,value\nsample,1\n"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_chunk",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "budget": {
+          "default": 1200,
+          "title": "Budget",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_chunkArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_find_lines",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "term": {
+          "title": "Term",
+          "type": "string"
+        },
+        "case_sensitive": {
+          "default": true,
+          "title": "Case Sensitive",
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 15,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "term"
+      ],
+      "title": "text_find_linesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text",
+      "term": "sample"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_indentation_summary",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_indentation_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "text_line_ending_summary",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_line_ending_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "text_metrics",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_metricsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_overlong_lines",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "width": {
+          "default": 100,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_overlong_linesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "text_reflow",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "width": {
+          "default": 76,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_reflowArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_replace_preview",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "old": {
+          "title": "Old",
+          "type": "string"
+        },
+        "new": {
+          "title": "New",
+          "type": "string"
+        },
+        "count": {
+          "default": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "old",
+        "new"
+      ],
+      "title": "text_replace_previewArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text",
+      "old": "sample",
+      "new": "updated"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_term_frequency",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_term_frequencyArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_unicode_summary",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_unicode_summaryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "text_unique_lines",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "ignore_case": {
+          "default": false,
+          "title": "Ignore Case",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_unique_linesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "text_whitespace_audit",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "text_whitespace_auditArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "toml_validate",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "toml_validateArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "version = '1.2.0'"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "tool_catalog",
+    "schema": {
+      "properties": {
+        "query": {
+          "default": "",
+          "title": "Query",
+          "type": "string"
+        },
+        "group": {
+          "default": "",
+          "title": "Group",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 16,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "details": {
+          "default": false,
+          "title": "Details",
+          "type": "boolean"
+        }
+      },
+      "title": "tool_catalogArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "workspace",
+      "developer",
+      "semantic",
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "tool_context_size",
+    "schema": {
+      "properties": {
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "title": "tool_context_sizeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "workspace",
+      "developer",
+      "semantic",
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "tool_help",
+    "schema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "tool_helpArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "python_syntax"
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "workspace",
+      "developer",
+      "semantic",
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "tool_profiles",
+    "schema": {
+      "properties": {},
+      "title": "tool_profilesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "workspace",
+      "developer",
+      "semantic",
+      "diagnostics",
+      "full"
+    ]
+  },
+  {
+    "name": "type_text",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "type_textArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "interact",
+    "profiles": [
+      "minimal",
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "ui_find",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ui_findArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "ui_snapshot",
+    "schema": {
+      "properties": {
+        "max_nodes": {
+          "default": 200,
+          "title": "Max Nodes",
+          "type": "integer"
+        },
+        "monitor": {
+          "default": 0,
+          "title": "Monitor",
+          "type": "integer"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        },
+        "name_contains": {
+          "default": "",
+          "title": "Name Contains",
+          "type": "string"
+        },
+        "scope": {
+          "default": "active",
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "title": "ui_snapshotArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "minimal",
+      "browser",
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "unit_convert",
+    "schema": {
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "target"
+      ],
+      "title": "unit_convertArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "value": 1.0,
+      "source": "m",
+      "target": "cm"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "video_frames",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "times": {
+          "default": "",
+          "title": "Times",
+          "type": "string"
+        },
+        "count": {
+          "default": 4,
+          "title": "Count",
+          "type": "integer"
+        },
+        "max_width": {
+          "default": 1280,
+          "title": "Max Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "video_framesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "video_info",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "video_infoArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "vision_caps",
+    "schema": {
+      "properties": {},
+      "title": "vision_capsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "vision",
+      "full"
+    ]
+  },
+  {
+    "name": "wait_for_change",
+    "schema": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "w": {
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "title": "H",
+          "type": "integer"
+        },
+        "timeout": {
+          "default": 15.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "wait_for_changeArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "x": 500,
+      "y": 500,
+      "w": 100,
+      "h": 100
+    },
+    "risk": "read",
+    "profiles": [
+      "compact",
+      "vision",
+      "semantic",
+      "full"
+    ]
+  },
+  {
+    "name": "wait_for_process",
+    "schema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 30.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "wait_for_processArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "name": "example"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "wait_for_ui_element",
+    "schema": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 15.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "wait_for_ui_elementArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "text": "Example text"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "wait_for_window",
+    "schema": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 15.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "wait_for_windowArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "title": "Notepad"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "web_search_pc",
+    "schema": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "web_search_pcArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "query": "sample"
+    },
+    "risk": "network",
+    "profiles": [
+      "browser",
+      "full"
+    ]
+  },
+  {
+    "name": "weighted_average",
+    "schema": {
+      "properties": {
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "array",
+          "maxItems": 65536
+        },
+        "weights": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Weights",
+          "type": "array",
+          "maxItems": 65536
+        }
+      },
+      "required": [
+        "values",
+        "weights"
+      ],
+      "title": "weighted_averageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ]
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "window_find",
+    "schema": {
+      "properties": {
+        "substring": {
+          "title": "Substring",
+          "type": "string"
+        }
+      },
+      "required": [
+        "substring"
+      ],
+      "title": "window_findArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "substring": "Notepad"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "window_focus",
+    "schema": {
+      "properties": {
+        "title_substr": {
+          "title": "Title Substr",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 8.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title_substr"
+      ],
+      "title": "window_focusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "title_substr": "Notepad"
+    },
+    "risk": "interact",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "window_manage",
+    "schema": {
+      "properties": {
+        "title_substr": {
+          "title": "Title Substr",
+          "type": "string"
+        },
+        "action": {
+          "default": "minimize",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title_substr"
+      ],
+      "title": "window_manageArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "title_substr": "Notepad"
+    },
+    "risk": "mutate",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "window_shot",
+    "schema": {
+      "properties": {
+        "title_substr": {
+          "title": "Title Substr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title_substr"
+      ],
+      "title": "window_shotArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "title_substr": "Notepad"
+    },
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "windows_list",
+    "schema": {
+      "properties": {
+        "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "windows_listArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {},
+    "risk": "read",
+    "profiles": [
+      "full"
+    ]
+  },
+  {
+    "name": "workspace_compare",
+    "schema": {
+      "properties": {
+        "left_path": {
+          "title": "Left Path",
+          "type": "string"
+        },
+        "right_path": {
+          "title": "Right Path",
+          "type": "string"
+        },
+        "context": {
+          "default": 2,
+          "title": "Context",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "left_path",
+        "right_path"
+      ],
+      "title": "workspace_compareArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "left_path": "left.txt",
+      "right_path": "right.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "workspace_excerpt",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "first_line": {
+          "default": 1,
+          "title": "First Line",
+          "type": "integer"
+        },
+        "line_count": {
+          "default": 20,
+          "title": "Line Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "workspace_excerptArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "workspace_format",
+    "schema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "workspace_formatArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "path": "example.txt"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "full"
+    ]
+  },
+  {
+    "name": "xml_structure",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "xml_structureArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "<root><a/></root>"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  },
+  {
+    "name": "xml_validate",
+    "schema": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "xml_validateArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "example": {
+      "source": "<root/>"
+    },
+    "risk": "read",
+    "profiles": [
+      "workspace",
+      "developer",
+      "full"
+    ]
+  }
+]

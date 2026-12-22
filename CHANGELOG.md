@@ -1,3 +1,11 @@
+## 1.2.0 — candidate
+
+- 151 registered MCP tools, 126 UI locale packs across 125 primary languages; 106 new machine/AI preview catalogs, semantic UI, opt-in local frame sampling, new terminal dashboard.
+- Focused profiles, strict MCP argument contracts, typed error responses, redacted audit, bounded file reads, verified SSH host keys and release manifests. Faster catalog metadata and bounded semantic/workspace tools.
+- Custom catalog dropdowns and coherent micro-icons; responsive app improvements. 480 additional localized entries across 18 locales; 38 of 126 variants have no marked fallback in the current core or model/client UI. 4,876 English fallback UI entries remain. No native-speaker certification.
+- Faster verified file tools, startup, safe status, registry filtering, audit parsing, indentation analysis, and authorized image serialization; see docs/PERFORMANCE_1_2.md and raw results.
+- Preserve 1.1 tool names; Windows native package verified; other platforms remain to be tested.
+
 # Changelog AiPC от SYSIK
 
 Формат версий: текущая `1.1.1` (хотфикс поверх `1.1`).

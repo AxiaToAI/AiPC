@@ -3,7 +3,7 @@
 AiPC by SYSIK — локальный MCP-сервер + терминальное меню: даёт Claude и другим
 ИИ-ассистентам глаза и руки на твоём ПК. Этот npm-пакет — тонкая обёртка:
 при установке скачивает готовый бинарь под твою ОС со страницы
-[Releases](https://github.com/SysikNagibator/AiPC/releases) и кладёт команду `aipc`.
+[Releases](https://github.com/AxiaToAI/AiPC/releases) и кладёт команду `aipc`.
 
 [English version](README.md)
 
@@ -14,12 +14,12 @@ aipc mcp        # MCP-команда для IDE
 ```
 
 Полная документация (EN/RU), риски и матрица платформ — в
-[основном репозитории](https://github.com/SysikNagibator/AiPC#readme).
+[основном репозитории](https://github.com/AxiaToAI/AiPC#readme).
 
 ## Как это работает
 
 `postinstall` (`install.js`) определяет `process.platform`/`process.arch`,
-качает нужный файл релиза `v1.1.1` (`AiPC_Win_*.exe`, `AiPC_macOS_*`,
+качает нужный файл релиза `v1.2.0` (`AiPC_Win_*.exe`, `AiPC_macOS_*`,
 `AiPC_Linux_*`) в `bin/` и делает его исполняемым. Шим `bin/aipc.js`
 пробрасывает аргументы в бинарь один в один.
 
@@ -32,7 +32,7 @@ aipc mcp        # MCP-команда для IDE
 
 ## Версии
 
-Версия npm-пакета следует за релизами AiPC (`1.1.3` = релиз `v1.1.1`).
+Версия npm-пакета следует за релизами AiPC (`1.1.3` = релиз `v1.2.0`).
 Карта «ОС → файл» лежит в `platforms.js` и обновляется с каждым релизом.
 
 ## Зеркало в GitHub Packages

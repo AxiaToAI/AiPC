@@ -1,8 +1,8 @@
 ╭──────────────────────────────────────────────────────────────────────────╮
-│  ▄▀█ ▄█ ▄█▀█ ▄█▀▀   by SYSIK                                      v1.1.1 │
+│  ▄▀█ ▄█ ▄█▀█ ▄█▀▀   by SYSIK                                      v1.2.0 │
 │ ██▀█ ██ ██▀▀ ██▄▄   a real PC for your agent                             │
 │ ▀ ▀  ▀  ▀    ▀▀▀                                                         │
-│ core ● running   mode ask   70 tools                                     │
+│ core ● running   mode ask   151 tools                                    │
 ╰──────────────────────────────────────────────────────────────────────────╯
 
  ❯ 1  Launch AiPC-Core                background server, IDE-style handshake

@@ -1,0 +1,14 @@
+{
+  "artifact": "AiPC-Locale-Checkpoint-106-new-7116d7f64c28.zip",
+  "counts": {
+    "human_review_suggested": 16,
+    "no_strong_signal_in_translated_sample": 58,
+    "unsupported": 32
+  },
+  "manifest_sha256": "07fd797b7c590d445f54f78145ec077a60553d0f8ad92644db6494ae69918f55",
+  "pack_hashes_verified": 106,
+  "peak_rss_mib": 550.7,
+  "total_explicit_english_strings": 1852,
+  "translated_sample_pairs": 1184,
+  "warning": "No automatic native-quality approval. Marked English is not treated as translated or scored as a successful pair."
+}

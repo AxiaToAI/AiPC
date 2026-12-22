@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            pattern: "AiPC_Win_*.exe"
+            pattern: "AiPC_Win_*"
           - os: macos-latest
             pattern: "AiPC_macOS_*"
           - os: ubuntu-latest
@@ -31,6 +31,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m compileall -q aipc tools
       - run: python -m pytest tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/desktop_ui_v12.node.cjs
       - run: python tools/gen_tools_table.py --check
       - name: Build binary
         run: python tools/build_all.py
@@ -47,7 +51,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aipc-${{ matrix.os }}
-          path: dist/${{ matrix.pattern }}
+          path: |
+            dist/${{ matrix.pattern }}
+            dist/SHA256SUMS-${{ matrix.os }}.txt
 
   publish:
     needs: build
@@ -66,19 +72,8 @@ jobs:
         with:
           files: dist-all/*
           body: |
-            ![AiPC by SYSIK](https://i.postimg.cc/XJLhhnQD/aipc-banner.jpg)
-
-            ## AiPC 1.1.1 by SYSIK
-
-            Локальный MCP-сервер + терминальное меню: даёт Claude и другим ИИ-ассистентам глаза и руки на твоём ПК — экран, мышь, клавиатура, окна, файлы, терминал, браузер.
-
-            ### Что нового в 1.1.1 (хотфикс)
-            - Установка одной командой: `npm i -g aipc-sysik` (Windows/macOS/Linux)
-            - Видеообзоры RU/EN прямо в README
-            - Дроп-тень пиксельного логотипа меню + превью `assets/menu_preview.svg`
-            - Исправления CI под Linux/macOS, иконка macOS-сборки (`.icns`)
-
-            ### Установка
-            **Проще всего:** `npm i -g aipc-sysik`, затем `aipc`.
-            **Windows:** скачай `AiPC_Win_1.1.1.exe`, запусти, в меню выбери «Настроить» — MCP пропишется в IDE сам.
-            **macOS / Linux:** скачай бинарь под свою ОС, сделай `chmod +x` и запусти в терминале; MCP для IDE ставится через `pip install git+https://github.com/SysikNagibator/AiPC.git`.
+            ## AiPC 1.2 by SYSIK
+            151 MCP tools, 126 UI locales across 125 languages (new translations are previews), compact profiles, semantic UI differences,
+            consent-based window observation, upgraded policy gates and diagnostics.
+            See README and release checklist; platform-dependent capabilities may be unavailable.
+            Verify SHA256SUMS for your OS before installing. No signature guarantee.

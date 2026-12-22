@@ -15,7 +15,7 @@ Zed, Cline, OpenCode, Gemini CLI, Codex CLI, and 30 more — full table in
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\Program Files\\AiPC\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -28,7 +28,7 @@ No `C:\Program Files\AiPC`? Use the portable build instead:
 {
   "mcpServers": {
     "aipc": {
-      "command": "C:\\path\\to\\AiPC_Win_1.1.1.exe",
+      "command": "C:\\path\\to\\AiPC_Win_1.2.0.exe",
       "args": ["mcp"]
     }
   }
@@ -73,4 +73,4 @@ Key patterns:
   files, web, browser, SSH and clipboard carry `{"untrusted": true}`.
 - Errors are structural: `{"ok": false, "reason": "...", "hint": "..."}`.
 - Panic: the human can freeze everything with `aipc panic` or Ctrl+Alt+Shift+K.
-- Source + docs: https://github.com/SysikNagibator/AiPC (MIT).
+- Source + docs: https://github.com/AxiaToAI/AiPC (MIT).
