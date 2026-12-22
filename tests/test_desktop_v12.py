@@ -100,20 +100,24 @@ def test_connection_discovers_only_no_tool_calls(monkeypatch):
 
         async def list_tools(self):
             calls.append(("list",))
-            asyncio.get_running_loop().call_later(0.01, c.disconnect)
             return types.SimpleNamespace(tools=["a", "b"])
 
     monkeypatch.setattr(mcp, "ClientSession", Session)
     monkeypatch.setattr(stdio, "stdio_client", transport)
     assert c.connect("minimal")
-    c.worker.join(3)
+    try:
+        # Wait for the actual handshake event rather than guessing a delay.
+        # Windows Python 3.11 may run a 10 ms timer before the connected event.
+        assert c.events.get(timeout=3) == ("connected", 2)
+    finally:
+        c.disconnect()
+        c.worker.join(3)
     assert not c.worker.is_alive() and calls == [
         ("open", "minimal"),
         ("initialize",),
         ("list",),
         ("close",),
     ]
-    assert c.events.get_nowait() == ("connected", 2)
     assert c.events.get_nowait() == ("closed", None)
 
 

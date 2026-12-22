@@ -13,7 +13,11 @@ from aipc import workspace_v12 as w
 
 class WorkspaceTools(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(dir=Path.cwd() if os.name == "nt" else None)
+        # macOS default temp resolves under protected /private/var; Windows
+        # default temp lives under protected AppData. Use a disposable project
+        # directory in the checkout, never weaken production path policy.
+        self.temp = tempfile.TemporaryDirectory(prefix="aipc-workspace-test-",
+                dir=Path(__file__).resolve().parents[1])
         self.addCleanup(self.temp.cleanup)
         base = Path(self.temp.name)
         self.root = base / "demo"
@@ -284,13 +288,12 @@ def test_workspace_profile_stdio_end_to_end(tmp_path, request):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
-    # Windows' default Temp lives under protected AppData. Use a disposable
-    # checkout-local fixture there; don't weaken the production path policy.
-    base = tmp_path
-    if os.name == "nt":
-        temp = tempfile.TemporaryDirectory(dir=Path.cwd())
-        request.addfinalizer(temp.cleanup)
-        base = Path(temp.name)
+    # Default temp directories on Windows and macOS can be protected.
+    # A disposable checkout-local directory is the intended workspace scope.
+    temp = tempfile.TemporaryDirectory(prefix="aipc-workspace-test-",
+            dir=Path(__file__).resolve().parents[1])
+    request.addfinalizer(temp.cleanup)
+    base = Path(temp.name)
     root = base / "demo"
     root.mkdir()
     (root / "note.md").write_text("one\nمرحبا\n", encoding="utf-8")
